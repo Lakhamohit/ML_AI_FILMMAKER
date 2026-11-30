@@ -1279,22 +1279,41 @@
 
 
 <script>
-    // Disable right-click context menu
+    // 1. Disable right-click context menu (Desktop & Android)
     document.addEventListener('contextmenu', (e) => e.preventDefault());
 
-    // Disable keyboard shortcuts for Inspect Element
+    // 2. Disable keyboard shortcuts for Windows/Linux AND macOS
     document.addEventListener('keydown', (e) => {
+        const key = e.key.toLowerCase();
+
         // F12
-        if (e.keyCode === 123) {
+        if (e.key === 'F12' || e.keyCode === 123) {
             e.preventDefault();
         }
-        // Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C
-        if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) {
+
+        // Windows/Linux: Ctrl + Shift + I / J / C
+        if (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) {
             e.preventDefault();
         }
-        // Ctrl+U (View Source)
-        if (e.ctrlKey && e.keyCode === 85) {
+
+        // macOS: Cmd (metaKey) + Option (altKey) + I / J / C / U
+        if (e.metaKey && e.altKey && (key === 'i' || key === 'j' || key === 'c' || key === 'u')) {
+            e.preventDefault();
+        }
+
+        // View Source: Ctrl + U (Windows) or Cmd + U (macOS)
+        if ((e.ctrlKey || e.metaKey) && key === 'u') {
             e.preventDefault();
         }
     });
 </script>
+
+<style>
+    /* 3. Disable iOS Safari long-press callout menu & text selection */
+    body {
+        -webkit-touch-callout: none; /* Disables iOS long-press menu */
+        -webkit-user-select: none;   /* Safari */
+        user-select: none;           /* Standard */
+    }
+</style>
+
