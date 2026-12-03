@@ -36,6 +36,189 @@
 
 
     <style>
+        :root {
+          --bg-color: #08090c;
+          --text-color: #f3f4f6;
+          --surface-bg: rgba(255, 255, 255, 0.08);
+          --border-color: rgba(255, 255, 255, 0.18);
+          --accent-dot: #f3f4f6;
+        }
+
+        /* Container anchored below top-right header */
+        .theme-widget {
+          position: fixed;
+          top: 90px;
+          right: 24px;
+          z-index: 60;
+        }
+
+        /* Attractive Glass Pill Button */
+        .theme-trigger {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          background: var(--surface-bg);
+          color: var(--text-color);
+          border: 1px solid var(--border-color);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          padding: 9px 16px;
+          border-radius: 999px;
+          font-family: inherit;
+          font-size: 13px;
+          font-weight: bold;
+          cursor: pointer;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .theme-trigger:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+          border-color: var(--text-color);
+        }
+
+        .theme-trigger:active {
+          transform: scale(0.97);
+        }
+
+        /* Glowing Active Color Dot */
+        .status-dot {
+          width: 11px;
+          height: 11px;
+          border-radius: 50%;
+          background-color: var(--accent-dot);
+          border: 1.5px solid var(--text-color);
+          box-shadow: 0 0 8px var(--accent-dot);
+        }
+
+        /* Dropdown Swatch Panel */
+        .theme-menu {
+          position: absolute;
+          top: 48px;
+          right: 0;
+          width: 240px;
+          background: var(--bg-color);
+          color: var(--text-color);
+          border: 1px solid var(--border-color);
+          border-radius: 16px;
+          padding: 14px;
+          box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-10px) scale(0.96);
+          transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .theme-menu.open {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0) scale(1);
+        }
+
+        /* Top Mode Buttons (System / Light / Dark) */
+        .base-modes {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 6px;
+          margin-bottom: 12px;
+          padding-bottom: 12px;
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        .mode-chip {
+          background: var(--surface-bg);
+          color: var(--text-color);
+          border: 1px solid transparent;
+          border-radius: 8px;
+          padding: 6px 4px;
+          font-family: inherit;
+          font-size: 12px;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+
+        .mode-chip:hover, .mode-chip.active {
+          border-color: var(--text-color);
+          font-weight: bold;
+        }
+
+        /* Color Swatch Grid */
+        .swatch-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 10px;
+        }
+
+        .swatch-btn {
+          width: 100%;
+          aspect-ratio: 1;
+          border-radius: 10px;
+          border: 2px solid rgba(128, 128, 128, 0.35);
+          cursor: pointer;
+          position: relative;
+          transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .swatch-btn:hover {
+          transform: scale(1.12);
+          border-color: var(--text-color);
+        }
+
+        .swatch-btn.active {
+          border-color: var(--text-color);
+          box-shadow: 0 0 0 2px var(--bg-color), 0 0 0 4px var(--text-color);
+        }
+
+        /* Theme adaptation across portfolio containers */
+        body.theme-active {
+          background-color: var(--bg-color) !important;
+          color: var(--text-color) !important;
+          transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        body.theme-active .glass-nav {
+          background: color-mix(in srgb, var(--bg-color) 86%, transparent) !important;
+          border-bottom-color: var(--border-color) !important;
+        }
+
+        body.theme-active .bg-brand-dark,
+        body.theme-active .bg-brand-card,
+        body.theme-active #contact,
+        body.theme-active footer,
+        body.theme-active #projectModal > div {
+          background-color: var(--surface-bg) !important;
+          border-color: var(--border-color) !important;
+        }
+
+        body.theme-active .border-brand-border,
+        body.theme-active .border-brand-border\/60 {
+          border-color: var(--border-color) !important;
+        }
+
+        body.theme-active .text-white {
+          color: var(--text-color) !important;
+        }
+
+        body.theme-active .text-gray-200,
+        body.theme-active .text-gray-300 {
+          color: color-mix(in srgb, var(--text-color) 88%, transparent) !important;
+        }
+
+        body.theme-active .text-gray-400,
+        body.theme-active .text-gray-500 {
+          color: color-mix(in srgb, var(--text-color) 66%, transparent) !important;
+        }
+
+        body.theme-active input,
+        body.theme-active input::placeholder {
+          color: var(--text-color) !important;
+        }
+
+        body.theme-active input::placeholder {
+          opacity: 0.55;
+        }
+
         *:not(.fa):not(.fas):not(.far):not(.fal):not(.fad):not(.fab):not([class*="fa-"]),
         *:not(.fa):not(.fas):not(.far):not(.fal):not(.fad):not(.fab):not([class*="fa-"])::before,
         *:not(.fa):not(.fas):not(.far):not(.fal):not(.fad):not(.fab):not([class*="fa-"])::after {
@@ -129,6 +312,24 @@
     </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- Floating Theme Switcher -->
+  <div class="theme-widget" id="themeWidget">
+    <button type="button" class="theme-trigger" id="themeTrigger" onclick="toggleMenu()">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="themeLabel">System</span>
+      <span>▾</span>
+    </button>
+
+    <div class="theme-menu" id="themeMenu">
+      <div class="base-modes">
+        <button type="button" class="mode-chip active" data-mode="system" onclick="setTheme('system')">Auto</button>
+        <button type="button" class="mode-chip" data-mode="light" onclick="setTheme('light')">Light</button>
+        <button type="button" class="mode-chip" data-mode="dark" onclick="setTheme('dark')">Dark</button>
+      </div>
+      <div class="swatch-grid" id="swatchGrid"></div>
+    </div>
+  </div>
 
 
     <!-- 1. HEADER & NAVIGATION -->
@@ -819,6 +1020,94 @@
 
     <!-- JAVASCRIPT LOGIC DATABASE & UI FUNCTIONS -->
     <script>
+        // --- THEME SWITCHER LOGIC ---
+        const palettes = {
+          dark:     { bg: '#08090c', text: '#f3f4f6', isLight: false },
+          light:    { bg: '#f3f4f6', text: '#08090c', isLight: true  },
+          maroon:   { bg: '#2b090c', text: '#f3f4f6', isLight: false },
+          navy:     { bg: '#09152b', text: '#f3f4f6', isLight: false },
+          forest:   { bg: '#092b16', text: '#f3f4f6', isLight: false },
+          plum:     { bg: '#22092b', text: '#f3f4f6', isLight: false },
+          slate:    { bg: '#1e293b', text: '#f8fafc', isLight: false },
+          espresso: { bg: '#23170f', text: '#f5ebe0', isLight: false },
+          matrix:   { bg: '#050f05', text: '#4ade80', isLight: false },
+          amber:    { bg: '#140c02', text: '#fbbf24', isLight: false },
+          sepia:    { bg: '#f4ecd8', text: '#433422', isLight: true  },
+          mint:     { bg: '#ecfdf5', text: '#064e3b', isLight: true  },
+          sky:      { bg: '#f0f9ff', text: '#0c4a6e', isLight: true  }
+        };
+
+        const customColors = [
+          'maroon', 'navy', 'forest', 'plum', 'slate',
+          'espresso', 'matrix', 'amber', 'sepia', 'mint', 'sky'
+        ];
+
+        let currentMode = 'system';
+        const systemMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function initThemeSwatches() {
+          const swatchGrid = document.getElementById('swatchGrid');
+          if (!swatchGrid) return;
+          swatchGrid.innerHTML = '';
+          customColors.forEach(name => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'swatch-btn';
+            btn.title = name.charAt(0).toUpperCase() + name.slice(1);
+            btn.dataset.mode = name;
+            btn.style.background = `linear-gradient(135deg, ${palettes[name].bg} 65%, ${palettes[name].text} 65%)`;
+            btn.onclick = () => setTheme(name);
+            swatchGrid.appendChild(btn);
+          });
+        }
+
+        function toggleMenu() {
+          const menu = document.getElementById('themeMenu');
+          if (menu) menu.classList.toggle('open');
+        }
+
+        document.addEventListener('click', (e) => {
+          const widget = document.getElementById('themeWidget');
+          const menu = document.getElementById('themeMenu');
+          if (widget && menu && !widget.contains(e.target)) {
+            menu.classList.remove('open');
+          }
+        });
+
+        function setTheme(mode) {
+          currentMode = mode;
+          const activePalette = mode === 'system'
+            ? (systemMediaQuery.matches ? palettes.dark : palettes.light)
+            : (palettes[mode] || palettes.dark);
+
+          document.body.classList.add('theme-active');
+          document.documentElement.style.setProperty('--bg-color', activePalette.bg);
+          document.documentElement.style.setProperty('--text-color', activePalette.text);
+          document.documentElement.style.setProperty('--accent-dot', activePalette.text);
+          document.documentElement.style.setProperty(
+            '--surface-bg',
+            activePalette.isLight ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 255, 255, 0.06)'
+          );
+          document.documentElement.style.setProperty(
+            '--border-color',
+            activePalette.isLight ? 'rgba(0, 0, 0, 0.16)' : 'rgba(255, 255, 255, 0.16)'
+          );
+
+          const labelEl = document.getElementById('themeLabel');
+          if (labelEl) {
+            labelEl.textContent =
+              mode === 'system' ? 'System' : mode.charAt(0).toUpperCase() + mode.slice(1);
+          }
+
+          document.querySelectorAll('.mode-chip, .swatch-btn').forEach(el => {
+            el.classList.toggle('active', el.dataset.mode === mode);
+          });
+        }
+
+        systemMediaQuery.addEventListener('change', () => {
+          if (currentMode === 'system') setTheme('system');
+        });
+
         // --- 1. ANIMATION PRINCIPLES DATA ---
         const animationPrinciples = [
             { name: "1. Squash and Stretch", desc: "Flexibility & weight recoil in facial muscles or bouncing props.", icon: "fa-compress" },
@@ -1109,9 +1398,7 @@
 
 
         // --- 7. UNIVERSAL SHOWREEL: AUTOMATIC ASPECT-RATIO DETECTION ---
-        // Change the video URL only here. No aspect-ratio parameter is needed.
         const SHOWREEL_VIDEO_URL = 'https://www.youtube.com/embed/A4JoZQmiboo';
-        // This specific YouTube Short is portrait (9:16). Set this to null to use metadata detection for another video.
         const SHOWREEL_ASPECT_RATIO = 9 / 16;
 
         function getShowreelAspectRatio(videoUrl) {
@@ -1119,7 +1406,6 @@
             const url = new URL(videoUrl, window.location.href);
             const host = url.hostname.replace(/^www\./, '');
 
-            // YouTube / Vimeo: read the actual player dimensions from oEmbed.
             let oEmbedUrl = null;
             if (host === 'youtube.com' || host === 'youtu.be' || host === 'm.youtube.com') {
                 let watchUrl = videoUrl;
@@ -1137,7 +1423,6 @@
                 }).then(data => (data.width && data.height) ? data.width / data.height : 16 / 9);
             }
 
-            // Direct MP4 / WebM / OGV links: read dimensions from media metadata.
             if (/\.(mp4|webm|ogv)(\?.*)?$/i.test(url.href)) {
                 return new Promise(resolve => {
                     const video = document.createElement('video');
@@ -1148,7 +1433,6 @@
                 });
             }
 
-            // Unknown embed providers may not expose dimensions; use a safe fallback.
             return Promise.resolve(16 / 9);
         }
 
@@ -1174,7 +1458,6 @@
             const iframe = document.getElementById('showreelIframe');
             const container = document.getElementById('showreelContainer');
 
-            // Show the modal immediately, then resize it as soon as metadata is detected.
             modal.classList.remove('hidden');
             container.style.width = `min(90vw, ${85 * SHOWREEL_ASPECT_RATIO}vh)`;
             container.style.aspectRatio = String(SHOWREEL_ASPECT_RATIO || (16 / 9));
@@ -1184,14 +1467,14 @@
                 const ratio = await getShowreelAspectRatio(videoUrl);
                 applyShowreelAspectRatio(ratio);
             } catch (error) {
-                // Keep this Short's known 9:16 portrait ratio if metadata is unavailable.
                 applyShowreelAspectRatio(SHOWREEL_ASPECT_RATIO || (16 / 9));
                 console.warn('Could not detect showreel aspect ratio:', error);
             }
         }
 
-        // Automatically size the visible SHOWREEL 2026 preview on initial page load.
         document.addEventListener('DOMContentLoaded', async () => {
+            initThemeSwatches();
+            setTheme('system');
             try {
                 const ratio = await getShowreelAspectRatio(SHOWREEL_VIDEO_URL);
                 applyShowreelAspectRatio(ratio);
@@ -1295,7 +1578,6 @@
             document.getElementById('modalTechStack').innerText = data.tech || 'AI Cinema Pipeline';
 
 
-            // Linked Project Video Handling with Auto Aspect-Ratio Sizing
             const videoSection = document.getElementById('modalVideoSection');
             const videoFrame = document.getElementById('modalVideoFrame');
             const videoBadge = document.getElementById('modalVideoBadge');
@@ -1310,13 +1592,10 @@
                 const numericRatio = (parts.length === 2 && parts[1] > 0) ? (parts[0] / parts[1]) : (16 / 9);
 
                 if (numericRatio < 0.8) {
-                    // Portrait (e.g., 9:16)
                     videoFrame.className = "w-full max-w-xs mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
                 } else if (numericRatio <= 1.2) {
-                    // Square (e.g., 1:1)
                     videoFrame.className = "w-full max-w-md mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
                 } else {
-                    // Widescreen / Ultrawide (e.g., 16:9, 21:9)
                     videoFrame.className = "w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
                 }
 
@@ -1357,7 +1636,6 @@
             }
 
 
-            // Reset Slider
             document.getElementById('beforeBox').style.width = '50%';
             document.getElementById('sliderHandle').style.left = '50%';
             
@@ -1501,6 +1779,8 @@
 
         // --- 11. INITIALIZATION ON LOAD ---
         window.onload = function() {
+            initThemeSwatches();
+            setTheme('system');
             renderPrinciples();
             renderShots();
             renderLenses();
@@ -1526,22 +1806,18 @@
     document.addEventListener('keydown', (e) => {
         const key = e.key.toLowerCase();
 
-        // F12
         if (e.key === 'F12' || e.keyCode === 123) {
             e.preventDefault();
         }
 
-        // Windows/Linux: Ctrl + Shift + I / J / C
         if (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) {
             e.preventDefault();
         }
 
-        // macOS: Cmd (metaKey) + Option (altKey) + I / J / C / U
         if (e.metaKey && e.altKey && (key === 'i' || key === 'j' || key === 'c' || key === 'u')) {
             e.preventDefault();
         }
 
-        // View Source: Ctrl + U (Windows) or Cmd + U (macOS)
         if ((e.ctrlKey || e.metaKey) && key === 'u') {
             e.preventDefault();
         }
@@ -1549,11 +1825,10 @@
 </script>
 
 <style>
-    /* 3. Disable iOS Safari long-press callout menu & text selection */
     body {
-        -webkit-touch-callout: none; /* Disables iOS long-press menu */
-        -webkit-user-select: none;   /* Safari */
-        user-select: none;           /* Standard */
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
     }
 </style>
 </body>
