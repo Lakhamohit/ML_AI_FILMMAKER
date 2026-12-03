@@ -407,26 +407,26 @@
             <!-- Category Filters Row -->
             <div class="w-full overflow-x-auto pb-4 mb-8 no-scrollbar" id="categoryFilters">
                 <div class="flex items-center gap-2 w-max">
-                    <button onclick="filterProjects('all')" class="filter-btn active text-xs font-medium px-4 py-2 rounded-full border border-brand-accent bg-brand-accent text-black transition-all shrink-0">All Projects</button>
-                    <button onclick="filterProjects('episodic')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Episodic Series</button>
-                    <button onclick="filterProjects('shorts')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Short Films</button>
-                    <button onclick="filterProjects('vertical')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">9:16 Vertical</button>
-                    <button onclick="filterProjects('horizontal')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">16:9 Horizontal</button>
-                    <button onclick="filterProjects('spec')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Spec Ads & Trailers</button>
-                    <button onclick="filterProjects('character')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Character Turnarounds</button>
-                    <button onclick="filterProjects('scifi')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Sci-Fi & Cyberpunk</button>
-                    <button onclick="filterProjects('historical')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Historical Drama</button>
-                    <button onclick="filterProjects('thriller')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Thriller & Micro-Dramas</button>
-                    <button onclick="filterProjects('environments')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Environment Plates</button>
-                    <button onclick="filterProjects('motion')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Camera Motion Control</button>
-                    <button onclick="filterProjects('vfx')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">VFX & Composition</button>
-                    <button onclick="filterProjects('colorgrade')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">35mm Kodak Stock Grade</button>
-                    <button onclick="filterProjects('voice')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">AI Voice & Dubbing</button>
-                    <button onclick="filterProjects('score')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Music & Sound Stems</button>
-                    <button onclick="filterProjects('kling')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Kling 3.0 Omni</button>
-                    <button onclick="filterProjects('veo')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Google Veo 3.1</button>
-                    <button onclick="filterProjects('highsfield')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Highsfield AI</button>
-                    <button onclick="filterProjects('automation')" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Photoshop ExtendScript (.jsx)</button>
+                    <button onclick="filterProjects('all', this)" class="filter-btn active text-xs font-medium px-4 py-2 rounded-full border border-brand-accent bg-brand-accent text-black transition-all shrink-0">All Projects</button>
+                    <button onclick="filterProjects('episodic', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Episodic Series</button>
+                    <button onclick="filterProjects('shorts', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Short Films</button>
+                    <button onclick="filterProjects('vertical', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">9:16 Vertical</button>
+                    <button onclick="filterProjects('horizontal', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">16:9 Horizontal</button>
+                    <button onclick="filterProjects('spec', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Spec Ads & Trailers</button>
+                    <button onclick="filterProjects('character', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Character Turnarounds</button>
+                    <button onclick="filterProjects('scifi', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Sci-Fi & Cyberpunk</button>
+                    <button onclick="filterProjects('historical', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Historical Drama</button>
+                    <button onclick="filterProjects('thriller', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Thriller & Micro-Dramas</button>
+                    <button onclick="filterProjects('environments', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Environment Plates</button>
+                    <button onclick="filterProjects('motion', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Camera Motion Control</button>
+                    <button onclick="filterProjects('vfx', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">VFX & Composition</button>
+                    <button onclick="filterProjects('colorgrade', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">35mm Kodak Stock Grade</button>
+                    <button onclick="filterProjects('voice', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">AI Voice & Dubbing</button>
+                    <button onclick="filterProjects('score', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Music & Sound Stems</button>
+                    <button onclick="filterProjects('kling', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Kling 3.0 Omni</button>
+                    <button onclick="filterProjects('veo', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Google Veo 3.1</button>
+                    <button onclick="filterProjects('highsfield', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Highsfield AI</button>
+                    <button onclick="filterProjects('automation', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Photoshop ExtendScript (.jsx)</button>
                 </div>
             </div>
 
@@ -522,6 +522,25 @@
                         </div>
                     </div>
                 </div>
+
+
+                <!-- Project Card 6 -->
+                <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="shorts horizontal historical score colorgrade veo" onclick="openProjectModal(6)">
+                    <div class="aspect-video relative overflow-hidden bg-gray-900">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
+                        <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-brand-accent border border-cyan-500/30">16:9 • MUSIC VIDEO</div>
+                        <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>16:9 VIDEO</div>
+                    </div>
+                    <div class="p-5 space-y-3">
+                        <h3 class="text-lg font-bold text-white">CALL TO WARIS SHAH</h3>
+                        <p class="text-xs text-gray-400 line-clamp-2">Amrita Pritam, who wrote the poem Ajj Aakhaan Waris Shah Nu, in 1948 addressing the 18th-century Punjabi Sufi poet Waris Shah.</p>
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">Veo 3.1</span>
+                            <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">Suno AI</span>
+                            <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">35mm Grade</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -555,11 +574,11 @@
                 <div id="vault-shots" class="vault-content hidden space-y-6">
                     <div class="flex items-center gap-2 mb-6 flex-wrap">
                         <span class="text-xs text-gray-400 mr-2 font-mono">FILTER SUBJECT:</span>
-                        <button onclick="filterShotsSubject('all')" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-accent text-black font-semibold">All Subjects</button>
-                        <button onclick="filterShotsSubject('face')" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Person Face</button>
-                        <button onclick="filterShotsSubject('character')" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Full Character</button>
-                        <button onclick="filterShotsSubject('environment')" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Environment</button>
-                        <button onclick="filterShotsSubject('prop')" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Props & Detail</button>
+                        <button onclick="filterShotsSubject('all', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-accent text-black font-semibold">All Subjects</button>
+                        <button onclick="filterShotsSubject('face', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Person Face</button>
+                        <button onclick="filterShotsSubject('character', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Full Character</button>
+                        <button onclick="filterShotsSubject('environment', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Environment</button>
+                        <button onclick="filterShotsSubject('prop', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Props & Detail</button>
                     </div>
                     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="shotsGrid"></div>
                 </div>
@@ -1057,23 +1076,30 @@
         }
 
 
-        function filterShotsSubject(subject) {
+        function filterShotsSubject(subject, btnEl) {
             document.querySelectorAll('.shot-sub-filter').forEach(btn => {
                 btn.classList.remove('bg-brand-accent', 'text-black', 'font-semibold');
                 btn.classList.add('bg-brand-card', 'text-gray-300');
             });
-            event.target.classList.add('bg-brand-accent', 'text-black', 'font-semibold');
-            event.target.classList.remove('bg-brand-card', 'text-gray-300');
+            const target = btnEl || (typeof event !== 'undefined' && event ? event.target : null);
+            if (target) {
+                target.classList.add('bg-brand-accent', 'text-black', 'font-semibold');
+                target.classList.remove('bg-brand-card', 'text-gray-300');
+            }
             renderShots(subject);
         }
 
 
-        function filterProjects(cat) {
+        function filterProjects(cat, btnEl) {
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.classList.remove('active', 'bg-brand-accent', 'text-black', 'border-brand-accent');
                 btn.classList.add('bg-brand-card', 'text-gray-300', 'border-brand-border');
             });
-            event.currentTarget.classList.add('active', 'bg-brand-accent', 'text-black', 'border-brand-accent');
+            const target = btnEl || (typeof event !== 'undefined' && event ? event.currentTarget : null);
+            if (target) {
+                target.classList.add('active', 'bg-brand-accent', 'text-black', 'border-brand-accent');
+                target.classList.remove('bg-brand-card', 'text-gray-300', 'border-brand-border');
+            }
             const cards = document.querySelectorAll('.project-card');
             cards.forEach(card => {
                 const cardCategories = card.getAttribute('data-category') || '';
@@ -1241,15 +1267,16 @@
                 videoUrl: "https://www.youtube.com/embed/NdTW36APRgY",
                 videoRatio: "9/16",
                 gallery: makeProjectGallery("agent-maya-turnarounds")
-            }
-        };
-
+            },
             6: {
                 title: "CALL TO WARIS SHAH",
-                category: "16:9 •  K",
+                category: "16:9 • MUSIC VIDEO",
                 desc: "Amrita Pritam, who wrote the poem Ajj Aakhaan Waris Shah Nu, in 1948 addressing the 18th-century Punjabi Sufi poet Waris Shah.",
+                beforeImg: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+                afterImg: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+                tech: "Google Veo 3.1 • Suno AI • 35mm Kodak Stock Grade • DaVinci Resolve",
                 videoUrl: "https://www.dropbox.com/scl/fi/s47vc1v82lu7kbzg68dyg/MUSIC-VIDEO.mp4?rlkey=hhojs3swfj6l1qp8zz584ixph&st=hm71nqs5&raw=1",
-                videoRatio: "16/9"
+                videoRatio: "16/9",
                 gallery: makeProjectGallery("CALL_TO_WARIS_SHAH")
             }
         };
@@ -1260,12 +1287,12 @@
             if (!data) return;
 
 
-            document.getElementById('modalTitle').innerText = data.title;
-            document.getElementById('modalCategoryBadge').innerText = data.category;
-            document.getElementById('modalDescription').innerText = data.desc;
-            document.getElementById('beforeImage').src = data.beforeImg;
-            document.getElementById('afterImage').src = data.afterImg;
-            document.getElementById('modalTechStack').innerText = data.tech;
+            document.getElementById('modalTitle').innerText = data.title || '';
+            document.getElementById('modalCategoryBadge').innerText = data.category || '';
+            document.getElementById('modalDescription').innerText = data.desc || '';
+            document.getElementById('beforeImage').src = data.beforeImg || 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80';
+            document.getElementById('afterImage').src = data.afterImg || 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80';
+            document.getElementById('modalTechStack').innerText = data.tech || 'AI Cinema Pipeline';
 
 
             // Linked Project Video Handling with Auto Aspect-Ratio Sizing
@@ -1300,6 +1327,8 @@
                     vid.src = data.videoUrl;
                     vid.className = 'w-full h-full object-contain';
                     vid.controls = true;
+                    vid.setAttribute('controlsList', 'nodownload');
+                    vid.oncontextmenu = () => false;
                     vid.playsInline = true;
                     vid.preload = 'metadata';
                     vid.onloadedmetadata = () => {
@@ -1412,6 +1441,16 @@
 
         // --- 10. UTILITY HELPERS ---
         function copyToClipboard(text, msg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => {
+                    fallbackCopy(text, msg);
+                });
+            } else {
+                fallbackCopy(text, msg);
+            }
+        }
+
+        function fallbackCopy(text, msg) {
             const el = document.createElement('textarea');
             el.value = text;
             document.body.appendChild(el);
@@ -1468,6 +1507,14 @@
             renderAngles();
             initSlider();
         };
+
+        // Close modals when clicking outside or pressing Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal('showreelModal');
+                closeModal('projectModal');
+            }
+        });
     </script>
 
 
