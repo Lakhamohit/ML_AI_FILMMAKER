@@ -416,7 +416,7 @@
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
                         <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
                         <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-cyan-400 border border-cyan-500/30">16:9 • EPISODIC</div>
-                        <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-gray-300">EP 01-04</div>
+                        <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>EP 01-04 • VIDEO</div>
                     </div>
                     <div class="p-5 space-y-3">
                         <h3 class="text-lg font-bold text-white group-hover:text-brand-accent">NEON DRIFT 2099</h3>
@@ -435,6 +435,7 @@
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
                         <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
                         <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-brand-gold border border-amber-500/30">16:9 • SHORT FILM</div>
+                        <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>VIDEO</div>
                     </div>
                     <div class="p-5 space-y-3">
                         <h3 class="text-lg font-bold text-white">THE LAST MONK</h3>
@@ -452,6 +453,7 @@
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
                         <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
                         <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-purple-400 border border-purple-500/30">9:16 • VERTICAL REEL</div>
+                        <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>VIDEO</div>
                     </div>
                     <div class="p-5 space-y-3">
                         <h3 class="text-lg font-bold text-white">CHRONOS: MICRO-DRAMA</h3>
@@ -468,7 +470,8 @@
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="spec horizontal highsfield" onclick="openProjectModal(4)">
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
                         <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
-                        <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-green-400 border border-green-500/30">SPEC COMMERCIAL</div>
+                        <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-green-400 border border-green-500/30">1:1 • SPEC COMMERCIAL</div>
+                        <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>1:1 VIDEO</div>
                     </div>
                     <div class="p-5 space-y-3">
                         <h3 class="text-lg font-bold text-white">AURA HYPERCAR</h3>
@@ -485,7 +488,8 @@
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="character automation" onclick="openProjectModal(5)">
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
                         <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
-                        <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-pink-400 border border-pink-500/30">CHARACTER LOCK</div>
+                        <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-pink-400 border border-pink-500/30">9:16 • CHARACTER LOCK</div>
+                        <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>VIDEO</div>
                     </div>
                     <div class="p-5 space-y-3">
                         <h3 class="text-lg font-bold text-white">AGENT MAYA: TURNAROUNDS</h3>
@@ -725,6 +729,18 @@
                 <p id="modalDescription" class="text-xs sm:text-sm text-gray-400">Detailed narrative logline goes here.</p>
 
 
+                <!-- Linked Project Video Block (Auto Aspect Ratio) -->
+                <div id="modalVideoSection" class="hidden space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-mono text-brand-accent">LINKED PROJECT VIDEO</h4>
+                        <span id="modalVideoBadge" class="text-[10px] font-mono text-gray-400">AUTO-FIT</span>
+                    </div>
+                    <div id="modalVideoFrame" class="w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center" style="aspect-ratio: 16 / 9;">
+                        <!-- Populated dynamically by openProjectModal -->
+                    </div>
+                </div>
+
+
                 <div>
                     <h4 class="text-xs font-mono text-brand-accent mb-2">BEFORE/AFTER: RAW PLATE VS FINAL COLOR GRADE & CLEANUP</h4>
                     <div class="comparison-slider h-64 sm:h-80 rounded-xl border border-brand-border" id="sliderBox">
@@ -961,7 +977,7 @@
             if(container) {
                 const filtered = filterSubject === 'all' ? shotTypes : shotTypes.filter(s => s.subject === filterSubject);
                 container.innerHTML = filtered.map(s => `
-                    <div class="bg-brand-card p-5 rounded-2xl border border-brand-border space-y-3 card-hover-effect vault-card" data-title="{s.desc.toLowerCase()}">
+                    <div class="bg-brand-card p-5 rounded-2xl border border-brand-border space-y-3 card-hover-effect vault-card" data-title="${s.name.toLowerCase()}" data-desc="${s.desc.toLowerCase()}">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-mono text-brand-gold bg-amber-950/40 px-2 py-0.5 rounded border border-amber-500/30 uppercase">${s.size}</span>
                             <span class="text-[10px] font-mono text-gray-400 uppercase">${s.subject}</span>
@@ -1149,11 +1165,61 @@
 
 
         const projectData = {
-            1: { title: "NEON DRIFT 2099", category: "16:9 • EPISODIC SERIES", desc: "Sci-Fi cyberpunk thriller series exploring AI identity across consistent futuristic environments.", beforeImg: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80", afterImg: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80", tech: "Kling 3.0 Omni • ElevenLabs • ControlNet • 35mm Anamorphic", gallery: makeProjectGallery("neon-drift-2099") },
-            2: { title: "THE LAST MONK", category: "16:9 • SHORT FILM", desc: "High-altitude cinematic narrative demonstrating 35mm film grain aesthetic and facial consistency.", beforeImg: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80", afterImg: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80", tech: "Google Veo 3.1 • Midjourney v6 • Kodak Vision3 Stock", gallery: makeProjectGallery("the-last-monk") },
-            3: { title: "CHRONOS: MICRO-DRAMA", category: "9:16 • VERTICAL REEL", desc: "Fast-paced vertical episodic trailer optimized for TikTok & Shorts with synthetic audio dialogue.", beforeImg: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80", afterImg: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80", tech: "Runway Gen-3 Alpha • Suno AI • ElevenLabs Dubbing", gallery: makeProjectGallery("chronos-micro-drama") },
-            4: { title: "AURA HYPERCAR", category: "SPEC COMMERCIAL", desc: "High-speed automotive spec commercial with reflections, hard surface modeling, and dynamic camera pans.", beforeImg: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80", afterImg: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80", tech: "Higgsfield Soul • Adobe After Effects Post • Ray-traced Reflections", gallery: makeProjectGallery("aura-hypercar") },
-            5: { title: "AGENT MAYA: TURNAROUNDS", category: "CHARACTER LOCK", desc: "Multi-angle facial & costume turnaround sheet proving character consistency across 50+ scenes.", beforeImg: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80", afterImg: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80", tech: "SDXL LoRA • FaceID ControlNet • Photoshop ExtendScript (.jsx)", gallery: makeProjectGallery("agent-maya-turnarounds") }
+            1: {
+                title: "NEON DRIFT 2099",
+                category: "16:9 • EPISODIC SERIES",
+                desc: "Sci-Fi cyberpunk thriller series exploring AI identity across consistent futuristic environments.",
+                beforeImg: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+                afterImg: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+                tech: "Kling 3.0 Omni • ElevenLabs • ControlNet • 35mm Anamorphic",
+                videoUrl: "https://www.youtube.com/embed/TlyBpUTx8yM",
+                videoRatio: "16/9",
+                gallery: makeProjectGallery("neon-drift-2099")
+            },
+            2: {
+                title: "THE LAST MONK",
+                category: "16:9 • SHORT FILM",
+                desc: "High-altitude cinematic narrative demonstrating 35mm film grain aesthetic and facial consistency.",
+                beforeImg: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80",
+                afterImg: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80",
+                tech: "Google Veo 3.1 • Midjourney v6 • Kodak Vision3 Stock",
+                videoUrl: "https://www.youtube.com/embed/Qg-itznl0hc",
+                videoRatio: "16/9",
+                gallery: makeProjectGallery("the-last-monk")
+            },
+            3: {
+                title: "CHRONOS: MICRO-DRAMA",
+                category: "9:16 • VERTICAL REEL",
+                desc: "Fast-paced vertical episodic trailer optimized for TikTok & Shorts with synthetic audio dialogue.",
+                beforeImg: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
+                afterImg: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
+                tech: "Runway Gen-3 Alpha • Suno AI • ElevenLabs Dubbing",
+                videoUrl: "https://www.youtube.com/embed/lxfyu5hUul8",
+                videoRatio: "9/16",
+                gallery: makeProjectGallery("chronos-micro-drama")
+            },
+            4: {
+                title: "AURA HYPERCAR",
+                category: "1:1 • ACTION SEQUENCE",
+                desc: "High-speed automotive spec commercial with reflections, hard surface modeling, and dynamic camera pans.",
+                beforeImg: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80",
+                afterImg: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80",
+                tech: "Higgsfield Soul • Adobe After Effects Post • Ray-traced Reflections",
+                videoUrl: "https://www.dropbox.com/scl/fi/kc704ey1djy47e85h738t/ACTION-VIDEO.mp4?rlkey=crqr3e0pc64w1efefp992x1zp&st=hm71nqs5&raw=1",
+                videoRatio: "1/1",
+                gallery: makeProjectGallery("aura-hypercar")
+            },
+            5: {
+                title: "AGENT MAYA: TURNAROUNDS",
+                category: "9:16 • CHARACTER LOCK",
+                desc: "Multi-angle facial & costume turnaround sheet proving character consistency across 50+ scenes.",
+                beforeImg: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80",
+                afterImg: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80",
+                tech: "SDXL LoRA • FaceID ControlNet • Photoshop ExtendScript (.jsx)",
+                videoUrl: "https://www.youtube.com/embed/NdTW36APRgY",
+                videoRatio: "9/16",
+                gallery: makeProjectGallery("agent-maya-turnarounds")
+            }
         };
 
 
@@ -1168,6 +1234,66 @@
             document.getElementById('beforeImage').src = data.beforeImg;
             document.getElementById('afterImage').src = data.afterImg;
             document.getElementById('modalTechStack').innerText = data.tech;
+
+
+            // Linked Project Video Handling with Auto Aspect-Ratio Sizing
+            const videoSection = document.getElementById('modalVideoSection');
+            const videoFrame = document.getElementById('modalVideoFrame');
+            const videoBadge = document.getElementById('modalVideoBadge');
+            const ratioStr = data.videoRatio || '16/9';
+
+            if (data.videoUrl) {
+                videoSection.classList.remove('hidden');
+                videoBadge.innerText = `${ratioStr.replace('/', ':')} FORMAT`;
+                videoFrame.style.aspectRatio = ratioStr.replace('/', ' / ');
+
+                const parts = ratioStr.split('/').map(Number);
+                const numericRatio = (parts.length === 2 && parts[1] > 0) ? (parts[0] / parts[1]) : (16 / 9);
+
+                if (numericRatio < 0.8) {
+                    // Portrait (e.g., 9:16)
+                    videoFrame.className = "w-full max-w-xs mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
+                } else if (numericRatio <= 1.2) {
+                    // Square (e.g., 1:1)
+                    videoFrame.className = "w-full max-w-md mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
+                } else {
+                    // Widescreen / Ultrawide (e.g., 16:9, 21:9)
+                    videoFrame.className = "w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
+                }
+
+                const isDirectMp4 = /\.(mp4|webm|ogv)(\?.*)?$/i.test(data.videoUrl) || data.videoUrl.includes('raw=1');
+                if (isDirectMp4) {
+                    videoFrame.innerHTML = '';
+                    const vid = document.createElement('video');
+                    vid.src = data.videoUrl;
+                    vid.className = 'w-full h-full object-contain';
+                    vid.controls = true;
+                    vid.playsInline = true;
+                    vid.preload = 'metadata';
+                    vid.onloadedmetadata = () => {
+                        if (vid.videoWidth && vid.videoHeight) {
+                            const detectedRatio = vid.videoWidth / vid.videoHeight;
+                            videoFrame.style.aspectRatio = `${vid.videoWidth} / ${vid.videoHeight}`;
+                            videoBadge.innerText = `${vid.videoWidth}x${vid.videoHeight} AUTO-FIT`;
+                            if (detectedRatio < 0.8) {
+                                videoFrame.className = "w-full max-w-xs mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
+                            } else if (detectedRatio <= 1.2) {
+                                videoFrame.className = "w-full max-w-md mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
+                            } else {
+                                videoFrame.className = "w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
+                            }
+                        }
+                    };
+                    videoFrame.appendChild(vid);
+                } else {
+                    videoFrame.innerHTML = `
+                        <iframe src="${data.videoUrl}" class="w-full h-full" allowfullscreen></iframe>
+                    `;
+                }
+            } else {
+                videoSection.classList.add('hidden');
+                videoFrame.innerHTML = '';
+            }
 
 
             // Reset Slider
@@ -1219,6 +1345,10 @@
             document.getElementById(modalId).classList.add('hidden');
             if (modalId === 'showreelModal') {
                 document.getElementById('showreelIframe').src = '';
+            }
+            if (modalId === 'projectModal') {
+                const videoFrame = document.getElementById('modalVideoFrame');
+                if (videoFrame) videoFrame.innerHTML = '';
             }
         }
 
@@ -1307,15 +1437,6 @@
             initSlider();
         };
     </script>
-</body>
-</html>
-
-
-
-
-
-
-
 
 
 <script>
@@ -1356,4 +1477,5 @@
         user-select: none;           /* Standard */
     }
 </style>
-
+</body>
+</html>
