@@ -338,16 +338,22 @@
     .ml-bot-chips {
       padding: 8px 12px;
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
-      overflow-x: auto;
+      max-height: 82px;
+      overflow-y: auto;
       border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-      scrollbar-width: none;
+      scrollbar-width: thin;
+      scrollbar-color: #00f2fe transparent;
     }
     .ml-bot-chips::-webkit-scrollbar {
-      display: none;
+      width: 4px;
+    }
+    .ml-bot-chips::-webkit-scrollbar-thumb {
+      background: #00f2fe;
+      border-radius: 4px;
     }
     .ml-chip {
-      flex-shrink: 0;
       padding: 5px 10px;
       border-radius: 999px;
       font-family: inherit;
@@ -356,7 +362,7 @@
       color: var(--text-color, #f3f4f6);
       border: 1px solid var(--border-color, rgba(255, 255, 255, 0.18));
       cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
     }
     .ml-chip:hover {
       border-color: #00f2fe;
