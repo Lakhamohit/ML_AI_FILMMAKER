@@ -1,65 +1,136 @@
 /**
- * ML AI FILMMAKER — Modular Portfolio AI Assistant Widget (chatbot.js)
- * Completely standalone file: injects its own styles, UI, and interactive knowledge base
- * while automatically syncing with your active portfolio theme variables (--bg-color, --text-color, --surface-bg, --border-color).
+ * ML AI FILMMAKER — Modular Portfolio AI Assistant Widget (chatbot-v2.js)
+ * Completely standalone file with expanded HR / Recruiter & Client Hiring Brain.
+ * Syncs automatically with your active portfolio theme variables (--bg-color, --text-color, --surface-bg, --border-color).
  *
  * How to connect to your main HTML file:
  * Add just ONE line before </body>:
- *   <script src="chatbot.js" defer></script>
+ *   <script src="chatbot-v2.js" defer></script>
  */
 (function () {
   if (window.__ML_AI_CHATBOT_LOADED__) return;
   window.__ML_AI_CHATBOT_LOADED__ = true;
 
-  // --- 1. PORTFOLIO KNOWLEDGE BASE & DIRECTORIAL ASSISTANT ENGINE ---
+  // --- 1. PORTFOLIO & HR RECRUITER KNOWLEDGE BASE ---
   const BOT_CONFIG = {
     name: "ML AI STUDIO BOT",
-    subtitle: "Directorial & Pipeline Assistant",
+    subtitle: "HR, Hiring & Pipeline Assistant",
     email: "lakhwinderdasslakha10@gmail.com",
     youtube: "https://www.youtube.com/@mohitaiuniverse",
     linkedin: "https://in.linkedin.com/in/er-mohit-lakha",
     portfolioUrl: "https://lakhamohit.github.io/ML_AI_Filmmaker/",
     quickPrompts: [
-      "What AI tools do you use?",
-      "Episode turnaround & workflow?",
-      "Show me featured projects",
-      "How to hire / book inquiry?"
+      "Why hire Mohit? (Strengths)",
+      "Studio & Team Experience",
+      "Availability, Notice & Location",
+      "Tools, Workflow & Turnaround",
+      "Salary / Freelance Rates",
+      "Contact & Resume / Inquiry"
     ]
   };
 
   const KNOWLEDGE_BASE = [
+    // Greetings
     {
-      keywords: ["hi", "hello", "hey", "namaste", "yo", "hola", "start"],
+      keywords: ["hi", "hello", "hey", "namaste", "yo", "hola", "start", "good morning", "good evening"],
       reply:
-        "Welcome to ML AI FILMMAKER! I am your Studio Pipeline Assistant. Ask me about Mohit's generative filmmaking stack (Veo 3.1, Kling 3.0 Omni, Higgsfield AI), 2-3 day episodic turnaround, 100-shot cinematic vault, or project bookings."
+        "Hello! Welcome to ML AI FILMMAKER. I am Mohit Lakha's Studio & HR Assistant. Whether you are a recruiter, producer, or client, ask me about his studio experience, AI filmmaking toolchain, 2-3 day episode turnaround, availability, relocation/remote readiness, or portfolio projects!"
     },
+
+    // HR: Why hire Mohit / Unique Value Proposition / Strengths
     {
-      keywords: ["tool", "tools", "stack", "pipeline", "software", "veo", "kling", "higgsfield", "highsfield", "sora", "runway", "midjourney", "elevenlabs", "suno", "flow"],
+      keywords: ["why hire", "strength", "strengths", "unique", "stand out", "value", "best", "skill", "skills", "fit", "qualify", "qualification", "capabilit"],
       reply:
-        "Generative Toolchain & Stack:\n• Video & Physics: Kling 3.0 Omni, Google Veo 3.1, Higgsfield AI, Runway Gen-3 Alpha, OpenAI Sora\n• Character & Concept Lock: SDXL LoRA, FaceID ControlNet, Midjourney v6\n• Audio & Scoring: ElevenLabs (Voice Lock & Dubbing), Suno AI, Google Flow Music\n• Post & Automation: Premiere Pro, After Effects, DaVinci Resolve, Photoshop ExtendScript (.jsx)"
+        "Why Hire Mohit Lakha (Key Strengths):\n• Proven Production Speed: Delivers complete script-to-screen AI episodes (visuals, character sheets, angles, sound stems) in 2-3 days.\n• Engineering + Cinema Mindset: Combines technical precision (spatial locks, eye-line continuity, custom Photoshop .jsx automation, Python/PyTorch pipelines) with classic 35mm/70mm film grammar.\n• 100% Character & Environment Lock: Eliminates AI drift using modular turnaround sheets, empty environment plates, and isolated prop sheets.\n• Fast Troubleshooting: Diagnoses generative artifacts and rewrites prompts with physical/optical workarounds under tight studio deadlines."
     },
+
+    // HR: Experience & Studio Background
     {
-      keywords: ["turnaround", "time", "fast", "days", "delivery", "episode", "speed", "schedule", "process", "workflow"],
+      keywords: ["experience", "background", "studio", "team", "work history", "past work", "role", "roles", "job", "previous", "company", "hkk", "collaborat"],
       reply:
-        "Production Metrics & Workflow:\n• Turnaround: 2-3 Days per episode (Script-to-Screen)\n• Character Lock: 100% multi-angle facial & wardrobe consistency\n• Modular Pipeline: Empty environment plates + full-body character turnaround sheets + isolated prop sheets + camera motion control & stem mixing."
+        "Studio & Production Experience:\n• Role: AI Visual & Video Artist in a 7-member commercial AI filmmaking production team.\n• Core Responsibilities: Translating producer and director scripts into complete scenes, multi-angle character turnaround sheets, 30 AD & modern environment plates, dynamic camera framing, and episodic cuts.\n• Track Record: Delivered multi-episode vertical micro-dramas, historical series, sci-fi prototypes, and music videos on strict 2-3 day episode sprints, alongside studio media cataloging and multilingual dubbing benchmarks."
     },
+
+    // HR: Availability, Notice Period, Relocation & Remote Work
+    {
+      keywords: ["availab", "notice", "join", "joining", "immediate", "remote", "hybrid", "onsite", "on-site", "relocat", "location", "noida", "india", "timezone", "time zone", "shift", "full time", "full-time", "freelance", "contract"],
+      reply:
+        "Availability & Work Preferences:\n• Employment Types: Open to Full-Time roles, Studio Retainers, Contract/Episodic sprints, and Freelance Directing/AI Artist commissions.\n• Location & Setup: Based in Noida / NCR, India — fully equipped for Remote global collaboration (flexible across US/UK/EU/IST production overlap) as well as On-site/Hybrid roles.\n• Onboarding: Ready for immediate discussion and fast project kickoff. Email lakhwinderdasslakha10@gmail.com to confirm exact start dates."
+    },
+
+    // HR: Compensation, Salary, Budget & Rates
+    {
+      keywords: ["salary", "ctc", "package", "rate", "rates", "price", "pricing", "cost", "quote", "budget", "pay", "compensation", "per episode", "hourly"],
+      reply:
+        "Compensation & Project Pricing:\n• Full-Time / Retainer: Flexible and competitive based on role scope, studio scale, and responsibilities.\n• Episodic / Commercial Projects: Quoted per episode, per minute of finished video, or per asset pack (character sheets + environment plates + final cut).\n• Next Step: Share your script length, target aspect ratio (9:16 or 16:9), and deadline via lakhwinderdasslakha10@gmail.com for a tailored quote within 24 hours."
+    },
+
+    // HR: Education & Technical Background
+    {
+      keywords: ["education", "degree", "college", "study", "engineer", "engineering", "technical", "coding", "python", "script", "automation"],
+      reply:
+        "Education & Technical Edge:\n• Engineering graduate (Er. Mohit Lakha) blending technical problem-solving with visual storytelling.\n• Beyond prompt engineering, Mohit builds custom Adobe Photoshop ExtendScript (.jsx) batch automation, local Python/PyTorch diffusion workflows, and automated media/dubbing pipelines on macOS."
+    },
+
+    // HR: Teamwork, Communication & Handling Revisions/Feedback
+    {
+      keywords: ["teamwork", "communication", "feedback", "revision", "revisions", "pressure", "deadline", "deadlines", "collaborate", "leadership", "conflict"],
+      reply:
+        "Collaboration & Revision Workflow:\n• Experienced working directly with producers, directors, and team leads to break scripts into shot-by-shot visual boards.\n• Fast Iteration: Because environments, characters, and props are locked in separate modular passes before animation, client or director revisions are isolated and resolved rapidly without regenerating an entire scene from scratch."
+    },
+
+    // HR: AI Copyright, Ethics & Commercial Safety
+    {
+      keywords: ["copyright", "legal", "safe", "safety", "commercial", "rights", "ethics", "disclosure", "original", "watermark"],
+      reply:
+        "Commercial Readiness & AI Transparency:\n• Workflows are built around commercial-grade studio platforms (Google Veo 3.1, Kling 3.0 Ultra/Omni, Higgsfield AI, ElevenLabs, Adobe Creative Cloud) with clean, artifact-free 35mm/70mm film aesthetics.\n• Follows transparent AI content disclosure standards and protects client scripts, custom LoRAs, and unreleased episode assets under strict confidentiality."
+    },
+
+    // HR: Resume / CV / Portfolio Links
+    {
+      keywords: ["resume", "cv", "linkedin", "youtube", "channel", "link", "links", "profile", "social"],
+      reply:
+        "Official Profiles & Resume Request:\n• LinkedIn: https://in.linkedin.com/in/er-mohit-lakha\n• YouTube Showcase: https://www.youtube.com/@mohitaiuniverse\n• Live Portfolio: https://lakhamohit.github.io/ML_AI_Filmmaker/\n• Request PDF Resume / CV: Email lakhwinderdasslakha10@gmail.com and Mohit will send his latest CV and private episodic screener links."
+    },
+
+    // Tools & Generative Stack
+    {
+      keywords: ["tool", "tools", "stack", "pipeline", "software", "veo", "kling", "higgsfield", "highsfield", "sora", "runway", "midjourney", "elevenlabs", "suno", "flow", "davinci", "premiere", "photoshop"],
+      reply:
+        "Generative Toolchain & Stack:\n• Video & Physics: Kling 3.0 Omni, Google Veo 3.1, Higgsfield AI, Runway Gen-3 Alpha, OpenAI Sora\n• Character & Concept Lock: SDXL LoRA, FaceID ControlNet, Midjourney v6\n• Audio & Scoring: ElevenLabs (Voice Lock & Multilingual Dubbing), Suno AI, Google Flow Music\n• Post & Automation: DaVinci Resolve, Premiere Pro, After Effects, Photoshop ExtendScript (.jsx)"
+    },
+
+    // Turnaround & Production Workflow
+    {
+      keywords: ["turnaround", "time", "fast", "days", "delivery", "episode", "speed", "schedule", "process", "workflow", "how do you work"],
+      reply:
+        "Production Metrics & 4-Stage Pipeline:\n• Turnaround: 2-3 Days per episode (Script-to-Screen)\n• Character Lock: 100% multi-angle facial & costume consistency\n1. Pre-Production Lock: Full-body character turnaround sheets + opposite-angle empty environment plates + prop sheets.\n2. Motion Synthesis: Physics-accurate video generation in Kling 3.0 / Veo 3.1 / Higgsfield.\n3. Audio & Voice: ElevenLabs voice acting/dubbing + custom stem scoring.\n4. Finishing: DaVinci Resolve / Premiere color grading (35mm Kodak stock look) & sound mix."
+    },
+
+    // Featured Projects & Showreel
     {
       keywords: ["project", "projects", "work", "works", "showreel", "reel", "film", "films", "video", "videos", "waris", "neon", "monk", "chronos", "aura", "maya"],
       reply:
-        "Featured Productions on this Portfolio:\n1. NEON DRIFT 2099 (16:9 Sci-Fi Episodic Series)\n2. THE LAST MONK (16:9 35mm Historical Short Film)\n3. CHRONOS: MICRO-DRAMA (9:16 Vertical Thriller)\n4. AURA HYPERCAR (1:1 Automotive Action Spec Ad)\n5. AGENT MAYA: TURNAROUNDS (9:16 Character Lock)\n6. CALL TO WARIS SHAH (16:9 Cinematic Music Video Tribute)\n\nTip: Click 'Explore Works' or any project card to view before/after color grades and linked videos."
+        "Featured Productions on this Portfolio:\n1. NEON DRIFT 2099 (16:9 Sci-Fi Episodic Series)\n2. THE LAST MONK (16:9 35mm Historical Short Film)\n3. CHRONOS: MICRO-DRAMA (9:16 Vertical Thriller)\n4. AURA HYPERCAR (1:1 Automotive Action Spec Ad)\n5. AGENT MAYA: TURNAROUNDS (9:16 Character Lock)\n6. CALL TO WARIS SHAH (16:9 Cinematic Music Video Tribute)\n\nTip: Click 'Watch 60s Reel' in the hero section or click any project card to inspect before/after color grades and videos."
     },
+
+    // Knowledge Vault & 100 Shots
     {
       keywords: ["shot", "shots", "vault", "camera", "lens", "lenses", "35mm", "85mm", "angle", "angles", "principle", "principles", "animation"],
       reply:
         "Cinematic Knowledge Vault:\n• 12 Principles of Animation adapted for AI keyframe & motion control\n• 100 Complete Camera Shot Types across 10 categories (Environment, Full Character, Medium, Close-Up, Eye/Micro, Prop/Macro, POV, Dynamic Motion, Composition, Special Optics)\n• Lens Focal Length Guide (8mm Fisheye to 300mm Telephoto)\n• Camera Angles & Motions (Dolly Zoom, 360 Orbit, Dutch Tilt, Whip Pan)"
     },
+
+    // Booking / Contact
     {
-      keywords: ["hire", "book", "booking", "contact", "email", "price", "pricing", "cost", "quote", "inquiry", "collab", "collaborate"],
+      keywords: ["hire", "book", "booking", "contact", "email", "inquiry", "interview", "call", "meeting", "schedule"],
       reply:
-        "Available for directorial hiring, episodic AI series production, spec commercials, and studio pipeline consulting.\n• Direct Email: lakhwinderdasslakha10@gmail.com\n• YouTube: @mohitaiuniverse\n• LinkedIn: er-mohit-lakha\n\nYou can also scroll to the 'Book Inquiry' section or click 'Copy Email' below."
+        "Schedule an Interview or Book a Project:\n• Direct Email: lakhwinderdasslakha10@gmail.com\n• LinkedIn: https://in.linkedin.com/in/er-mohit-lakha\n• YouTube: https://www.youtube.com/@mohitaiuniverse\n\nClick 'Book Inquiry' in the top navigation bar or email directly to set up an interview or discovery call."
     },
+
+    // About / Bio
     {
-      keywords: ["who", "mohit", "about", "filmmaker", "director", "bio"],
+      keywords: ["who", "mohit", "about", "filmmaker", "director", "bio", "introduce", "yourself"],
       reply:
         "Mohit Lakha (ML AI FILMMAKER) is an AI Filmmaker & Generative Director specializing in script-to-screen episodic micro-dramas, 35mm/70mm photorealistic visual pipelines, multi-angle character lock, and high-fidelity sound stem mixing."
     }
@@ -67,9 +138,8 @@
 
   function generateBotResponse(rawInput) {
     const query = rawInput.toLowerCase().trim();
-    if (!query) return "Type a question about tools, projects, shots, or booking!";
+    if (!query) return "Ask an HR, hiring, or pipeline question—or tap one of the quick prompts below!";
 
-    // Check live DOM projects or vault shots if user asks about a specific term
     let bestMatch = null;
     let bestScore = 0;
 
@@ -77,7 +147,7 @@
       let score = 0;
       for (const kw of entry.keywords) {
         if (query.includes(kw)) {
-          score += kw.length > 4 ? 2 : 1;
+          score += kw.length > 5 ? 3 : kw.length > 3 ? 2 : 1;
         }
       }
       if (score > bestScore) {
@@ -102,7 +172,7 @@
     }
 
     return (
-      "I can help with Mohit's AI Filmmaking Pipeline (Veo 3.1, Kling 3.0 Omni, Higgsfield AI), 2-3 day episode turnaround, 100-shot cinematic vault, featured films, or booking inquiries. Try clicking one of the quick prompts below or email lakhwinderdasslakha10@gmail.com!"
+      "Great question! For specific HR inquiries, custom quotes, or private episode screeners, reach out directly at lakhwinderdasslakha10@gmail.com or connect on LinkedIn (er-mohit-lakha). You can also ask me about Mohit's strengths, studio experience, availability, or AI tools!"
     );
   }
 
@@ -146,9 +216,9 @@
       position: fixed;
       bottom: 84px;
       right: 24px;
-      width: 370px;
+      width: 380px;
       max-width: calc(100vw - 32px);
-      height: 510px;
+      height: 525px;
       max-height: calc(100vh - 115px);
       z-index: 9991;
       display: flex;
@@ -244,7 +314,7 @@
       line-height: 1.5;
     }
     .ml-msg {
-      max-width: 86%;
+      max-width: 88%;
       padding: 10px 12px;
       border-radius: 12px;
       white-space: pre-line;
@@ -338,8 +408,8 @@
     const launcher = document.createElement("button");
     launcher.id = "ml-bot-launcher";
     launcher.type = "button";
-    launcher.setAttribute("aria-label", "Open AI Studio Assistant");
-    launcher.innerHTML = `<span class="ml-bot-pulse"></span><span>AI Assistant</span>`;
+    launcher.setAttribute("aria-label", "Open HR & AI Studio Assistant");
+    launcher.innerHTML = `<span class="ml-bot-pulse"></span><span>AI & HR Assistant</span>`;
 
     const win = document.createElement("div");
     win.id = "ml-bot-window";
@@ -362,7 +432,7 @@
       <div class="ml-bot-messages" id="ml-bot-messages"></div>
       <div class="ml-bot-chips" id="ml-bot-chips"></div>
       <form class="ml-bot-input-row" id="ml-bot-form">
-        <input type="text" id="ml-bot-input" placeholder="Ask about tools, films, shots..." autocomplete="off" />
+        <input type="text" id="ml-bot-input" placeholder="Ask HR, hiring, tools, or project Qs..." autocomplete="off" />
         <button type="submit" id="ml-bot-send">Send</button>
       </form>
     `;
@@ -388,7 +458,7 @@
     function resetChat() {
       messagesEl.innerHTML = "";
       appendMessage(
-        "Hello! I am Mohit's standalone AI Filmmaker Assistant. Ask me about the generative stack, episode turnaround, 100-shot vault, or project bookings.",
+        "Hello! I am Mohit's HR & Studio Pipeline Assistant. Ask me why studios hire Mohit, his team experience, availability, rates, or his 2-3 day AI filmmaking workflow.",
         "bot"
       );
     }
