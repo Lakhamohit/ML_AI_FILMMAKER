@@ -533,7 +533,7 @@
     <div class="aspect-square max-w-md mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
 
 <video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-               <source src=" https://www.dropbox.com/scl/fi/kc704ey1djy47e85h738t/ACTION-VIDEO.mp4?rlkey=crqr3e0pc64w1efefp992x1zp&st=hm71nqs5&raw=1 " type="video/mp4">
+               <source src="https://www.dropbox.com/scl/fi/kc704ey1djy47e85h738t/ACTION-VIDEO.mp4?rlkey=crqr3e0pc64w1efefp992x1zp&st=hm71nqs5&raw=1" type="video/mp4">
     Your browser does not support the video tag.
 </video>
         
@@ -553,7 +553,7 @@
     <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
 
 <video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-                <source src=" https://www.dropbox.com/scl/fi/wxefe9e1zqb0uyubhhxai/THE-LIGHT-UPON-YOUR-FACE.mp4?rlkey=n8n33qr9f0nta5eii4394d1yt&st=hm71nqs5&raw=1 " type="video/mp4">
+                <source src="https://www.dropbox.com/scl/fi/wxefe9e1zqb0uyubhhxai/THE-LIGHT-UPON-YOUR-FACE.mp4?rlkey=n8n33qr9f0nta5eii4394d1yt&st=hm71nqs5&raw=1" type="video/mp4">
     
     Your browser does not support the video tag.
 </video>  
@@ -574,7 +574,7 @@
     <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
 
 <video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-                <source src=" https://www.dropbox.com/scl/fi/s47vc1v82lu7kbzg68dyg/MUSIC-VIDEO.mp4?rlkey=hhojs3swfj6l1qp8zz584ixph&st=hm71nqs5&raw=1  " type="video/mp4">
+                <source src="https://www.dropbox.com/scl/fi/s47vc1v82lu7kbzg68dyg/MUSIC-VIDEO.mp4?rlkey=hhojs3swfj6l1qp8zz584ixph&st=hm71nqs5&raw=1" type="video/mp4">
     Your browser does not support the video tag.
 </video>  
     
@@ -962,6 +962,41 @@
             </div>
         </section>
 
+
+        <!-- 4B. 2026 AI MODEL INDEX (100 MODELS ACROSS 5 CATEGORIES) -->
+        <section id="model-index-2026" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-brand-border">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-mono text-brand-accent tracking-widest uppercase">2026 Foundation &amp; Media Registry</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">2026 AI Models Directory (1–100)</h2>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-1">Filterable reference matrix across LLMs/multimodal, image generation, video generation, audio/speech, and specialized/vision/coding models.</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap" id="modelIndexFilters">
+                    <button type="button" onclick="filterModelIndex('all', this)" class="model-filter-btn text-xs font-medium px-3.5 py-2 rounded-full border border-brand-accent bg-brand-accent text-black transition-all">All (100)</button>
+                    <button type="button" onclick="filterModelIndex('llm', this)" class="model-filter-btn text-xs font-medium px-3.5 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all">LLM &amp; Reasoning (50)</button>
+                    <button type="button" onclick="filterModelIndex('image', this)" class="model-filter-btn text-xs font-medium px-3.5 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all">Image (15)</button>
+                    <button type="button" onclick="filterModelIndex('video', this)" class="model-filter-btn text-xs font-medium px-3.5 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all">Video (15)</button>
+                    <button type="button" onclick="filterModelIndex('audio', this)" class="model-filter-btn text-xs font-medium px-3.5 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all">Audio &amp; Speech (10)</button>
+                    <button type="button" onclick="filterModelIndex('specialized', this)" class="model-filter-btn text-xs font-medium px-3.5 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all">Specialized &amp; Vision (10)</button>
+                </div>
+            </div>
+
+            <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden">
+                <div class="overflow-x-auto max-h-[540px] overflow-y-auto">
+                    <table class="w-full text-left border-collapse text-xs font-mono">
+                        <thead class="sticky top-0 z-10 bg-brand-dark border-b border-brand-border text-brand-accent uppercase">
+                            <tr>
+                                <th class="py-3 px-4">#</th>
+                                <th class="py-3 px-4">Category</th>
+                                <th class="py-3 px-4">Model</th>
+                                <th class="py-3 px-4">Developer</th>
+                            </tr>
+                        </thead>
+                        <tbody id="models2026TableBody" class="divide-y divide-brand-border/60 text-gray-300"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
 
         <!-- 5. PRODUCTION PIPELINE & TECH STACK -->
         <section id="pipeline" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1870,6 +1905,10 @@
                 const desc = card.getAttribute('data-desc') || '';
                 card.style.display = (query === '' || title.includes(query) || desc.includes(query)) ? 'block' : 'none';
             });
+
+            document.querySelectorAll('.model-2026-row').forEach(row => {
+                row.style.display = (query === '' || row.innerText.toLowerCase().includes(query)) ? '' : 'none';
+            });
         }
 
 
@@ -1940,48 +1979,6 @@
             window.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); });
         }
 
-
-
-        // --- CUSTOM CINEMATIC CURSOR RING ---
-        function initCustomCursor() {
-          const ring = document.getElementById('cineCursorRing');
-          if (!ring || !window.matchMedia('(pointer: fine)').matches) return;
-
-          let mouseX = -100, mouseY = -100;
-          let ringX = -100, ringY = -100;
-          let started = false;
-
-          document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            if (!started) {
-              started = true;
-              ringX = mouseX;
-              ringY = mouseY;
-              ring.classList.add('visible');
-            }
-          });
-
-          document.addEventListener('mouseleave', () => ring.classList.remove('visible'));
-          document.addEventListener('mouseenter', () => { if (started) ring.classList.add('visible'); });
-
-          document.addEventListener('mousedown', () => ring.classList.add('clicking'));
-          document.addEventListener('mouseup', () => ring.classList.remove('clicking'));
-
-          document.addEventListener('mouseover', (e) => {
-            const interactive = e.target.closest('a, button, [role="button"], .cursor-pointer, input, video, iframe');
-            ring.classList.toggle('hovering', Boolean(interactive));
-          });
-
-          function animateRing() {
-            ringX += (mouseX - ringX) * 0.22;
-            ringY += (mouseY - ringY) * 0.22;
-            const offset = ring.offsetWidth / 2;
-            ring.style.transform = `translate3d(${ringX - offset}px, ${ringY - offset}px, 0)`;
-            requestAnimationFrame(animateRing);
-          }
-          requestAnimationFrame(animateRing);
-        }
 
 
         // --- 2026 AI MODELS DIRECTORY (100 ENTRIES) ---
@@ -2131,6 +2128,7 @@
             renderLenses();
             renderAngles();
             initSlider();
+            renderModels2026();
         };
 
         // Close modals when clicking outside or pressing Escape
