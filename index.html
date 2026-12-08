@@ -1941,6 +1941,187 @@
         }
 
 
+
+        // --- CUSTOM CINEMATIC CURSOR RING ---
+        function initCustomCursor() {
+          const ring = document.getElementById('cineCursorRing');
+          if (!ring || !window.matchMedia('(pointer: fine)').matches) return;
+
+          let mouseX = -100, mouseY = -100;
+          let ringX = -100, ringY = -100;
+          let started = false;
+
+          document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (!started) {
+              started = true;
+              ringX = mouseX;
+              ringY = mouseY;
+              ring.classList.add('visible');
+            }
+          });
+
+          document.addEventListener('mouseleave', () => ring.classList.remove('visible'));
+          document.addEventListener('mouseenter', () => { if (started) ring.classList.add('visible'); });
+
+          document.addEventListener('mousedown', () => ring.classList.add('clicking'));
+          document.addEventListener('mouseup', () => ring.classList.remove('clicking'));
+
+          document.addEventListener('mouseover', (e) => {
+            const interactive = e.target.closest('a, button, [role="button"], .cursor-pointer, input, video, iframe');
+            ring.classList.toggle('hovering', Boolean(interactive));
+          });
+
+          function animateRing() {
+            ringX += (mouseX - ringX) * 0.22;
+            ringY += (mouseY - ringY) * 0.22;
+            const offset = ring.offsetWidth / 2;
+            ring.style.transform = `translate3d(${ringX - offset}px, ${ringY - offset}px, 0)`;
+            requestAnimationFrame(animateRing);
+          }
+          requestAnimationFrame(animateRing);
+        }
+
+
+        // --- 2026 AI MODELS DIRECTORY (100 ENTRIES) ---
+        const models2026Registry = [
+            // 1. Large language models / multimodal / reasoning (1-50)
+            { num: 1, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-6.2 Astra", dev: "OpenAI" },
+            { num: 2, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-6.2 Sol", dev: "OpenAI" },
+            { num: 3, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-6.2 Cyber", dev: "OpenAI" },
+            { num: 4, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-6.1 Terra", dev: "OpenAI" },
+            { num: 5, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-6 Astra", dev: "OpenAI" },
+            { num: 6, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-5.5", dev: "OpenAI" },
+            { num: 7, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-5.4", dev: "OpenAI" },
+            { num: 8, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-5.4 Mini", dev: "OpenAI" },
+            { num: 9, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-5.4 Nano", dev: "OpenAI" },
+            { num: 10, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Claude Opus 5", dev: "Anthropic" },
+            { num: 11, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Claude Sonnet 5", dev: "Anthropic" },
+            { num: 12, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Claude Fable 5.2", dev: "Anthropic" },
+            { num: 13, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Claude Mythos 5.2", dev: "Anthropic" },
+            { num: 14, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Claude Haiku 5.5", dev: "Anthropic" },
+            { num: 15, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 4 Argon", dev: "Google" },
+            { num: 16, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 4 Neon", dev: "Google" },
+            { num: 17, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 4 Carbon", dev: "Google" },
+            { num: 18, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 4 Hydrogen", dev: "Google" },
+            { num: 19, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 3.8 Flash", dev: "Google" },
+            { num: 20, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 3.7 Flash", dev: "Google" },
+            { num: 21, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 3.5 Flash", dev: "Google" },
+            { num: 22, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 3.1 Pro", dev: "Google" },
+            { num: 23, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Qwen4 Max", dev: "Alibaba" },
+            { num: 24, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Qwen4-35B-A3B", dev: "Alibaba" },
+            { num: 25, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Qwen3.8 Max", dev: "Alibaba" },
+            { num: 26, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Qwen3.8 27B", dev: "Alibaba" },
+            { num: 27, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Qwen3.7 Max", dev: "Alibaba" },
+            { num: 28, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Qwen3.6 Plus", dev: "Alibaba" },
+            { num: 29, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Qwen3.5", dev: "Alibaba" },
+            { num: 30, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "DeepSeek V4 Pro", dev: "DeepSeek" },
+            { num: 31, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "DeepSeek V4 Flash", dev: "DeepSeek" },
+            { num: 32, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "DeepSeek V4.1 Flash", dev: "DeepSeek" },
+            { num: 33, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Grok 4.7", dev: "xAI" },
+            { num: 34, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Grok 4.6", dev: "xAI" },
+            { num: 35, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Grok 4.3", dev: "xAI" },
+            { num: 36, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Grok 4.20", dev: "xAI" },
+            { num: 37, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GLM-5.4", dev: "Z.ai" },
+            { num: 38, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GLM-5.3", dev: "Z.ai" },
+            { num: 39, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GLM-5.2", dev: "Z.ai" },
+            { num: 40, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GLM-5.1", dev: "Z.ai" },
+            { num: 41, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Mistral Large 4", dev: "Mistral AI" },
+            { num: 42, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Mistral Small 4", dev: "Mistral AI" },
+            { num: 43, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Mistral Medium 3.5", dev: "Mistral AI" },
+            { num: 44, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "MiniMax M4", dev: "MiniMax" },
+            { num: 45, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "MiniMax M3.1 Flash", dev: "MiniMax" },
+            { num: 46, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Kimi K3.1 Pro", dev: "Moonshot AI" },
+            { num: 47, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Step 5", dev: "StepFun" },
+            { num: 48, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Amazon Ergo 1.0", dev: "Amazon" },
+            { num: 49, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Inkling 2 Mini", dev: "Thinking Machines" },
+            { num: 50, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Inkling 2 Small", dev: "Thinking Machines" },
+            // 2. Image generation (51-65)
+            { num: 51, cat: "image", catLabel: "Image Generation", model: "FLUX 3.1 Image", dev: "Black Forest Labs" },
+            { num: 52, cat: "image", catLabel: "Image Generation", model: "FLUX 3.1 Image Fast", dev: "Black Forest Labs" },
+            { num: 53, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.6 Flare", dev: "OpenAI" },
+            { num: 54, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.6 Sunburst", dev: "OpenAI" },
+            { num: 55, cat: "image", catLabel: "Image Generation", model: "Ideogram 4.5", dev: "Ideogram" },
+            { num: 56, cat: "image", catLabel: "Image Generation", model: "Ideogram Vector", dev: "Ideogram" },
+            { num: 57, cat: "image", catLabel: "Image Generation", model: "Qwen Image 2.1", dev: "Alibaba" },
+            { num: 58, cat: "image", catLabel: "Image Generation", model: "Qwen Image 2.1 Turbo", dev: "Alibaba" },
+            { num: 59, cat: "image", catLabel: "Image Generation", model: "Nano Banana 2.1", dev: "Google" },
+            { num: 60, cat: "image", catLabel: "Image Generation", model: "MAI Image 2.7", dev: "Microsoft" },
+            { num: 61, cat: "image", catLabel: "Image Generation", model: "Grok Imagine Image 2.0", dev: "xAI" },
+            { num: 62, cat: "image", catLabel: "Image Generation", model: "FLUX 3 Image", dev: "Black Forest Labs" },
+            { num: 63, cat: "image", catLabel: "Image Generation", model: "MAI Image 2.5 Pro", dev: "Microsoft" },
+            { num: 64, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.5 Flare", dev: "OpenAI" },
+            { num: 65, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.5 Sunburst", dev: "OpenAI" },
+            // 3. Video generation (66-80)
+            { num: 66, cat: "video", catLabel: "Video Generation", model: "Kling Video 4.0", dev: "Kuaishou" },
+            { num: 67, cat: "video", catLabel: "Video Generation", model: "Kling Video 4.0 Flash", dev: "Kuaishou" },
+            { num: 68, cat: "video", catLabel: "Video Generation", model: "Seedance 2.5", dev: "ByteDance" },
+            { num: 69, cat: "video", catLabel: "Video Generation", model: "MiniMax H3", dev: "MiniMax" },
+            { num: 70, cat: "video", catLabel: "Video Generation", model: "LTX-2.5", dev: "Lightricks" },
+            { num: 71, cat: "video", catLabel: "Video Generation", model: "MAGI-2", dev: "Sand AI" },
+            { num: 72, cat: "video", catLabel: "Video Generation", model: "Gemini Omni 1.2 Flash", dev: "Google" },
+            { num: 73, cat: "video", catLabel: "Video Generation", model: "Genie 4", dev: "Google" },
+            { num: 74, cat: "video", catLabel: "Video Generation", model: "Wan 3.0", dev: "Alibaba" },
+            { num: 75, cat: "video", catLabel: "Video Generation", model: "HappyHorse 1.1 Text-to-Video", dev: "Alibaba" },
+            { num: 76, cat: "video", catLabel: "Video Generation", model: "HappyHorse 1.1 Image-to-Video", dev: "Alibaba" },
+            { num: 77, cat: "video", catLabel: "Video Generation", model: "HappyHorse 1.1 Reference-to-Video", dev: "Alibaba" },
+            { num: 78, cat: "video", catLabel: "Video Generation", model: "Kling 3.0 Turbo", dev: "Kuaishou" },
+            { num: 79, cat: "video", catLabel: "Video Generation", model: "Kling 3.0 Omni 4K", dev: "Kuaishou" },
+            { num: 80, cat: "video", catLabel: "Video Generation", model: "Grok Imagine Video 1.5", dev: "xAI" },
+            // 4. Audio / music / speech (81-90)
+            { num: 81, cat: "audio", catLabel: "Audio / Music / Speech", model: "Gemini 4 Live", dev: "Google" },
+            { num: 82, cat: "audio", catLabel: "Audio / Music / Speech", model: "Gemini 4 Live Translate", dev: "Google" },
+            { num: 83, cat: "audio", catLabel: "Audio / Music / Speech", model: "Qwen-Audio-3.1-Live", dev: "Alibaba" },
+            { num: 84, cat: "audio", catLabel: "Audio / Music / Speech", model: "Fish Audio S3 Pro", dev: "Fish Audio" },
+            { num: 85, cat: "audio", catLabel: "Audio / Music / Speech", model: "Fish Audio Transcribe 2 Pro", dev: "Fish Audio" },
+            { num: 86, cat: "audio", catLabel: "Audio / Music / Speech", model: "Fish Audio Transcribe Stream 2", dev: "Fish Audio" },
+            { num: 87, cat: "audio", catLabel: "Audio / Music / Speech", model: "Eleven v4", dev: "ElevenLabs" },
+            { num: 88, cat: "audio", catLabel: "Audio / Music / Speech", model: "Suno v6", dev: "Suno" },
+            { num: 89, cat: "audio", catLabel: "Audio / Music / Speech", model: "Lyria 3 Pro", dev: "Google" },
+            { num: 90, cat: "audio", catLabel: "Audio / Music / Speech", model: "Voxtral TTS 3", dev: "Mistral AI" },
+            // 5. Specialized / vision / scientific / coding (91-100)
+            { num: 91, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Molmo 3", dev: "Allen Institute for AI" },
+            { num: 92, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "MolmoWeb 2", dev: "Allen Institute for AI" },
+            { num: 93, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "MedGemma 2", dev: "Google" },
+            { num: 94, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "CellGemma", dev: "Google" },
+            { num: 95, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Nemotron 4", dev: "NVIDIA" },
+            { num: 96, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Nemotron 3.5 Super VL", dev: "NVIDIA" },
+            { num: 97, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "MAI Transcribe 2.5", dev: "Microsoft" },
+            { num: 98, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Granite Speech 5.0 2B", dev: "IBM" },
+            { num: 99, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Chronos-3", dev: "Amazon" },
+            { num: 100, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "TabPFN-4", dev: "Prior Labs" }
+        ];
+
+        function renderModels2026(filterCat = 'all') {
+            const tbody = document.getElementById('models2026TableBody');
+            if (!tbody) return;
+            const rows = filterCat === 'all' ? models2026Registry : models2026Registry.filter(r => r.cat === filterCat);
+            tbody.innerHTML = rows.map(r => `
+                <tr class="model-2026-row hover:bg-brand-dark/70 transition-colors">
+                    <td class="py-2.5 px-4 text-brand-gold font-bold">${r.num}</td>
+                    <td class="py-2.5 px-4 text-[11px] text-cyan-400">${r.catLabel}</td>
+                    <td class="py-2.5 px-4 text-white font-semibold">${r.model}</td>
+                    <td class="py-2.5 px-4 text-gray-400">${r.dev}</td>
+                </tr>
+            `).join('');
+        }
+
+        function filterModelIndex(cat, btnEl) {
+            document.querySelectorAll('.model-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-accent', 'text-black', 'border-brand-accent');
+                btn.classList.add('bg-brand-card', 'text-gray-300', 'border-brand-border');
+            });
+            if (btnEl) {
+                btnEl.classList.add('bg-brand-accent', 'text-black', 'border-brand-accent');
+                btn.classList.remove('bg-brand-card', 'text-gray-300', 'border-brand-border');
+            }
+            renderModels2026(cat);
+        }
+
+
+        
+
         // --- 11. INITIALIZATION ON LOAD ---
         window.onload = function() {
             initThemeSwatches();
