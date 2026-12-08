@@ -1953,6 +1953,8 @@
 
 
 
+        
+
         // --- CUSTOM CINEMATIC CURSOR RING ---
         function initCustomCursor() {
           const ring = document.getElementById('cineCursorRing');
@@ -2203,6 +2205,47 @@
         user-select: none;
     }
 </style>
+
+    <!-- --- 13. UTILITY HELPERS --- --- -->
+    // --- INTERVIEW AVAILABILITY (10:00 AM - 10:00 PM) ---
+const INTERVIEW_AVAILABILITY = {
+    timezone: 'IST (UTC+5:30)',
+    dailyWindow: '10:00 AM – 10:00 PM',
+    startHour24: 10,
+    endHour24: 22,
+    slots12h: [
+        '10:00 AM', '11:00 AM', '12:00 PM',
+        '01:00 PM', '02:00 PM', '03:00 PM',
+        '04:00 PM', '05:00 PM', '06:00 PM',
+        '07:00 PM', '08:00 PM', '09:00 PM',
+        '10:00 PM'
+    ],
+    // Generates upcoming dates starting from a base date (defaults to today)
+    getUpcomingDates(daysAhead = 7, fromDate = new Date()) {
+        const list = [];
+        for (let i = 0; i < daysAhead; i++) {
+            const d = new Date(fromDate);
+            d.setDate(fromDate.getDate() + i);
+            list.push({
+                iso: d.toISOString().split('T')[0],
+                label: d.toLocaleDateString('en-IN', {
+                    weekday: 'short',
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric'
+                }),
+                window: this.dailyWindow
+            });
+        }
+        return list;
+    },
+    formatForHR(daysAhead = 5) {
+        const dates = this.getUpcomingDates(daysAhead)
+            .map(d => `${d.label} (${this.dailyWindow} ${this.timezone})`)
+            .join('\n• ');
+        return `Available for interviews across upcoming dates:\n• ${dates}`;
+    }
+};
     
 </body>
 </html>
