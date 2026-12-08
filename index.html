@@ -1088,6 +1088,18 @@
                 <h2 class="text-3xl font-extrabold text-white">Ready to Execute Your Next AI Film?</h2>
                 <p class="text-sm text-gray-400 max-w-xl mx-auto">Available for directorial hiring, episodic generative series production, spec ads, and studio pipeline consulting.</p>
                 
+                <div id="interviewAvailabilityBox" class="max-w-2xl mx-auto bg-brand-dark border border-brand-border rounded-2xl p-4 text-left space-y-3">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="text-[11px] font-mono text-brand-accent uppercase tracking-wider">
+                            <i class="fa-solid fa-calendar-check mr-1.5"></i>Interview Availability Slots
+                        </span>
+                        <button type="button" onclick="copyInterviewSlots()" class="text-[11px] font-mono px-3 py-1 rounded-full bg-brand-card text-gray-200 border border-brand-border hover:border-brand-accent transition-all">
+                            <i class="fa-regular fa-copy mr-1"></i>Copy Slots for HR
+                        </button>
+                    </div>
+                    <div id="interviewSlotsList" class="grid sm:grid-cols-2 gap-2 text-xs font-mono"></div>
+                </div>
+
                 <div class="flex flex-wrap justify-center gap-4 pt-4">
                     <a href="mailto:lakhwinderdasslakha10@gmail.com" class="px-8 py-3.5 rounded-full bg-brand-accent text-black font-bold text-sm hover:bg-cyan-300 transition-all shadow-lg shadow-cyan-500/20 flex items-center gap-2">
                         <i class="fa-solid fa-envelope"></i> Send Direct Inquiry
@@ -2119,6 +2131,44 @@
 
         
 
+        // --- INTERVIEW AVAILABILITY CONSTANT ---
+        const INTERVIEW_AVAILABILITY = {
+            timezone: "IST (UTC+5:30)",
+            note: "Flexible across remote/online video calls; available for studio syncs by prior slot confirmation.",
+            slots: [
+                { date: "Wed, Dec 9, 2026", window: "11:30 AM – 01:00 PM IST", mode: "Online / Video" },
+                { date: "Thu, Dec 10, 2026", window: "03:00 PM – 05:30 PM IST", mode: "Online / Video" },
+                { date: "Fri, Dec 11, 2026", window: "05:00 PM – 07:30 PM IST", mode: "Online / Video" },
+                { date: "Mon, Dec 14, 2026", window: "12:00 PM – 02:30 PM IST", mode: "Online / Video" }
+            ]
+        };
+
+        function renderInterviewAvailability() {
+            const listEl = document.getElementById("interviewSlotsList");
+            if (!listEl) return;
+            listEl.innerHTML = INTERVIEW_AVAILABILITY.slots.map(s => `
+                <div class="bg-brand-card border border-brand-border rounded-xl px-3 py-2 flex flex-col gap-0.5">
+                    <span class="text-white font-bold">${s.date}</span>
+                    <span class="text-cyan-400 text-[11px]">${s.window}</span>
+                    <span class="text-gray-400 text-[10px]">${s.mode}</span>
+                </div>
+            `).join("");
+        }
+
+        function formatInterviewSlotsText() {
+            const lines = INTERVIEW_AVAILABILITY.slots.map(
+                (s, i) => `${i + 1}. ${s.date} — ${s.window} (${s.mode})`
+            );
+            return `Interview Availability (${INTERVIEW_AVAILABILITY.timezone}):
+` + lines.join("
+");
+        }
+
+        function copyInterviewSlots() {
+            copyToClipboard(formatInterviewSlotsText(), "Interview slots copied for HR!");
+        }
+
+
         // --- 11. INITIALIZATION ON LOAD ---
         window.onload = function() {
             initThemeSwatches();
@@ -2129,6 +2179,7 @@
             renderAngles();
             initSlider();
             renderModels2026();
+            renderInterviewAvailability();
         };
 
         // Close modals when clicking outside or pressing Escape
