@@ -411,7 +411,7 @@
 
             <!-- Search Bar -->
             <div class="hidden md:flex flex-1 max-w-md relative">
-                <input type="text" id="globalSearchInput" onkeyup="handleGlobalSearch()" placeholder="Search 100 shots, 35mm lenses, tools (Veo, Kling), concepts..." class="w-full bg-brand-card text-xs text-gray-200 pl-10 pr-4 py-2.5 rounded-full border border-brand-border focus:border-brand-accent focus:outline-none transition-all placeholder-gray-500">
+                <input type="text" id="globalSearchInput" onkeyup="handleGlobalSearch(this)" placeholder="Search 100 shots, 35mm lenses, tools (Veo, Kling), concepts..." class="w-full bg-brand-card text-xs text-gray-200 pl-10 pr-4 py-2.5 rounded-full border border-brand-border focus:border-brand-accent focus:outline-none transition-all placeholder-gray-500">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-500 text-xs"></i>
             </div>
 
@@ -432,7 +432,7 @@
         <!-- Mobile Search -->
         <div class="md:hidden px-4 pb-3">
             <div class="relative">
-                <input type="text" id="mobileSearchInput" onkeyup="handleGlobalSearch()" placeholder="Search 100 shot types, tools, lenses..." class="w-full bg-brand-card text-xs text-gray-200 pl-9 pr-4 py-2 rounded-lg border border-brand-border focus:border-brand-accent focus:outline-none">
+                <input type="text" id="mobileSearchInput" onkeyup="handleGlobalSearch(this)" placeholder="Search 100 shot types, tools, lenses..." class="w-full bg-brand-card text-xs text-gray-200 pl-9 pr-4 py-2 rounded-lg border border-brand-border focus:border-brand-accent focus:outline-none">
                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-gray-500 text-xs"></i>
             </div>
         </div>
@@ -484,7 +484,7 @@
                                 <i class="fa-solid fa-play text-xs"></i> Explore Works
                             </a>
                             <!-- Universal Showreel Button with Dynamic Parameter -->
-                            <button onclick="openShowreel(SHOWREEL_VIDEO_URL)" class="px-6 py-3 rounded-xl bg-brand-card text-gray-200 border border-brand-border hover:border-brand-accent font-medium text-sm transition-all flex items-center gap-2">
+                            <button type="button" onclick="openShowreel(SHOWREEL_VIDEO_URL)" class="px-6 py-3 rounded-xl bg-brand-card text-gray-200 border border-brand-border hover:border-brand-accent font-medium text-sm transition-all flex items-center gap-2">
                                 <i class="fa-solid fa-film text-brand-accent"></i> Watch 60s Reel
                             </button>
                         </div>
@@ -496,7 +496,7 @@
                         <div class="relative rounded-2xl overflow-hidden border border-brand-border bg-brand-card group shadow-2xl">
                             <div id="showreelPreviewFrame" class="relative bg-slate-900 flex items-center justify-center mx-auto w-full overflow-hidden" style="aspect-ratio: 9 / 16; max-height: 520px;">
                                 <img src="https://i.ytimg.com/vi/A4JoZQmiboo/oar3.jpg?sqp=-oaymwErCJUDEOAESFqQAgHyq4qpAxoIARUAAIhCyAEB2AEB4gEKCBgQAhgGOAFAAQ==&rs=AOn4CLAaSXM6N52Q-3XM_BUEF_Qt6bGySw" alt="Cinematic Preview" class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity">
-                                <button onclick="openShowreel(SHOWREEL_VIDEO_URL)" class="absolute w-16 h-16 rounded-full bg-brand-accent/90 text-black flex items-center justify-center text-xl shadow-lg shadow-cyan-500/40 hover:scale-110 transition-transform">
+                                <button type="button" onclick="openShowreel(SHOWREEL_VIDEO_URL)" class="absolute w-16 h-16 rounded-full bg-brand-accent/90 text-black flex items-center justify-center text-xl shadow-lg shadow-cyan-500/40 hover:scale-110 transition-transform">
                                     <i class="fa-solid fa-play ml-1"></i>
                                 </button>
                             </div>
@@ -533,7 +533,7 @@
     <div class="aspect-square max-w-md mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
 
 <video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-               <source src="https://www.dropbox.com/scl/fi/kc704ey1djy47e85h738t/ACTION-VIDEO.mp4?rlkey=crqr3e0pc64w1efefp992x1zp&st=hm71nqs5&raw=1" type="video/mp4">
+               <source src=" https://www.dropbox.com/scl/fi/kc704ey1djy47e85h738t/ACTION-VIDEO.mp4?rlkey=crqr3e0pc64w1efefp992x1zp&st=hm71nqs5&raw=1 " type="video/mp4">
     Your browser does not support the video tag.
 </video>
         
@@ -553,7 +553,7 @@
     <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
 
 <video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-                <source src="https://www.dropbox.com/scl/fi/wxefe9e1zqb0uyubhhxai/THE-LIGHT-UPON-YOUR-FACE.mp4?rlkey=n8n33qr9f0nta5eii4394d1yt&st=hm71nqs5&raw=1" type="video/mp4">
+                <source src=" https://www.dropbox.com/scl/fi/wxefe9e1zqb0uyubhhxai/THE-LIGHT-UPON-YOUR-FACE.mp4?rlkey=n8n33qr9f0nta5eii4394d1yt&st=hm71nqs5&raw=1 " type="video/mp4">
     
     Your browser does not support the video tag.
 </video>  
@@ -574,7 +574,7 @@
     <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
 
 <video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-                <source src="https://www.dropbox.com/scl/fi/s47vc1v82lu7kbzg68dyg/MUSIC-VIDEO.mp4?rlkey=hhojs3swfj6l1qp8zz584ixph&st=hm71nqs5&raw=1" type="video/mp4">
+                <source src=" https://www.dropbox.com/scl/fi/s47vc1v82lu7kbzg68dyg/MUSIC-VIDEO.mp4?rlkey=hhojs3swfj6l1qp8zz584ixph&st=hm71nqs5&raw=1  " type="video/mp4">
     Your browser does not support the video tag.
 </video>  
     
@@ -772,26 +772,26 @@
             <!-- Category Filters Row -->
             <div class="w-full overflow-x-auto pb-4 mb-8 no-scrollbar" id="categoryFilters">
                 <div class="flex items-center gap-2 w-max">
-                    <button onclick="filterProjects('all', this)" class="filter-btn active text-xs font-medium px-4 py-2 rounded-full border border-brand-accent bg-brand-accent text-black transition-all shrink-0">All Projects</button>
-                    <button onclick="filterProjects('episodic', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Episodic Series</button>
-                    <button onclick="filterProjects('shorts', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Short Films</button>
-                    <button onclick="filterProjects('vertical', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">9:16 Vertical</button>
-                    <button onclick="filterProjects('horizontal', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">16:9 Horizontal</button>
-                    <button onclick="filterProjects('spec', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Spec Ads & Trailers</button>
-                    <button onclick="filterProjects('character', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Character Turnarounds</button>
-                    <button onclick="filterProjects('scifi', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Sci-Fi & Cyberpunk</button>
-                    <button onclick="filterProjects('historical', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Historical Drama</button>
-                    <button onclick="filterProjects('thriller', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Thriller & Micro-Dramas</button>
-                    <button onclick="filterProjects('environments', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Environment Plates</button>
-                    <button onclick="filterProjects('motion', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Camera Motion Control</button>
-                    <button onclick="filterProjects('vfx', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">VFX & Composition</button>
-                    <button onclick="filterProjects('colorgrade', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">35mm Kodak Stock Grade</button>
-                    <button onclick="filterProjects('voice', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">AI Voice & Dubbing</button>
-                    <button onclick="filterProjects('score', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Music & Sound Stems</button>
-                    <button onclick="filterProjects('kling', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Kling 3.0 Omni</button>
-                    <button onclick="filterProjects('veo', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Google Veo 3.1</button>
-                    <button onclick="filterProjects('highsfield', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Highsfield AI</button>
-                    <button onclick="filterProjects('automation', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Photoshop ExtendScript (.jsx)</button>
+                    <button type="button" onclick="filterProjects('all', this)" class="filter-btn active text-xs font-medium px-4 py-2 rounded-full border border-brand-accent bg-brand-accent text-black transition-all shrink-0">All Projects</button>
+                    <button type="button" onclick="filterProjects('episodic', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Episodic Series</button>
+                    <button type="button" onclick="filterProjects('shorts', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Short Films</button>
+                    <button type="button" onclick="filterProjects('vertical', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">9:16 Vertical</button>
+                    <button type="button" onclick="filterProjects('horizontal', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">16:9 Horizontal</button>
+                    <button type="button" onclick="filterProjects('spec', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Spec Ads & Trailers</button>
+                    <button type="button" onclick="filterProjects('character', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Character Turnarounds</button>
+                    <button type="button" onclick="filterProjects('scifi', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Sci-Fi & Cyberpunk</button>
+                    <button type="button" onclick="filterProjects('historical', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Historical Drama</button>
+                    <button type="button" onclick="filterProjects('thriller', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Thriller & Micro-Dramas</button>
+                    <button type="button" onclick="filterProjects('environments', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Environment Plates</button>
+                    <button type="button" onclick="filterProjects('motion', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Camera Motion Control</button>
+                    <button type="button" onclick="filterProjects('vfx', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">VFX & Composition</button>
+                    <button type="button" onclick="filterProjects('colorgrade', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">35mm Kodak Stock Grade</button>
+                    <button type="button" onclick="filterProjects('voice', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">AI Voice & Dubbing</button>
+                    <button type="button" onclick="filterProjects('score', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Music & Sound Stems</button>
+                    <button type="button" onclick="filterProjects('kling', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Kling 3.0 Omni</button>
+                    <button type="button" onclick="filterProjects('veo', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Google Veo 3.1</button>
+                    <button type="button" onclick="filterProjects('highsfield', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Highsfield AI</button>
+                    <button type="button" onclick="filterProjects('automation', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Photoshop ExtendScript (.jsx)</button>
                 </div>
             </div>
 
@@ -801,7 +801,7 @@
                 <!-- Project Card 1 -->
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="episodic horizontal scifi kling" onclick="openProjectModal(1)">
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
-                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="NEON DRIFT 2099" class="w-full h-full object-cover">
                         <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-cyan-400 border border-cyan-500/30">16:9 • EPISODIC</div>
                         <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>EP 01-04 • VIDEO</div>
                     </div>
@@ -820,7 +820,7 @@
                 <!-- Project Card 2 -->
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="shorts horizontal historical veo" onclick="openProjectModal(2)">
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
-                        <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80" alt="THE LAST MONK" class="w-full h-full object-cover">
                         <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-brand-gold border border-amber-500/30">16:9 • SHORT FILM</div>
                         <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>VIDEO</div>
                     </div>
@@ -838,7 +838,7 @@
                 <!-- Project Card 3 -->
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="vertical thriller voice" onclick="openProjectModal(3)">
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
-                        <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80" alt="CHRONOS: MICRO-DRAMA" class="w-full h-full object-cover">
                         <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-purple-400 border border-purple-500/30">9:16 • VERTICAL REEL</div>
                         <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>VIDEO</div>
                     </div>
@@ -856,7 +856,7 @@
                 <!-- Project Card 4 -->
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="spec horizontal highsfield" onclick="openProjectModal(4)">
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
-                        <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80" alt="AURA HYPERCAR" class="w-full h-full object-cover">
                         <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-green-400 border border-green-500/30">1:1 • SPEC COMMERCIAL</div>
                         <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>1:1 VIDEO</div>
                     </div>
@@ -874,7 +874,7 @@
                 <!-- Project Card 5 -->
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="character automation" onclick="openProjectModal(5)">
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
-                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80" alt="AGENT MAYA: TURNAROUNDS" class="w-full h-full object-cover">
                         <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-pink-400 border border-pink-500/30">9:16 • CHARACTER LOCK</div>
                         <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>VIDEO</div>
                     </div>
@@ -892,7 +892,7 @@
                 <!-- Project Card 6 -->
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="shorts horizontal historical score colorgrade veo" onclick="openProjectModal(6)">
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
-                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="CALL TO WARIS SHAH" class="w-full h-full object-cover">
                         <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-brand-accent border border-cyan-500/30">16:9 • MUSIC VIDEO</div>
                         <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>16:9 VIDEO</div>
                     </div>
@@ -922,10 +922,10 @@
 
                 <!-- Vault Main Navigation Tabs -->
                 <div class="flex items-center justify-center gap-2 sm:gap-4 border-b border-brand-border mb-8 overflow-x-auto pb-3">
-                    <button onclick="switchVaultTab('principles')" id="tab-principles" class="vault-tab-btn active px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-brand-accent bg-brand-card border border-brand-accent">Principles of Animation</button>
-                    <button onclick="switchVaultTab('shots')" id="tab-shots" class="vault-tab-btn px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-gray-400 hover:text-white border border-transparent">Camera Shot Sizes (100)</button>
-                    <button onclick="switchVaultTab('lenses')" id="tab-lenses" class="vault-tab-btn px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-gray-400 hover:text-white border border-transparent">Focal Length (mm)</button>
-                    <button onclick="switchVaultTab('angles')" id="tab-angles" class="vault-tab-btn px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-gray-400 hover:text-white border border-transparent">Angles & Motions</button>
+                    <button type="button" onclick="switchVaultTab('principles')" id="tab-principles" class="vault-tab-btn active px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-brand-accent bg-brand-card border border-brand-accent">Principles of Animation</button>
+                    <button type="button" onclick="switchVaultTab('shots')" id="tab-shots" class="vault-tab-btn px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-gray-400 hover:text-white border border-transparent">Camera Shot Sizes (100)</button>
+                    <button type="button" onclick="switchVaultTab('lenses')" id="tab-lenses" class="vault-tab-btn px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-gray-400 hover:text-white border border-transparent">Focal Length (mm)</button>
+                    <button type="button" onclick="switchVaultTab('angles')" id="tab-angles" class="vault-tab-btn px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-gray-400 hover:text-white border border-transparent">Angles & Motions</button>
                 </div>
 
 
@@ -939,11 +939,11 @@
                 <div id="vault-shots" class="vault-content hidden space-y-6">
                     <div class="flex items-center gap-2 mb-6 flex-wrap">
                         <span class="text-xs text-gray-400 mr-2 font-mono">FILTER SUBJECT:</span>
-                        <button onclick="filterShotsSubject('all', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-accent text-black font-semibold">All Subjects</button>
-                        <button onclick="filterShotsSubject('face', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Person Face</button>
-                        <button onclick="filterShotsSubject('character', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Full Character</button>
-                        <button onclick="filterShotsSubject('environment', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Environment</button>
-                        <button onclick="filterShotsSubject('prop', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Props & Detail</button>
+                        <button type="button" onclick="filterShotsSubject('all', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-accent text-black font-semibold">All Subjects</button>
+                        <button type="button" onclick="filterShotsSubject('face', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Person Face</button>
+                        <button type="button" onclick="filterShotsSubject('character', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Full Character</button>
+                        <button type="button" onclick="filterShotsSubject('environment', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Environment</button>
+                        <button type="button" onclick="filterShotsSubject('prop', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Props & Detail</button>
                     </div>
                     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="shotsGrid"></div>
                 </div>
@@ -962,41 +962,6 @@
             </div>
         </section>
 
-
-        <!-- 4B. 2026 AI MODEL INDEX (100 MODELS ACROSS 5 CATEGORIES) -->
-        <section id="model-index-2026" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-brand-border">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-                <div>
-                    <span class="text-xs font-mono text-brand-accent tracking-widest uppercase">2026 Foundation &amp; Media Registry</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">2026 AI Models Directory (1–100)</h2>
-                    <p class="text-xs sm:text-sm text-gray-400 mt-1">Filterable reference matrix across LLMs/multimodal, image generation, video generation, audio/speech, and specialized/vision/coding models.</p>
-                </div>
-                <div class="flex items-center gap-2 flex-wrap" id="modelIndexFilters">
-                    <button type="button" onclick="filterModelIndex('all', this)" class="model-filter-btn text-xs font-medium px-3.5 py-2 rounded-full border border-brand-accent bg-brand-accent text-black transition-all">All (100)</button>
-                    <button type="button" onclick="filterModelIndex('llm', this)" class="model-filter-btn text-xs font-medium px-3.5 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all">LLM &amp; Reasoning (50)</button>
-                    <button type="button" onclick="filterModelIndex('image', this)" class="model-filter-btn text-xs font-medium px-3.5 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all">Image (15)</button>
-                    <button type="button" onclick="filterModelIndex('video', this)" class="model-filter-btn text-xs font-medium px-3.5 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all">Video (15)</button>
-                    <button type="button" onclick="filterModelIndex('audio', this)" class="model-filter-btn text-xs font-medium px-3.5 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all">Audio &amp; Speech (10)</button>
-                    <button type="button" onclick="filterModelIndex('specialized', this)" class="model-filter-btn text-xs font-medium px-3.5 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all">Specialized &amp; Vision (10)</button>
-                </div>
-            </div>
-
-            <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden">
-                <div class="overflow-x-auto max-h-[540px] overflow-y-auto">
-                    <table class="w-full text-left border-collapse text-xs font-mono">
-                        <thead class="sticky top-0 z-10 bg-brand-dark border-b border-brand-border text-brand-accent uppercase">
-                            <tr>
-                                <th class="py-3 px-4">#</th>
-                                <th class="py-3 px-4">Category</th>
-                                <th class="py-3 px-4">Model</th>
-                                <th class="py-3 px-4">Developer</th>
-                            </tr>
-                        </thead>
-                        <tbody id="models2026TableBody" class="divide-y divide-brand-border/60 text-gray-300"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
 
         <!-- 5. PRODUCTION PIPELINE & TECH STACK -->
         <section id="pipeline" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1088,23 +1053,11 @@
                 <h2 class="text-3xl font-extrabold text-white">Ready to Execute Your Next AI Film?</h2>
                 <p class="text-sm text-gray-400 max-w-xl mx-auto">Available for directorial hiring, episodic generative series production, spec ads, and studio pipeline consulting.</p>
                 
-                <div id="interviewAvailabilityBox" class="max-w-2xl mx-auto bg-brand-dark border border-brand-border rounded-2xl p-4 text-left space-y-3">
-                    <div class="flex items-center justify-between gap-2 flex-wrap">
-                        <span class="text-[11px] font-mono text-brand-accent uppercase tracking-wider">
-                            <i class="fa-solid fa-calendar-check mr-1.5"></i>Interview Availability Slots
-                        </span>
-                        <button type="button" onclick="copyInterviewSlots()" class="text-[11px] font-mono px-3 py-1 rounded-full bg-brand-card text-gray-200 border border-brand-border hover:border-brand-accent transition-all">
-                            <i class="fa-regular fa-copy mr-1"></i>Copy Slots for HR
-                        </button>
-                    </div>
-                    <div id="interviewSlotsList" class="grid sm:grid-cols-2 gap-2 text-xs font-mono"></div>
-                </div>
-
                 <div class="flex flex-wrap justify-center gap-4 pt-4">
                     <a href="mailto:lakhwinderdasslakha10@gmail.com" class="px-8 py-3.5 rounded-full bg-brand-accent text-black font-bold text-sm hover:bg-cyan-300 transition-all shadow-lg shadow-cyan-500/20 flex items-center gap-2">
                         <i class="fa-solid fa-envelope"></i> Send Direct Inquiry
                     </a>
-                    <button onclick="copyToClipboard('lakhwinderdasslakha10@gmail.com', 'Email copied!')" class="px-6 py-3.5 rounded-full bg-brand-dark text-gray-300 border border-brand-border hover:border-brand-accent text-sm font-medium transition-all">
+                    <button type="button" onclick="copyToClipboard('lakhwinderdasslakha10@gmail.com', 'Email copied!')" class="px-6 py-3.5 rounded-full bg-brand-dark text-gray-300 border border-brand-border hover:border-brand-accent text-sm font-medium transition-all">
                         Copy Email
                     </button>
                 </div>
@@ -1143,7 +1096,7 @@
     <div id="showreelModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4">
         <div class="relative w-full flex items-center justify-center">
             <!-- Close Button -->
-            <button onclick="closeModal('showreelModal')" class="absolute -top-12 right-0 sm:right-4 z-10 w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center transition-all">
+            <button type="button" onclick="closeModal('showreelModal')" class="absolute -top-12 right-0 sm:right-4 z-10 w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center transition-all">
                 <i class="fa-solid fa-xmark text-base"></i>
             </button>
             
@@ -1173,7 +1126,7 @@
                     <span id="modalCategoryBadge" class="text-[10px] font-mono px-2.5 py-1 rounded bg-brand-accent/20 text-brand-accent border border-brand-accent/40">CATEGORY</span>
                     <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white mt-1">Project Title</h2>
                 </div>
-                <button onclick="closeModal('projectModal')" class="w-10 h-10 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white hover:border-brand-accent flex items-center justify-center transition-all shrink-0">
+                <button type="button" onclick="closeModal('projectModal')" class="w-10 h-10 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white hover:border-brand-accent flex items-center justify-center transition-all shrink-0">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
@@ -1197,9 +1150,9 @@
                 <div>
                     <h4 class="text-xs font-mono text-brand-accent mb-2">BEFORE/AFTER: RAW PLATE VS FINAL COLOR GRADE & CLEANUP</h4>
                     <div class="comparison-slider h-64 sm:h-80 rounded-xl border border-brand-border" id="sliderBox">
-                        <img id="afterImage" src="" class="w-full h-full object-cover">
+                        <img id="afterImage" src="" alt="Final graded plate" class="w-full h-full object-cover">
                         <div class="comparison-before" id="beforeBox">
-                            <img id="beforeImage" src="" class="w-full h-full object-cover grayscale opacity-70">
+                            <img id="beforeImage" src="" alt="Raw plate preview" class="w-full h-full object-cover grayscale opacity-70">
                         </div>
                         <div class="comparison-handle" id="sliderHandle">
                             <i class="fa-solid fa-arrows-left-right text-xs"></i>
@@ -1602,7 +1555,7 @@
             }
             const cards = document.querySelectorAll('.project-card');
             cards.forEach(card => {
-                const cardCategories = card.getAttribute('data-category') || '';
+                const cardCategories = (card.getAttribute('data-category') || '').trim().split(/\s+/);
                 card.style.display = (cat === 'all' || cardCategories.includes(cat)) ? 'block' : 'none';
             });
         }
@@ -1904,8 +1857,19 @@
 
 
         // --- 9. REAL-TIME SEARCH LOGIC ---
-        function handleGlobalSearch() {
-            const query = (document.getElementById('globalSearchInput').value || document.getElementById('mobileSearchInput').value).toLowerCase().trim();
+        function handleGlobalSearch(sourceEl) {
+            const desktopInput = document.getElementById('globalSearchInput');
+            const mobileInput = document.getElementById('mobileSearchInput');
+            const activeEl = sourceEl || document.activeElement;
+            let query = '';
+            if (activeEl === desktopInput && desktopInput) {
+                query = desktopInput.value;
+            } else if (activeEl === mobileInput && mobileInput) {
+                query = mobileInput.value;
+            } else {
+                query = (desktopInput && desktopInput.value) || (mobileInput && mobileInput.value) || '';
+            }
+            query = query.toLowerCase().trim();
             
             document.querySelectorAll('.project-card').forEach(card => {
                 card.style.display = (query === '' || card.innerText.toLowerCase().includes(query)) ? 'block' : 'none';
@@ -1916,10 +1880,6 @@
                 const title = card.getAttribute('data-title') || '';
                 const desc = card.getAttribute('data-desc') || '';
                 card.style.display = (query === '' || title.includes(query) || desc.includes(query)) ? 'block' : 'none';
-            });
-
-            document.querySelectorAll('.model-2026-row').forEach(row => {
-                row.style.display = (query === '' || row.innerText.toLowerCase().includes(query)) ? '' : 'none';
             });
         }
 
@@ -1991,6 +1951,48 @@
             window.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); });
         }
 
+
+
+        // --- CUSTOM CINEMATIC CURSOR RING ---
+        function initCustomCursor() {
+          const ring = document.getElementById('cineCursorRing');
+          if (!ring || !window.matchMedia('(pointer: fine)').matches) return;
+
+          let mouseX = -100, mouseY = -100;
+          let ringX = -100, ringY = -100;
+          let started = false;
+
+          document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (!started) {
+              started = true;
+              ringX = mouseX;
+              ringY = mouseY;
+              ring.classList.add('visible');
+            }
+          });
+
+          document.addEventListener('mouseleave', () => ring.classList.remove('visible'));
+          document.addEventListener('mouseenter', () => { if (started) ring.classList.add('visible'); });
+
+          document.addEventListener('mousedown', () => ring.classList.add('clicking'));
+          document.addEventListener('mouseup', () => ring.classList.remove('clicking'));
+
+          document.addEventListener('mouseover', (e) => {
+            const interactive = e.target.closest('a, button, [role="button"], .cursor-pointer, input, video, iframe');
+            ring.classList.toggle('hovering', Boolean(interactive));
+          });
+
+          function animateRing() {
+            ringX += (mouseX - ringX) * 0.22;
+            ringY += (mouseY - ringY) * 0.22;
+            const offset = ring.offsetWidth / 2;
+            ring.style.transform = `translate3d(${ringX - offset}px, ${ringY - offset}px, 0)`;
+            requestAnimationFrame(animateRing);
+          }
+          requestAnimationFrame(animateRing);
+        }
 
 
         // --- 2026 AI MODELS DIRECTORY (100 ENTRIES) ---
@@ -2123,49 +2125,9 @@
             });
             if (btnEl) {
                 btnEl.classList.add('bg-brand-accent', 'text-black', 'border-brand-accent');
-                btn.classList.remove('bg-brand-card', 'text-gray-300', 'border-brand-border');
+                btnEl.classList.remove('bg-brand-card', 'text-gray-300', 'border-brand-border');
             }
             renderModels2026(cat);
-        }
-
-
-        
-
-        // --- INTERVIEW AVAILABILITY CONSTANT ---
-        const INTERVIEW_AVAILABILITY = {
-            timezone: "IST (UTC+5:30)",
-            note: "Flexible across remote/online video calls; available for studio syncs by prior slot confirmation.",
-            slots: [
-                { date: "Wed, Dec 9, 2026", window: "11:30 AM – 01:00 PM IST", mode: "Online / Video" },
-                { date: "Thu, Dec 10, 2026", window: "03:00 PM – 05:30 PM IST", mode: "Online / Video" },
-                { date: "Fri, Dec 11, 2026", window: "05:00 PM – 07:30 PM IST", mode: "Online / Video" },
-                { date: "Mon, Dec 14, 2026", window: "12:00 PM – 02:30 PM IST", mode: "Online / Video" }
-            ]
-        };
-
-        function renderInterviewAvailability() {
-            const listEl = document.getElementById("interviewSlotsList");
-            if (!listEl) return;
-            listEl.innerHTML = INTERVIEW_AVAILABILITY.slots.map(s => `
-                <div class="bg-brand-card border border-brand-border rounded-xl px-3 py-2 flex flex-col gap-0.5">
-                    <span class="text-white font-bold">${s.date}</span>
-                    <span class="text-cyan-400 text-[11px]">${s.window}</span>
-                    <span class="text-gray-400 text-[10px]">${s.mode}</span>
-                </div>
-            `).join("");
-        }
-
-        function formatInterviewSlotsText() {
-            const lines = INTERVIEW_AVAILABILITY.slots.map(
-                (s, i) => `${i + 1}. ${s.date} — ${s.window} (${s.mode})`
-            );
-            return `Interview Availability (${INTERVIEW_AVAILABILITY.timezone}):
-` + lines.join("
-");
-        }
-
-        function copyInterviewSlots() {
-            copyToClipboard(formatInterviewSlotsText(), "Interview slots copied for HR!");
         }
 
 
@@ -2179,10 +2141,20 @@
             renderAngles();
             initSlider();
             renderModels2026();
-            renderInterviewAvailability();
         };
 
         // Close modals when clicking outside or pressing Escape
+        document.addEventListener('click', (e) => {
+            const showreelModal = document.getElementById('showreelModal');
+            const projectModal = document.getElementById('projectModal');
+            if (showreelModal && e.target === showreelModal) {
+                closeModal('showreelModal');
+            }
+            if (projectModal && e.target === projectModal) {
+                closeModal('projectModal');
+            }
+        });
+
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeModal('showreelModal');
