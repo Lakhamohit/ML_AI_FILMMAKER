@@ -1047,6 +1047,44 @@
         </section>
 
 
+<!-- 5B. 2026 AI MODELS DIRECTORY (100 ENTRIES) -->
+        <section id="models2026" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-brand-border">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-mono text-brand-accent tracking-widest uppercase">2026 Model Index</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">100 AI Models Directory</h2>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-1">Filter across LLMs, image, video, audio, and specialized models.</p>
+                </div>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
+                <button type="button" onclick="filterModelIndex('all', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-accent bg-brand-accent text-black transition-all shrink-0">All (100)</button>
+                <button type="button" onclick="filterModelIndex('llm', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">LLM / Multimodal</button>
+                <button type="button" onclick="filterModelIndex('image', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Image</button>
+                <button type="button" onclick="filterModelIndex('video', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Video</button>
+                <button type="button" onclick="filterModelIndex('audio', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Audio / Music</button>
+                <button type="button" onclick="filterModelIndex('specialized', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Specialized</button>
+            </div>
+
+            <!-- Table Target for renderModels2026() -->
+            <div class="overflow-x-auto rounded-2xl border border-brand-border bg-brand-card">
+                <table class="w-full text-left text-xs font-mono">
+                    <thead class="bg-brand-dark border-b border-brand-border text-gray-400 uppercase">
+                        <tr>
+                            <th class="py-3 px-4">#</th>
+                            <th class="py-3 px-4">Category</th>
+                            <th class="py-3 px-4">Model</th>
+                            <th class="py-3 px-4">Developer</th>
+                        </tr>
+                    </thead>
+                    <tbody id="models2026TableBody" class="divide-y divide-brand-border/60"></tbody>
+                </table>
+            </div>
+        </section>
+
+
+        
         <!-- 6. CONTACT & BOOKING SECTION -->
         <section id="contact" class="py-16 bg-brand-card border-t border-brand-border">
             <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
