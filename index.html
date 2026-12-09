@@ -1108,9 +1108,9 @@
         <section id="models2026" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-brand-border">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                 <div>
-                    <span class="text-xs font-mono text-brand-accent tracking-widest uppercase">2026 Model Index</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">100 AI Models Directory</h2>
-                    <p class="text-xs sm:text-sm text-gray-400 mt-1">Filter across LLMs, image, video, audio, and specialized models.</p>
+                    <span id="modelDirectoryKicker" class="text-xs font-mono text-brand-accent tracking-widest uppercase">2026 Model Index</span>
+                    <h2 id="modelDirectoryTitle" class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">100 AI Models Directory</h2>
+                    <p id="modelDirectoryDescription" class="text-xs sm:text-sm text-gray-400 mt-1">Filter across LLMs, image, video, audio, and specialized models.</p>
                 </div>
             </div>
 
@@ -1122,6 +1122,7 @@
                 <button type="button" onclick="filterModelIndex('video', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Video</button>
                 <button type="button" onclick="filterModelIndex('audio', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Audio / Music</button>
                 <button type="button" onclick="filterModelIndex('specialized', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Specialized</button>
+                <button type="button" onclick="filterModelIndex('latest2026', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">LATEST AI MODELS 2026 (60)</button>
             </div>
 
             <!-- Table Target for renderModels2026() -->
@@ -2213,7 +2214,9 @@
             { num: 99, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Chronos-3", dev: "Amazon" },
             { num: 100, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "TabPFN-4", dev: "Prior Labs" }
 
-            const AI_MODELS = [
+            ];
+
+        const latestAIModels2026 = [
   // 1. Chat & Reasoning (1-15)
   { num: 1, cat: "chat", catLabel: "Chat & Reasoning", model: "GPT-6.2 Astra", dev: "OpenAI", tag: "latest" },
   { num: 2, cat: "chat", catLabel: "Chat & Reasoning", model: "GPT-6.2 Sol", dev: "OpenAI", tag: "fast" },
@@ -2283,19 +2286,40 @@
   { num: 58, cat: "audio", catLabel: "Audio & Voice", model: "Seed Audio 1.5", dev: "ByteDance", tag: "latest" },
   { num: 59, cat: "audio", catLabel: "Audio & Voice", model: "NVIDIA PersonaPlex (7B)", dev: "NVIDIA", tag: "open-weight" },
   { num: 60, cat: "audio", catLabel: "Audio & Voice", model: "ACE-Step 1.5", dev: "StepFun", tag: "open-weight" }
-];
-
         ];
 
         function renderModels2026(filterCat = 'all') {
             const tbody = document.getElementById('models2026TableBody');
             if (!tbody) return;
-            const rows = filterCat === 'all' ? models2026Registry : models2026Registry.filter(r => r.cat === filterCat);
+
+            const isLatestDirectory = filterCat === 'latest2026';
+            const title = document.getElementById('modelDirectoryTitle');
+            const kicker = document.getElementById('modelDirectoryKicker');
+            const description = document.getElementById('modelDirectoryDescription');
+
+            let rows;
+            if (isLatestDirectory) {
+                rows = latestAIModels2026;
+                if (title) title.textContent = 'LATEST AI MODELS 2026';
+                if (kicker) kicker.textContent = 'Latest Model Index';
+                if (description) description.textContent = 'A separate, independently editable collection of the latest AI models.';
+            } else {
+                rows = filterCat === 'all'
+                    ? models2026Registry
+                    : models2026Registry.filter(r => r.cat === filterCat);
+                if (title) title.textContent = '100 AI Models Directory';
+                if (kicker) kicker.textContent = '2026 Model Index';
+                if (description) description.textContent = 'Filter across LLMs, image, video, audio, and specialized models.';
+            }
+
             tbody.innerHTML = rows.map(r => `
                 <tr class="model-2026-row hover:bg-brand-dark/70 transition-colors">
                     <td class="py-2.5 px-4 text-brand-gold font-bold">${r.num}</td>
                     <td class="py-2.5 px-4 text-[11px] text-cyan-400">${r.catLabel}</td>
-                    <td class="py-2.5 px-4 text-white font-semibold">${r.model}</td>
+                    <td class="py-2.5 px-4 text-white font-semibold">
+                        ${r.model}
+                        ${r.tag ? `<span class="ml-2 inline-block rounded-full border border-brand-border px-2 py-0.5 text-[9px] font-medium text-gray-400 align-middle">${r.tag}</span>` : ''}
+                    </td>
                     <td class="py-2.5 px-4 text-gray-400">${r.dev}</td>
                 </tr>
             `).join('');
@@ -2312,7 +2336,6 @@
             }
             renderModels2026(cat);
         }
-
 
 
         // --- PRODUCTION ASSETS DATABASE (DROPBOX DIRECT LINKS) ---
