@@ -2212,6 +2212,79 @@
             { num: 98, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Granite Speech 5.0 2B", dev: "IBM" },
             { num: 99, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Chronos-3", dev: "Amazon" },
             { num: 100, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "TabPFN-4", dev: "Prior Labs" }
+
+            const AI_MODELS = [
+  // 1. Chat & Reasoning (1-15)
+  { num: 1, cat: "chat", catLabel: "Chat & Reasoning", model: "GPT-6.2 Astra", dev: "OpenAI", tag: "latest" },
+  { num: 2, cat: "chat", catLabel: "Chat & Reasoning", model: "GPT-6.2 Sol", dev: "OpenAI", tag: "fast" },
+  { num: 3, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Fable 5.2", dev: "Anthropic", tag: "latest" },
+  { num: 4, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Opus 5.5", dev: "Anthropic", tag: "flagship" },
+  { num: 5, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Sonnet 5.5", dev: "Anthropic", tag: "latest" },
+  { num: 6, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Haiku 5.5", dev: "Anthropic", tag: "fast" },
+  { num: 7, cat: "chat", catLabel: "Chat & Reasoning", model: "Gemini 4 Carbon", dev: "Google", tag: "latest" },
+  { num: 8, cat: "chat", catLabel: "Chat & Reasoning", model: "Gemini 4 Argon", dev: "Google", tag: "latest" },
+  { num: 9, cat: "chat", catLabel: "Chat & Reasoning", model: "Grok 4.7", dev: "xAI", tag: "latest" },
+  { num: 10, cat: "chat", catLabel: "Chat & Reasoning", model: "DeepSeek V4.1 Flash", dev: "DeepSeek", tag: "open-weight" },
+  { num: 11, cat: "chat", catLabel: "Chat & Reasoning", model: "DeepSeek V4 Pro", dev: "DeepSeek", tag: "latest" },
+  { num: 12, cat: "chat", catLabel: "Chat & Reasoning", model: "Qwen 4 Max", dev: "Alibaba", tag: "latest" },
+  { num: 13, cat: "chat", catLabel: "Chat & Reasoning", model: "Qwen 3.8 (2.4T)", dev: "Alibaba", tag: "open-weight" },
+  { num: 14, cat: "chat", catLabel: "Chat & Reasoning", model: "Kimi K3.1 Pro", dev: "Moonshot AI", tag: "open-weight" },
+  { num: 15, cat: "chat", catLabel: "Chat & Reasoning", model: "Mistral Large 4", dev: "Mistral AI", tag: "open-weight" },
+
+  // 2. Code & Agents (16-27)
+  { num: 16, cat: "code", catLabel: "Code & Agents", model: "Claude Mythos 5.2", dev: "Anthropic", tag: "latest" },
+  { num: 17, cat: "code", catLabel: "Code & Agents", model: "GPT-6.1 Terra", dev: "OpenAI", tag: "latest" },
+  { num: 18, cat: "code", catLabel: "Code & Agents", model: "Gemini 4 Neon", dev: "Google", tag: "latest" },
+  { num: 19, cat: "code", catLabel: "Code & Agents", model: "Antigravity Agent", dev: "Google", tag: "latest" },
+  { num: 20, cat: "code", catLabel: "Code & Agents", model: "Amazon Ergo 1.0", dev: "Amazon", tag: "open-weight" },
+  { num: 21, cat: "code", catLabel: "Code & Agents", model: "MiniMax M4", dev: "MiniMax", tag: "latest" },
+  { num: 22, cat: "code", catLabel: "Code & Agents", model: "GLM-5.4", dev: "Z.AI", tag: "latest" },
+  { num: 23, cat: "code", catLabel: "Code & Agents", model: "Grok 4.7 Code", dev: "xAI", tag: "latest" },
+  { num: 24, cat: "code", catLabel: "Code & Agents", model: "Qwen 4 Coder Max", dev: "Alibaba", tag: "latest" },
+  { num: 25, cat: "code", catLabel: "Code & Agents", model: "DeepSeek V4.1 Coder", dev: "DeepSeek", tag: "open-weight" },
+  { num: 26, cat: "code", catLabel: "Code & Agents", model: "Muse Wonder", dev: "Meta", tag: "latest" },
+  { num: 27, cat: "code", catLabel: "Code & Agents", model: "Gemma 4 (26B MoE)", dev: "Google", tag: "open-weight" },
+
+  // 3. Image Generation (28-40)
+  { num: 28, cat: "image", catLabel: "Image Generation", model: "Nano Banana 3", dev: "Google", tag: "latest" },
+  { num: 29, cat: "image", catLabel: "Image Generation", model: "FLUX 3.1 Image", dev: "Black Forest Labs", tag: "latest" },
+  { num: 30, cat: "image", catLabel: "Image Generation", model: "FLUX 3.1 Image Fast", dev: "Black Forest Labs", tag: "fast" },
+  { num: 31, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.6 Sunburst", dev: "OpenAI", tag: "latest" },
+  { num: 32, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.6 Flare", dev: "OpenAI", tag: "latest" },
+  { num: 33, cat: "image", catLabel: "Image Generation", model: "MAI Image 2.7", dev: "Microsoft", tag: "latest" },
+  { num: 34, cat: "image", catLabel: "Image Generation", model: "MAI Image 2.7 Flash", dev: "Microsoft", tag: "fast" },
+  { num: 35, cat: "image", catLabel: "Image Generation", model: "Ideogram 4.6", dev: "Ideogram", tag: "latest" },
+  { num: 36, cat: "image", catLabel: "Image Generation", model: "Ideogram Vector", dev: "Ideogram", tag: "latest" },
+  { num: 37, cat: "image", catLabel: "Image Generation", model: "Qwen Image 3.0 Pro", dev: "Alibaba", tag: "latest" },
+  { num: 38, cat: "image", catLabel: "Image Generation", model: "Grok Imagine Image 2.0", dev: "xAI", tag: "latest" },
+  { num: 39, cat: "image", catLabel: "Image Generation", model: "FLUX 3 Image Klein", dev: "Black Forest Labs", tag: "open-weight" },
+  { num: 40, cat: "image", catLabel: "Image Generation", model: "Molmo 3 (8B Vision)", dev: "Ai2", tag: "open-weight" },
+
+  // 4. Video Generation (41-50)
+  { num: 41, cat: "video", catLabel: "Video Generation", model: "Veo 3.1", dev: "Google", tag: "latest" },
+  { num: 42, cat: "video", catLabel: "Video Generation", model: "Kling 4.0", dev: "Kuaishou", tag: "latest" },
+  { num: 43, cat: "video", catLabel: "Video Generation", model: "Kling 3.0", dev: "Kuaishou", tag: "flagship" },
+  { num: 44, cat: "video", catLabel: "Video Generation", model: "Runway Gen-4.5", dev: "Runway", tag: "latest" },
+  { num: 45, cat: "video", catLabel: "Video Generation", model: "Seedance 2.5", dev: "ByteDance", tag: "latest" },
+  { num: 46, cat: "video", catLabel: "Video Generation", model: "SANA-Video 2.5", dev: "NVIDIA", tag: "fast" },
+  { num: 47, cat: "video", catLabel: "Video Generation", model: "Luma Ray3", dev: "Luma AI", tag: "latest" },
+  { num: 48, cat: "video", catLabel: "Video Generation", model: "Hailuo Video 2", dev: "MiniMax", tag: "latest" },
+  { num: 49, cat: "video", catLabel: "Video Generation", model: "Grok Imagine Video 2.0", dev: "xAI", tag: "latest" },
+  { num: 50, cat: "video", catLabel: "Video Generation", model: "Genie 4 (Interactive World)", dev: "Google", tag: "latest" },
+
+  // 5. Audio, Voice & Music (51-60)
+  { num: 51, cat: "audio", catLabel: "Audio & Voice", model: "Gemini 4 Live", dev: "Google", tag: "latest" },
+  { num: 52, cat: "audio", catLabel: "Audio & Voice", model: "Gemini 4 Live Translate", dev: "Google", tag: "latest" },
+  { num: 53, cat: "audio", catLabel: "Audio & Voice", model: "ElevenLabs v4", dev: "ElevenLabs", tag: "latest" },
+  { num: 54, cat: "audio", catLabel: "Audio & Voice", model: "ElevenLabs v4 Turbo", dev: "ElevenLabs", tag: "fast" },
+  { num: 55, cat: "audio", catLabel: "Audio & Voice", model: "ElevenLabs Music v2", dev: "ElevenLabs", tag: "latest" },
+  { num: 56, cat: "audio", catLabel: "Audio & Voice", model: "Lyria 3 Pro", dev: "Google", tag: "latest" },
+  { num: 57, cat: "audio", catLabel: "Audio & Voice", model: "MAI Transcribe 2.5", dev: "Microsoft", tag: "latest" },
+  { num: 58, cat: "audio", catLabel: "Audio & Voice", model: "Seed Audio 1.5", dev: "ByteDance", tag: "latest" },
+  { num: 59, cat: "audio", catLabel: "Audio & Voice", model: "NVIDIA PersonaPlex (7B)", dev: "NVIDIA", tag: "open-weight" },
+  { num: 60, cat: "audio", catLabel: "Audio & Voice", model: "ACE-Step 1.5", dev: "StepFun", tag: "open-weight" }
+];
+
         ];
 
         function renderModels2026(filterCat = 'all') {
