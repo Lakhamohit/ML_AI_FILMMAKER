@@ -910,6 +910,62 @@
         </section>
 
 
+
+        <!-- 3C. PRODUCTION ASSETS SHOWCASE (CHARACTERS, SHEETS, ENVIRONMENTS, PROPS) -->
+        <section id="assets" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-brand-border">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <span class="text-xs font-mono text-brand-accent tracking-widest uppercase">Pre-Production & Continuity</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">Production Assets Vault</h2>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-1">Characters, turnaround sheets, empty environment plates, hero props, and prop sheets.</p>
+                </div>
+                <div class="relative w-full md:w-80">
+                    <input type="text" id="assetSearchInput" onkeyup="filterAssets()" placeholder="Search characters, sheets, props, plates..." class="w-full bg-brand-card text-xs text-gray-200 pl-9 pr-4 py-2.5 rounded-full border border-brand-border focus:border-brand-accent focus:outline-none transition-all placeholder-gray-500">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-gray-500 text-xs"></i>
+                </div>
+            </div>
+
+            <!-- Asset Category Filter Pills -->
+            <div class="w-full overflow-x-auto pb-4 mb-8 no-scrollbar">
+                <div class="flex items-center gap-2 w-max">
+                    <button type="button" onclick="setAssetCategory('all', this)" class="asset-filter-btn active text-xs font-medium px-4 py-2 rounded-full border border-brand-accent bg-brand-accent text-black transition-all shrink-0">All Assets</button>
+                    <button type="button" onclick="setAssetCategory('char', this)" class="asset-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Characters</button>
+                    <button type="button" onclick="setAssetCategory('char-sheet', this)" class="asset-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Character Sheets</button>
+                    <button type="button" onclick="setAssetCategory('environment', this)" class="asset-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Environments</button>
+                    <button type="button" onclick="setAssetCategory('prop', this)" class="asset-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Hero Props</button>
+                    <button type="button" onclick="setAssetCategory('prop-sheet', this)" class="asset-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Prop Sheets</button>
+                    <button type="button" onclick="setAssetCategory('STYLE SHEET', this)" class="asset-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">STYLE SHEET</button>
+                </div>
+            </div>
+
+            <!-- Dynamic Assets Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="assetsGrid"></div>
+        </section>
+
+        <!-- ASSET FULLSCREEN LIGHTBOX MODAL -->
+        <div id="assetLightboxModal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-4" onclick="if (event.target === this) closeAssetLightbox()">
+            <div class="bg-brand-card border border-brand-border rounded-2xl w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh]">
+                <div class="px-6 py-4 border-b border-brand-border flex items-center justify-between gap-4">
+                    <div>
+                        <span id="lightboxAssetBadge" class="text-[10px] font-mono px-2.5 py-1 rounded bg-brand-accent/20 text-brand-accent border border-brand-accent/40 uppercase">ASSET</span>
+                        <h3 id="lightboxAssetTitle" class="text-lg sm:text-xl font-bold text-white mt-1">Asset Title</h3>
+                    </div>
+                    <button type="button" onclick="closeAssetLightbox()" class="w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="p-4 bg-black flex-1 overflow-auto flex items-center justify-center">
+                    <img id="lightboxAssetImg" src="" alt="Production Asset Preview" class="max-h-[70vh] w-auto object-contain rounded-lg">
+                </div>
+                <div class="px-6 py-3 bg-brand-dark border-t border-brand-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-gray-400">
+                    <span id="lightboxAssetDesc">Description</span>
+                    <span id="lightboxAssetMeta" class="text-brand-gold">35mm Studio Plate</span>
+                </div>
+            </div>
+        </div>
+
+        
+
         <!-- 4. CINEMATIC KNOWLEDGE VAULT (100 SHOTS TAXONOMY) -->
         <section id="vault" class="py-16 bg-brand-dark border-t border-b border-brand-border">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -944,6 +1000,7 @@
                         <button type="button" onclick="filterShotsSubject('character', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Full Character</button>
                         <button type="button" onclick="filterShotsSubject('environment', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Environment</button>
                         <button type="button" onclick="filterShotsSubject('prop', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Props & Detail</button>
+                        
                     </div>
                     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="shotsGrid"></div>
                 </div>
@@ -2184,6 +2241,151 @@
         }
 
 
+
+        // --- PRODUCTION ASSETS DATABASE (DROPBOX DIRECT LINKS) ---
+        const productionAssets = [
+            {
+                title: "ANIMATED PRODUCTION STYLE SHEET",
+                category: "STYLE SHEET",
+                badge: "STYLE SHEET • 16:96",
+                ratio: "16 / 9",
+                dropboxUrl: "https://www.dropbox.com/scl/fi/ccr9n4n6wr805lpb4eozz/ANIMATED-PRODUCTION-STYLE-SHEET.png?rlkey=ojd38mr2m1q1phmml4ctggmxz&st=ikrpahcf&dl=0",
+                desc: "high-contrast stylized 3D/2D hybrid animation look.",
+                meta: "ANIMATED GEN"
+            },
+            {
+                title: "AGENT MAYA — HERO CHARACTER",
+                category: "char",
+                badge: "CHARACTER • 9:16",
+                ratio: "9 / 16",
+                dropboxUrl: "https://www.dropbox.com/scl/fi/YOUR_FILE_ID/maya-hero.png?rlkey=YOUR_KEY&dl=0",
+                desc: "Primary protagonist reference plate on neutral studio gray background.",
+                meta: "35mm Kodak Vision3 • Neutral Gray Studio"
+            },
+            {
+                title: "AGENT MAYA — TURNAROUND SHEET",
+                category: "char-sheet",
+                badge: "CHAR SHEET • 16:9",
+                ratio: "16 / 9",
+                dropboxUrl: "https://www.dropbox.com/scl/fi/YOUR_FILE_ID/maya-sheet.png?rlkey=YOUR_KEY&dl=0",
+                desc: "Front, 3/4, side profile, and back turnaround sheet for multi-shot consistency.",
+                meta: "Full-Body Turnaround • 4-Angle Lock"
+            },
+            {
+                title: "RAIN-SLICKED ALLEY — EMPTY PLATE",
+                category: "environment",
+                badge: "ENVIRONMENT • 16:9",
+                ratio: "16 / 9",
+                dropboxUrl: "https://www.dropbox.com/scl/fi/YOUR_FILE_ID/alley-plate.png?rlkey=YOUR_KEY&dl=0",
+                desc: "Empty background environment plate with zero characters for scene compositing.",
+                meta: "Anamorphic 35mm • Empty Set Plate"
+            },
+            {
+                title: "CHRONO-INJECTOR SYRINGE — HERO PROP",
+                category: "prop",
+                badge: "HERO PROP • 1:1",
+                ratio: "1 / 1",
+                dropboxUrl: "https://www.dropbox.com/scl/fi/YOUR_FILE_ID/hero-prop.png?rlkey=YOUR_KEY&dl=0",
+                desc: "Weathered metallic and glass hero prop isolated on neutral studio gray.",
+                meta: "Macro Detail • Neutral Gray Studio"
+            },
+            {
+                title: "TACTICAL GEAR & ARTIFACTS — PROP SHEET",
+                category: "prop-sheet",
+                badge: "PROP SHEET • 16:9",
+                ratio: "16 / 9",
+                dropboxUrl: "https://www.dropbox.com/scl/fi/YOUR_FILE_ID/prop-sheet.png?rlkey=YOUR_KEY&dl=0",
+                desc: "Multi-panel prop breakdown sheet with scale and material texture references.",
+                meta: "Multi-Panel Sheet • Continuity Locked"
+            }
+        ];
+
+        let activeAssetCategory = 'all';
+
+        // Converts standard Dropbox share URLs (?dl=0 / ?dl=1) to direct image URLs (?raw=1)
+        function normalizeDropboxUrl(url) {
+            if (!url) return '';
+            if (url.includes('dropbox.com')) {
+                return url
+                    .replace(/([?&])dl=[01]/g, '$1raw=1')
+                    .replace(/^(?!.*[?&]raw=1)(.*)$/, (match) => match + (match.includes('?') ? '&raw=1' : '?raw=1'));
+            }
+            return url;
+        }
+
+        function setAssetCategory(cat, btnEl) {
+            activeAssetCategory = cat;
+            document.querySelectorAll('.asset-filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-brand-accent', 'text-black', 'border-brand-accent');
+                btn.classList.add('bg-brand-card', 'text-gray-300', 'border-brand-border');
+            });
+            if (btnEl) {
+                btnEl.classList.add('active', 'bg-brand-accent', 'text-black', 'border-brand-accent');
+                btnEl.classList.remove('bg-brand-card', 'text-gray-300', 'border-brand-border');
+            }
+            filterAssets();
+        }
+
+        function filterAssets() {
+            const query = (document.getElementById('assetSearchInput')?.value || '').toLowerCase().trim();
+            renderAssets(activeAssetCategory, query);
+        }
+
+        function renderAssets(category = 'all', searchQuery = '') {
+            const grid = document.getElementById('assetsGrid');
+            if (!grid) return;
+
+            const filtered = productionAssets.filter(item => {
+                const matchesCat = category === 'all' || item.category === category;
+                const haystack = `${item.title} ${item.badge} ${item.desc} ${item.meta}`.toLowerCase();
+                const matchesSearch = searchQuery === '' || haystack.includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-xs font-mono text-gray-500">No assets matched your filter.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((item, idx) => {
+                const directSrc = normalizeDropboxUrl(item.dropboxUrl);
+                return `
+                    <div class="card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer flex flex-col" onclick="openAssetLightbox(${productionAssets.indexOf(item)})">
+                        <div class="relative bg-neutral-900 overflow-hidden flex items-center justify-center" style="aspect-ratio: ${item.ratio || '16 / 9'}; max-height: 360px;">
+                            <img src="${directSrc}" alt="${item.title}" loading="lazy" class="w-full h-full object-contain">
+                            <div class="absolute top-3 left-3 bg-black/75 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-brand-accent border border-cyan-500/30">${item.badge}</div>
+                            <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-gray-300 border border-brand-border"><i class="fa-solid fa-expand mr-1"></i>INSPECT</div>
+                        </div>
+                        <div class="p-5 space-y-2 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-base font-bold text-white">${item.title}</h3>
+                                <p class="text-xs text-gray-400 mt-1 line-clamp-2">${item.desc}</p>
+                            </div>
+                            <div class="pt-2 border-t border-brand-border/60 text-[10px] font-mono text-brand-gold">${item.meta}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openAssetLightbox(index) {
+            const item = productionAssets[index];
+            if (!item) return;
+            document.getElementById('lightboxAssetBadge').textContent = item.badge;
+            document.getElementById('lightboxAssetTitle').textContent = item.title;
+            document.getElementById('lightboxAssetImg').src = normalizeDropboxUrl(item.dropboxUrl);
+            document.getElementById('lightboxAssetDesc').textContent = item.desc;
+            document.getElementById('lightboxAssetMeta').textContent = item.meta;
+            document.getElementById('assetLightboxModal').classList.remove('hidden');
+        }
+
+        function closeAssetLightbox() {
+            document.getElementById('assetLightboxModal').classList.add('hidden');
+            document.getElementById('lightboxAssetImg').src = '';
+        }
+
+        
+
         // --- 11. INITIALIZATION ON LOAD ---
         window.onload = function() {
             initThemeSwatches();
@@ -2194,6 +2396,7 @@
             renderAngles();
             initSlider();
             renderModels2026();
+            renderAssets();
         };
 
         // Close modals when clicking outside or pressing Escape
