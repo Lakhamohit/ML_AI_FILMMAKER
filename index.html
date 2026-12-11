@@ -2660,4 +2660,71 @@ const INTERVIEW_AVAILABILITY = {
 </script>
     
 </body>
+
+
+
+
+
+
+
+    <!-- Full-Screen Background Video -->
+<div class="site-video-bg" aria-hidden="true">
+    <video autoplay loop muted playsinline preload="auto">
+        <source src="785848731594901752352.mp4" type="video/mp4">
+    </video>
+    <div class="site-video-scrim"></div>
+</div>
+
+<style>
+.site-video-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.site-video-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.75) contrast(1.05);
+}
+
+/* Theme-aware tint overlay video ke upar */
+.site-video-scrim {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at 50% 30%,
+        color-mix(in srgb, var(--bg-color, #0b0d12) 35%, transparent),
+        color-mix(in srgb, var(--bg-color, #0b0d12) 82%, transparent) 85%
+    );
+    transition: background 0.4s ease;
+}
+
+/* Optional: Video par bhi active theme ka halka color wash dene ke liye */
+.site-video-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--text-color, #00f2fe);
+    opacity: 0.08;
+    mix-blend-mode: color;
+    pointer-events: none;
+    transition: background 0.4s ease;
+}
+
+
+/* Website ka saara content video ke upar rahega */
+header, main, footer {
+    position: relative;
+    z-index: 2;
+}
+</style>
+
+    
+    
 </html>
