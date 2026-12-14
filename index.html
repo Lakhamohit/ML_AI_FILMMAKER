@@ -34,7 +34,6 @@
         }
     </script>
 
-
     <style>
         :root {
           --bg-color: #08090c;
@@ -52,21 +51,6 @@
           z-index: 60;
         }
 
-
-<!-- Left-Side Under-Development Notice -->
-<aside class="dev-notice" id="devNotice" role="status" aria-live="polite">
-    <div class="dev-notice-badge">
-        <span class="dev-notice-dot"></span>
-        <span>DEV NOTICE</span>
-        <button type="button" class="dev-notice-close" onclick="dismissDevNotice()" aria-label="Dismiss notice">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-    </div>
-    <p class="dev-notice-text">
-        THIS WEBSITE IS UNDER DEVELOPMENT, IF YOU SEE ANY ERROR OR UNABLE TO LOOK ANY PART OF FEATURE.
-    </p>
-</aside>
-        
         /* Attractive Glass Pill Button */
         .theme-trigger {
           display: flex;
@@ -185,8 +169,84 @@
           box-shadow: 0 0 0 2px var(--bg-color), 0 0 0 4px var(--text-color);
         }
 
-        /* Theme adaptation across portfolio containers */
+        /* Left-Side Under-Development Notice */
+        .dev-notice {
+          position: fixed;
+          left: 16px;
+          top: 96px;
+          z-index: 35;
+          max-width: min(290px, calc(100vw - 32px));
+          padding: 12px 14px;
+          border-radius: 12px;
+          border: 1px solid rgba(255, 183, 3, 0.45);
+          border-left: 3px solid #ffb703;
+          background: color-mix(in srgb, var(--bg-color, #08090c) 88%, #111319 12%);
+          color: var(--text-color, #f3f4f6);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+          transition: opacity 0.25s ease, transform 0.25s ease;
+        }
 
+        .dev-notice.dismissed {
+          opacity: 0;
+          transform: translateX(-16px);
+          pointer-events: none;
+        }
+
+        .dev-notice-badge {
+          display: flex;
+          align-items: center;
+          gap: 7px;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: #ffb703;
+          margin-bottom: 6px;
+        }
+
+        .dev-notice-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 999px;
+          background: #ffb703;
+          box-shadow: 0 0 8px rgba(255, 183, 3, 0.8);
+        }
+
+        .dev-notice-close {
+          margin-left: auto;
+          background: transparent;
+          border: none;
+          color: inherit;
+          opacity: 0.65;
+          cursor: pointer;
+          padding: 2px 4px;
+          line-height: 1;
+        }
+
+        .dev-notice-close:hover {
+          opacity: 1;
+          color: #ffb703;
+        }
+
+        .dev-notice-text {
+          margin: 0;
+          font-size: 11px;
+          line-height: 1.45;
+          opacity: 0.9;
+        }
+
+        @media (max-width: 640px) {
+          .dev-notice {
+            top: auto;
+            bottom: 16px;
+            left: 12px;
+            right: 12px;
+            max-width: none;
+          }
+        }
+
+        /* Theme adaptation across portfolio containers */
         .hero-ambient-bg {
           background: radial-gradient(ellipse at top, color-mix(in srgb, var(--text-color) 10%, transparent), transparent 65%);
         }
@@ -232,7 +292,8 @@
         }
 
         body.theme-active #showreelModal > div > button,
-        body.theme-active #projectModal button {
+        body.theme-active #projectModal button,
+        body.theme-active #assetLightboxModal button {
           background-color: var(--bg-color) !important;
           color: var(--text-color) !important;
           border-color: var(--border-color) !important;
@@ -253,7 +314,8 @@
         body.theme-active .bg-brand-card,
         body.theme-active #contact,
         body.theme-active footer,
-        body.theme-active #projectModal > div {
+        body.theme-active #projectModal > div,
+        body.theme-active #assetLightboxModal > div {
           background-color: var(--surface-bg) !important;
           border-color: var(--border-color) !important;
         }
@@ -297,8 +359,10 @@
             color: #f3f4f6;
             font-family: 'Courier New', Courier, monospace;
             overflow-x: hidden;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
         }
-
 
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
@@ -315,7 +379,6 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #00f2fe;
         }
-
 
         /* Image comparison slider styling */
         .comparison-slider {
@@ -350,13 +413,11 @@
             z-index: 10;
         }
 
-
         .glass-nav {
             background: rgba(8, 9, 12, 0.85);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
-
 
         .card-hover-effect {
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -367,7 +428,6 @@
             border-color: rgba(0, 242, 254, 0.4);
         }
 
-
         /* Hide scrollbars for dynamic clean horizontal scrolling */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -376,45 +436,109 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+
+        /* Full-Screen Background Video & Theme Tint */
+        .site-video-bg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .site-video-bg video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.75) contrast(1.05);
+        }
+
+        .site-video-scrim {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle at 50% 30%,
+                color-mix(in srgb, var(--bg-color, #08090c) 22%, transparent),
+                color-mix(in srgb, var(--bg-color, #08090c) 76%, transparent) 85%
+            );
+            transition: background 0.35s ease;
+        }
+
+        .site-video-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--text-color, #00f2fe);
+            opacity: 0.14;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+            transition: background 0.35s ease, opacity 0.35s ease;
+        }
+
+        header, main, footer {
+            position: relative;
+            z-index: 2;
+        }
     </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col justify-between">
 
-  <!-- Floating Theme Switcher -->
-  <div class="theme-widget" id="themeWidget">
-    <button type="button" class="theme-trigger" id="themeTrigger" onclick="toggleMenu()">
-      <span class="status-dot" id="statusDot"></span>
-      <span id="themeLabel">System</span>
-      <span>▾</span>
-    </button>
-
-    <div class="theme-menu" id="themeMenu">
-      <div class="base-modes">
-        <button type="button" class="mode-chip active" data-mode="system" onclick="setTheme('system')">Auto</button>
-        <button type="button" class="mode-chip" data-mode="light" onclick="setTheme('light')">Light</button>
-        <button type="button" class="mode-chip" data-mode="dark" onclick="setTheme('dark')">Dark</button>
-      </div>
-      <div class="swatch-grid" id="swatchGrid"></div>
+    <!-- Full-Screen Background Video -->
+    <div class="site-video-bg" aria-hidden="true">
+        <video autoplay loop muted playsinline preload="auto">
+            <source src="785848731594901752352.mp4" type="video/mp4">
+        </video>
+        <div class="site-video-scrim"></div>
     </div>
-  </div>
 
+    <!-- Left-Side Under-Development Notice -->
+    <aside class="dev-notice" id="devNotice" role="status" aria-live="polite">
+        <div class="dev-notice-badge">
+            <span class="dev-notice-dot"></span>
+            <span>DEV NOTICE</span>
+            <button type="button" class="dev-notice-close" onclick="dismissDevNotice()" aria-label="Dismiss notice">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <p class="dev-notice-text">
+            THIS WEBSITE IS UNDER DEVELOPMENT, IF YOU SEE ANY ERROR OR UNABLE TO LOOK ANY PART OF FEATURE.
+        </p>
+    </aside>
+
+    <!-- Floating Theme Switcher -->
+    <div class="theme-widget" id="themeWidget">
+        <button type="button" class="theme-trigger" id="themeTrigger" onclick="toggleMenu()">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="themeLabel">System</span>
+            <span>▾</span>
+        </button>
+
+        <div class="theme-menu" id="themeMenu">
+            <div class="base-modes">
+                <button type="button" class="mode-chip active" data-mode="system" onclick="setTheme('system')">Auto</button>
+                <button type="button" class="mode-chip" data-mode="light" onclick="setTheme('light')">Light</button>
+                <button type="button" class="mode-chip" data-mode="dark" onclick="setTheme('dark')">Dark</button>
+            </div>
+            <div class="swatch-grid" id="swatchGrid"></div>
+        </div>
+    </div>
 
     <!-- 1. HEADER & NAVIGATION -->
     <header class="sticky top-0 z-40 glass-nav">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-            
             <div class="flex items-center gap-6">
-
                 <!-- Brand Logo -->
-<a href="#" class="flex items-center gap-3 group shrink-0">
-    <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform overflow-hidden p-1">
-        <img src="logo02.png" alt="ML AI Filmmaker Logo" class="w-full h-full object-contain" />
-    </div>
-    <div>
-        <span class="text-lg font-bold tracking-wider text-white group-hover:text-cyan-400 transition-colors uppercase block leading-none">ML AI FILMMAKER</span>
-        <span class="text-[10px] font-mono text-cyan-400 tracking-widest block uppercase mt-1">FILMMAKER &amp; DIRECTING</span>
-    </div>
-</a>
+                <a href="#" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform overflow-hidden p-1">
+                        <img src="logo02.png" alt="ML AI Filmmaker Logo" class="w-full h-full object-contain" />
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold tracking-wider text-white group-hover:text-cyan-400 transition-colors uppercase block leading-none">ML AI FILMMAKER</span>
+                        <span class="text-[10px] font-mono text-cyan-400 tracking-widest block uppercase mt-1">FILMMAKER &amp; DIRECTING</span>
+                    </div>
+                </a>
 
                 <!-- Quick Navigation to Video Showcase -->
                 <a href="#videos" class="hidden sm:flex text-gray-300 hover:text-brand-accent transition-colors items-center gap-1.5 text-xs font-mono bg-brand-card px-3 py-1.5 rounded-full border border-brand-border hover:border-brand-accent">
@@ -423,13 +547,11 @@
                 </a>
             </div>
 
-
             <!-- Search Bar -->
             <div class="hidden md:flex flex-1 max-w-md relative">
                 <input type="text" id="globalSearchInput" onkeyup="handleGlobalSearch(this)" placeholder="Search 100 shots, 35mm lenses, tools (Veo, Kling), concepts..." class="w-full bg-brand-card text-xs text-gray-200 pl-10 pr-4 py-2.5 rounded-full border border-brand-border focus:border-brand-accent focus:outline-none transition-all placeholder-gray-500">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-500 text-xs"></i>
             </div>
-
 
             <!-- Navigation Links -->
             <nav class="flex items-center gap-6 text-sm font-medium">
@@ -443,7 +565,6 @@
             </nav>
         </div>
 
-
         <!-- Mobile Search -->
         <div class="md:hidden px-4 pb-3">
             <div class="relative">
@@ -452,7 +573,6 @@
             </div>
         </div>
     </header>
-
 
     <main class="flex-grow">
         <!-- 2. HERO SECTION -->
@@ -476,7 +596,6 @@
                             Script-to-Screen Execution • Multi-Angle Character Lock • Camera Motion Framing • High-Fidelity Sound Stem Mixing.
                         </p>
 
-
                         <!-- Production Metrics -->
                         <div class="grid grid-cols-3 gap-4 pt-4 border-t border-brand-border/60 max-w-lg mx-auto lg:mx-0">
                             <div>
@@ -493,18 +612,15 @@
                             </div>
                         </div>
 
-
                         <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
                             <a href="#showcase" class="px-6 py-3 rounded-xl bg-brand-accent text-black font-semibold text-sm hover:bg-cyan-300 transition-all flex items-center gap-2">
                                 <i class="fa-solid fa-play text-xs"></i> Explore Works
                             </a>
-                            <!-- Universal Showreel Button with Dynamic Parameter -->
                             <button type="button" onclick="openShowreel(SHOWREEL_VIDEO_URL)" class="px-6 py-3 rounded-xl bg-brand-card text-gray-200 border border-brand-border hover:border-brand-accent font-medium text-sm transition-all flex items-center gap-2">
                                 <i class="fa-solid fa-film text-brand-accent"></i> Watch 60s Reel
                             </button>
                         </div>
                     </div>
-
 
                     <!-- Right Hero Media (Showreel Card) -->
                     <div class="lg:col-span-5">
@@ -528,7 +644,6 @@
             </div>
         </section>
 
-
         <!-- 3B. CINEMATIC VIDEO & FILM SHOWCASE -->
         <section id="videos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-brand-border">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
@@ -539,221 +654,161 @@
                 </div>
             </div>
 
-
             <!-- Video Grid -->
             <div class="grid md:grid-cols-2 gap-8">
+                <!-- Video Card 1: Action Video (1:1 Square) -->
+                <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
+                    <div class="aspect-square max-w-md mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
+                        <video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
+                            <source src="https://www.dropbox.com/scl/fi/kc704ey1djy47e85h738t/ACTION-VIDEO.mp4?rlkey=crqr3e0pc64w1efefp992x1zp&st=hm71nqs5&raw=1" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">1:1 • ACTION SEQUENCE</span>
+                            <span class="text-xs font-mono text-gray-400">DIRECT MP4</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">ACTION VIDEO</h3>
+                        <p class="text-xs text-gray-400">High-octane generative action sequence in 1:1 format.</p>
+                    </div>
+                </div>
 
-<!-- Video Card 1: Action Video (1:1 Square) -->
-<div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
-    <div class="aspect-square max-w-md mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
-
-<video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-               <source src=" https://www.dropbox.com/scl/fi/kc704ey1djy47e85h738t/ACTION-VIDEO.mp4?rlkey=crqr3e0pc64w1efefp992x1zp&st=hm71nqs5&raw=1 " type="video/mp4">
-    Your browser does not support the video tag.
-</video>
-        
-    </div>
-    <div class="space-y-2">
-        <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">1:1 • ACTION SEQUENCE</span>
-            <span class="text-xs font-mono text-gray-400">DIRECT MP4</span>
-        </div>
-        <h3 class="text-lg font-bold text-white">ACTION VIDEO</h3>
-        <p class="text-xs text-gray-400">High-octane generative action sequence in 1:1 format.</p>
-    </div>
-</div>
-
-<!-- Video Card 2: THE LIGHT UPON YOUR FACE (16:9 Widescreen) -->
-<div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
-    <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
-
-<video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-                <source src=" https://www.dropbox.com/scl/fi/wxefe9e1zqb0uyubhhxai/THE-LIGHT-UPON-YOUR-FACE.mp4?rlkey=n8n33qr9f0nta5eii4394d1yt&st=hm71nqs5&raw=1 " type="video/mp4">
-    
-    Your browser does not support the video tag.
-</video>  
-    
-    </div>
-    <div class="space-y-2">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">16:9 • AI ANIMATION MUSIC VIDEO</span>
-            <span class="text-xs font-mono text-gray-400">AI ANIMATION MUSIC VIDEO | A Cinematic Tribute | Short Film & Visual | Official Visual</span>
-        </div>
-        <h3 class="text-lg font-bold text-white">THE LIGHT UPON YOUR FACE</h3>
-        <p class="text-xs text-gray-400"> A short animated story about timing, a pink rose, and ending up right where you're meant to be. </p>
-    </div>
-</div>
+                <!-- Video Card 2: THE LIGHT UPON YOUR FACE (16:9 Widescreen) -->
+                <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
+                    <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
+                        <video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
+                            <source src="https://www.dropbox.com/scl/fi/wxefe9e1zqb0uyubhhxai/THE-LIGHT-UPON-YOUR-FACE.mp4?rlkey=n8n33qr9f0nta5eii4394d1yt&st=hm71nqs5&raw=1" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">16:9 • AI ANIMATION MUSIC VIDEO</span>
+                            <span class="text-xs font-mono text-gray-400">AI ANIMATION MUSIC VIDEO | A Cinematic Tribute | Short Film & Visual | Official Visual</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">THE LIGHT UPON YOUR FACE</h3>
+                        <p class="text-xs text-gray-400">A short animated story about timing, a pink rose, and ending up right where you're meant to be.</p>
+                    </div>
+                </div>
 
                 <!-- Video Card 3: Waris Shah Music Video (16:9 Widescreen) -->
-<div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
-    <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
+                <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
+                    <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
+                        <video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
+                            <source src="https://www.dropbox.com/scl/fi/s47vc1v82lu7kbzg68dyg/MUSIC-VIDEO.mp4?rlkey=hhojs3swfj6l1qp8zz584ixph&st=hm71nqs5&raw=1" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">16:9 • MUSIC VIDEO</span>
+                            <span class="text-xs font-mono text-gray-400">MUSIC VIDEO | A Cinematic Tribute | Short Film & Visual | Official Visual</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Waris Shah: Echoes of the Chenab (Ajj Aakhaan Waris Shah Nu)</h3>
+                        <p class="text-xs text-gray-400">Cinematic tribute in 16:9 format inspired by Amrita Pritam's 1948 poem "Ajj Aakhaan Waris Shah Nu", addressing the 18th-century Punjabi Sufi poet Waris Shah.</p>
+                    </div>
+                </div>
 
-<video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-                <source src=" https://www.dropbox.com/scl/fi/s47vc1v82lu7kbzg68dyg/MUSIC-VIDEO.mp4?rlkey=hhojs3swfj6l1qp8zz584ixph&st=hm71nqs5&raw=1  " type="video/mp4">
-    Your browser does not support the video tag.
-</video>  
-    
-    </div>
-    <div class="space-y-2">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">16:9 • MUSIC VIDEO</span>
-            <span class="text-xs font-mono text-gray-400">MUSIC VIDEO | A Cinematic Tribute | Short Film & Visual | Official Visual</span>
-        </div>
-        <h3 class="text-lg font-bold text-white">Waris Shah: Echoes of the Chenab (Ajj Aakhaan Waris Shah Nu)</h3>
-        <p class="text-xs text-gray-400">Cinematic tribute in 16:9 format inspired by Amrita Pritam's 1948 poem "Ajj Aakhaan Waris Shah Nu", addressing the 18th-century Punjabi Sufi poet Waris Shah.</p>
-    </div>
-</div>
+                <!-- Video Card 4: COMMERCIAL VERTICAL ELECTRIC CAR AD (9:16 Vertical) -->
+                <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
+                    <div class="h-[min(600px,75vh)] w-full flex items-center justify-center">
+                        <div class="h-full max-w-full aspect-[9/16] mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
+                            <video class="w-full h-full object-cover" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
+                                <source src="https://www.dropbox.com/scl/fi/5oesidu2q6nde0z7xywga/COMMERCIAL-VERTICAL-ELECTRIC-CAR-AD.mp4?rlkey=ksrkop3jou7qyi7l106qhctxd&st=hm71nqs5&raw=1" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">
+                                9:16 • Mohit Electric: Built for the Next Era (Official 2026 Ad) VIDEO
+                            </span>
+                            <span class="text-xs font-mono text-gray-400">MOHIT ELECTRIC CAR</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">COMMERCIAL VERTICAL ELECTRIC CAR AD</h3>
+                        <p class="text-xs text-gray-400">
+                            Mohit Electric — Zero Emissions. Pure Torque. (Official Commercial) | Introducing Mohit Electric | The Future of Autonomous &amp; Electric Performance
+                        </p>
+                    </div>
+                </div>
 
-
-<!-- Video Card 4: COMMERCIAL VERTICAL ELECTRIC CAR AD (9:16 Vertical) -->
-<div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
-  <div class="h-[min(600px,75vh)] w-full flex items-center justify-center">
-    <div class="h-full max-w-full aspect-[9/16] mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
-      <video
-        class="w-full h-full object-cover"
-        controls
-        controlsList="nodownload"
-        oncontextmenu="return false;"
-        playsinline
-        preload="metadata">
-        <source src="https://www.dropbox.com/scl/fi/5oesidu2q6nde0z7xywga/COMMERCIAL-VERTICAL-ELECTRIC-CAR-AD.mp4?rlkey=ksrkop3jou7qyi7l106qhctxd&st=hm71nqs5&raw=1" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-    </div>
-  </div>
-
-  <div class="space-y-2">
-    <div class="flex items-center justify-between gap-2 flex-wrap">
-      <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">
-        9:16 • Mohit Electric: Built for the Next Era (Official 2026 Ad) VIDEO
-      </span>
-      <span class="text-xs font-mono text-gray-400">
-        MOHIT ELECTRIC CAR
-      </span>
-    </div>
-    <h3 class="text-lg font-bold text-white">COMMERCIAL VERTICAL ELECTRIC CAR AD</h3>
-    <p class="text-xs text-gray-400">
-      Mohit Electric — Zero Emissions. Pure Torque. (Official Commercial) | Introducing Mohit Electric | The Future of Autonomous &amp; Electric Performance
-    </p>
-  </div>
-</div>
-
-
-
-
-<!-- Video Card 5: COMMERCIAL VERTICAL AURABREW AD (9:16 Vertical) -->
-<div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
-  <div class="h-[min(600px,75vh)] w-full flex items-center justify-center">
-    <div class="h-full max-w-full aspect-[9/16] mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
-      <video
-        class="w-full h-full object-cover"
-        controls
-        controlsList="nodownload"
-        oncontextmenu="return false;"
-        playsinline
-        preload="metadata">
-        <source src="https://www.dropbox.com/scl/fi/1st683te9hdc4gghztsv9/AuraBrew.mp4?rlkey=vyak38t7dxflysvepl22d875r&st=hm71nqs5&raw=1" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-    </div>
-  </div>
-
-  <div class="space-y-2">
-    <div class="flex items-center justify-between gap-2 flex-wrap">
-      <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">
-        9:16 • AuraBrew Official 2026 Ad VIDEO
-      </span>
-      <span class="text-xs font-mono text-gray-400">
-        AuraBrew Electric Machine
-      </span>
-    </div>
-    <h3 class="text-lg font-bold text-white"> AuraBrew (Hero Product) : cold-brew coffee maker AD </h3>
-    <p class="text-xs text-gray-400">
-      Zero bitterness, brewed in five minutes—meet AuraBrew.
-    </p>
-  </div>
-</div>
-
-
+                <!-- Video Card 5: COMMERCIAL VERTICAL AURABREW AD (9:16 Vertical) -->
+                <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
+                    <div class="h-[min(600px,75vh)] w-full flex items-center justify-center">
+                        <div class="h-full max-w-full aspect-[9/16] mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
+                            <video class="w-full h-full object-cover" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
+                                <source src="https://www.dropbox.com/scl/fi/1st683te9hdc4gghztsv9/AuraBrew.mp4?rlkey=vyak38t7dxflysvepl22d875r&st=hm71nqs5&raw=1" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">
+                                9:16 • AuraBrew Official 2026 Ad VIDEO
+                            </span>
+                            <span class="text-xs font-mono text-gray-400">AuraBrew Electric Machine</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">AuraBrew (Hero Product) : cold-brew coffee maker AD</h3>
+                        <p class="text-xs text-gray-400">Zero bitterness, brewed in five minutes—meet AuraBrew.</p>
+                    </div>
+                </div>
 
                 <!-- Video Card 6: COMMERCIAL MOHIT FRAGRANCE PRODUCT AD (9:16 Vertical) -->
-<div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
-  <div class="h-[min(600px,75vh)] w-full flex items-center justify-center">
-    <div class="h-full max-w-full aspect-[9/16] mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
-      <video
-        class="w-full h-full object-cover"
-        controls
-        controlsList="nodownload"
-        oncontextmenu="return false;"
-        playsinline
-        preload="metadata">
-        <source src="https://www.dropbox.com/scl/fi/c7se5j0l2tey3oslmp5n5/MOHIT-FRAGRANCE.mp4?rlkey=p1z32knm7z39afirtawtcvm2j&st=hm71nqs5&raw=1" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-    </div>
-  </div>
+                <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
+                    <div class="h-[min(600px,75vh)] w-full flex items-center justify-center">
+                        <div class="h-full max-w-full aspect-[9/16] mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
+                            <video class="w-full h-full object-cover" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
+                                <source src="https://www.dropbox.com/scl/fi/c7se5j0l2tey3oslmp5n5/MOHIT-FRAGRANCE.mp4?rlkey=p1z32knm7z39afirtawtcvm2j&st=hm71nqs5&raw=1" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">
+                                9:16 • MOHIT FRAGRANCE Ad VIDEO
+                            </span>
+                            <span class="text-xs font-mono text-gray-400">MOHIT FRAGRANCE: A PERFUME PRODUCT AD</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">MOHIT FRAGRANCE: Official Commercial Ad</h3>
+                        <p class="text-xs text-gray-400">NOT FROM THIS WORLD, WEAR MOHIT FRAGRANCE.</p>
+                    </div>
+                </div>
 
-  <div class="space-y-2">
-    <div class="flex items-center justify-between gap-2 flex-wrap">
-      <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">
-        9:16 • MOHIT FRAGRANCE Ad VIDEO
-      </span>
-      <span class="text-xs font-mono text-gray-400">
-        MOHIT FRAGRANCE: A PERFUME PRODUCT AD
-      </span>
-    </div>
-    <h3 class="text-lg font-bold text-white"> AuraBrew (Hero Product) : cold-brew coffee maker AD </h3>
-    <p class="text-xs text-gray-400">
-      NOT FROM THIS WORLD, WEAR MOHIT FRAGRANCE.
-    </p>
-  </div>
-</div>
+                <!-- Video Card 7 — 9:16 Vertical -->
+                <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
+                    <div class="w-full max-w-[260px] mx-auto aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
+                        <iframe src="https://www.youtube.com/embed/lxfyu5hUul8" class="w-full h-full" allowfullscreen></iframe>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-red-600/20 text-red-400 border border-red-500/30">9:16 • THE HIGHWAY DON'T LIE</span>
+                            <span class="text-xs font-mono text-gray-400">AI GEN</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">AI GENERATED MUSIC VIDEO</h3>
+                        <p class="text-xs text-gray-400">Vertical cinematic video showcasing AI-generated storytelling, character performance and camera movement.</p>
+                    </div>
+                </div>
 
-                
-                
-                
-                <!-- Video Card 1 — 9:16 Vertical -->
-<div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
-    <div class="w-full max-w-[260px] mx-auto aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
-        <iframe
-            src="https://www.youtube.com/embed/lxfyu5hUul8"
-            class="w-full h-full"
-            allowfullscreen>
-        </iframe>
-    </div>
+                <!-- Video Card 8 — 9:16 Vertical -->
+                <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
+                    <div class="w-full max-w-[260px] mx-auto aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
+                        <iframe src="https://www.youtube.com/embed/NdTW36APRgY" class="w-full h-full" allowfullscreen></iframe>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-red-600/20 text-red-400 border border-red-500/30">9:16 • Lantern Row</span>
+                            <span class="text-xs font-mono text-gray-400">GOOGLE FLOW AI</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">AI GENERATED VIDEO</h3>
+                        <p class="text-xs text-gray-400">Vertical cinematic video showcasing AI-generated storytelling, character performance and camera movement.</p>
+                    </div>
+                </div>
 
-    <div class="space-y-2">
-        <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-red-600/20 text-red-400 border border-red-500/30">9:16 • THE HIGHWAY DON'T LIE </span>
-            <span class="text-xs font-mono text-gray-400"> AI GEN </span>
-        </div>
-        <h3 class="text-lg font-bold text-white">AI GENERATED MUSIC VIDEO</h3>
-        <p class="text-xs text-gray-400">Vertical cinematic video showcasing AI-generated storytelling, character performance and camera movement.</p>
-    </div>
-</div>
-
-                
-<!-- Video Card 2 — 9:16 Vertical -->
-<div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
-    <div class="w-full max-w-[260px] mx-auto aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
-        <iframe
-            src="https://www.youtube.com/embed/NdTW36APRgY"
-            class="w-full h-full"
-            allowfullscreen>
-        </iframe>
-    </div>
-
-    <div class="space-y-2">
-        <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-red-600/20 text-red-400 border border-red-500/30">9:16 • Lantern Row </span>
-            <span class="text-xs font-mono text-gray-400">GOOGLE FLOW AI</span>
-        </div>
-        <h3 class="text-lg font-bold text-white">AI GENERATED VIDEO</h3>
-        <p class="text-xs text-gray-400">Vertical cinematic video showcasing AI-generated storytelling, character performance and camera movement.</p>
-    </div>
-</div>
-                
-                <!-- Video Card 3 - 16:9 Horizontal -->
+                <!-- Video Card 9 - 16:9 Horizontal -->
                 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
                     <div class="aspect-video rounded-xl overflow-hidden bg-black border border-brand-border">
                         <iframe src="https://www.youtube.com/embed/TlyBpUTx8yM" class="w-full h-full" allowfullscreen></iframe>
@@ -768,8 +823,7 @@
                     </div>
                 </div>
 
-
-                <!-- Video Card 4 - 16:9 Horizontal -->
+                <!-- Video Card 10 - 16:9 Horizontal -->
                 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
                     <div class="aspect-video rounded-xl overflow-hidden bg-black border border-brand-border">
                         <iframe src="https://www.youtube.com/embed/Qg-itznl0hc" class="w-full h-full" allowfullscreen></iframe>
@@ -784,8 +838,7 @@
                     </div>
                 </div>
 
-
-                <!-- Video Card 5 - 16:9 Horizontal -->
+                <!-- Video Card 11 - 16:9 Horizontal -->
                 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
                     <div class="aspect-video rounded-xl overflow-hidden bg-black border border-brand-border">
                         <iframe src="https://www.youtube.com/embed/7UGv56vJNoc" class="w-full h-full" allowfullscreen></iframe>
@@ -800,31 +853,23 @@
                     </div>
                 </div>
 
-                
-                <!-- Video Card 6 — 9:16 Vertical -->
-<div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
-    <div class="w-full max-w-[260px] mx-auto aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
-        <iframe
-            src="https://www.youtube.com/embed/dNolP9ncN_M"
-            class="w-full h-full"
-            allowfullscreen>
-        </iframe>
-    </div>
-
-    <div class="space-y-2">
-        <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-red-600/20 text-red-400 border border-red-500/30">9:16 • REELS/SHOTS? </span>
-            <span class="text-xs font-mono text-gray-400">GEN AI</span>
-        </div>
-        <h3 class="text-lg font-bold text-white">Bharjai Warning : No Cool Head, No Bhaji  Engaging English-Punjabi hook</h3>
-        <p class="text-xs text-gray-400">Vertical cinematic video showcasing AI-generated storytelling, LIP SYNC, character performance and camera movement.</p>
-    </div>
-</div>
-
-                
+                <!-- Video Card 12 — 9:16 Vertical -->
+                <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
+                    <div class="w-full max-w-[260px] mx-auto aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
+                        <iframe src="https://www.youtube.com/embed/dNolP9ncN_M" class="w-full h-full" allowfullscreen></iframe>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-red-600/20 text-red-400 border border-red-500/30">9:16 • REELS/SHORTS</span>
+                            <span class="text-xs font-mono text-gray-400">GEN AI</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Bharjai Warning : No Cool Head, No Bhaji Engaging English-Punjabi hook</h3>
+                        <p class="text-xs text-gray-400">Vertical cinematic video showcasing AI-generated storytelling, LIP SYNC, character performance and camera movement.</p>
+                    </div>
+                </div>
             </div>
         </section>
-        
+
         <!-- 3. FEATURED PROJECTS SHOWCASE -->
         <section id="showcase" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
@@ -837,7 +882,6 @@
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-gray-500 text-xs"></i>
                 </div>
             </div>
-
 
             <!-- Category Filters Row -->
             <div class="w-full overflow-x-auto pb-4 mb-8 no-scrollbar" id="categoryFilters">
@@ -865,7 +909,6 @@
                 </div>
             </div>
 
-
             <!-- Projects Grid -->
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="projectsGrid">
                 <!-- Project Card 1 -->
@@ -886,7 +929,6 @@
                     </div>
                 </div>
 
-
                 <!-- Project Card 2 -->
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="shorts horizontal historical veo" onclick="openProjectModal(2)">
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
@@ -903,7 +945,6 @@
                         </div>
                     </div>
                 </div>
-
 
                 <!-- Project Card 3 -->
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="vertical thriller voice" onclick="openProjectModal(3)">
@@ -922,7 +963,6 @@
                     </div>
                 </div>
 
-
                 <!-- Project Card 4 -->
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="spec horizontal highsfield" onclick="openProjectModal(4)">
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
@@ -940,7 +980,6 @@
                     </div>
                 </div>
 
-
                 <!-- Project Card 5 -->
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="character automation" onclick="openProjectModal(5)">
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
@@ -957,7 +996,6 @@
                         </div>
                     </div>
                 </div>
-
 
                 <!-- Project Card 6 -->
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="shorts horizontal historical score colorgrade veo" onclick="openProjectModal(6)">
@@ -978,8 +1016,6 @@
                 </div>
             </div>
         </section>
-
-
 
         <!-- 3C. PRODUCTION ASSETS SHOWCASE (CHARACTERS, SHEETS, ENVIRONMENTS, PROPS) -->
         <section id="assets" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-brand-border">
@@ -1012,31 +1048,6 @@
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="assetsGrid"></div>
         </section>
 
-<!-- ASSET FULLSCREEN LIGHTBOX MODAL -->
-<div id="assetLightboxModal" class="fixed inset-0 z-[70] bg-black/95 backdrop-blur-md hidden flex items-center justify-center pt-24 px-4 pb-4" onclick="if (event.target === this) closeAssetLightbox()">
-    <div class="bg-brand-card border border-brand-border rounded-2xl w-full max-w-5xl overflow-hidden flex flex-col max-h-[84vh]">
-        <div class="px-6 py-4 border-b border-brand-border flex items-center justify-between gap-4">
-            <div>
-                <span id="lightboxAssetBadge" class="text-[10px] font-mono px-2.5 py-1 rounded bg-brand-accent/20 text-brand-accent border border-brand-accent/40 uppercase">ASSET</span>
-                <h3 id="lightboxAssetTitle" class="text-lg sm:text-xl font-bold text-white mt-1">Asset Title</h3>
-            </div>
-            <button type="button" onclick="closeAssetLightbox()" class="w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-        <div class="p-4 bg-black flex-1 overflow-auto flex items-center justify-center">
-            <img id="lightboxAssetImg" src="" alt="Production Asset Preview" class="max-h-[65vh] w-auto object-contain rounded-lg">
-        </div>
-        <div class="px-6 py-3 bg-brand-dark border-t border-brand-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-gray-400">
-            <span id="lightboxAssetDesc">Description</span>
-            <span id="lightboxAssetMeta" class="text-brand-gold">35mm Studio Plate</span>
-        </div>
-    </div>
-</div>
-
-
-        
-
         <!-- 4. CINEMATIC KNOWLEDGE VAULT (100 SHOTS TAXONOMY) -->
         <section id="vault" class="py-16 bg-brand-dark border-t border-b border-brand-border">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1046,7 +1057,6 @@
                     <p class="text-sm text-gray-400 mt-2">An interactive breakdown of camera grammar, lens choices, angles, and 100 complete shot types used in AI prompt synthesis.</p>
                 </div>
 
-
                 <!-- Vault Main Navigation Tabs -->
                 <div class="flex items-center justify-center gap-2 sm:gap-4 border-b border-brand-border mb-8 overflow-x-auto pb-3">
                     <button type="button" onclick="switchVaultTab('principles')" id="tab-principles" class="vault-tab-btn active px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-brand-accent bg-brand-card border border-brand-accent">Principles of Animation</button>
@@ -1055,12 +1065,10 @@
                     <button type="button" onclick="switchVaultTab('angles')" id="tab-angles" class="vault-tab-btn px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-gray-400 hover:text-white border border-transparent">Angles & Motions</button>
                 </div>
 
-
                 <!-- VAULT TAB 1: 12 PRINCIPLES OF ANIMATION -->
                 <div id="vault-principles" class="vault-content space-y-6">
                     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="principlesGrid"></div>
                 </div>
-
 
                 <!-- VAULT TAB 2: CAMERA SHOT SIZES (100 SHOTS COMPLETE) -->
                 <div id="vault-shots" class="vault-content hidden space-y-6">
@@ -1071,17 +1079,14 @@
                         <button type="button" onclick="filterShotsSubject('character', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Full Character</button>
                         <button type="button" onclick="filterShotsSubject('environment', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Environment</button>
                         <button type="button" onclick="filterShotsSubject('prop', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Props & Detail</button>
-                        
                     </div>
                     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="shotsGrid"></div>
                 </div>
-
 
                 <!-- VAULT TAB 3: LENS FOCAL LENGTH (mm) -->
                 <div id="vault-lenses" class="vault-content hidden space-y-6">
                     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="lensesGrid"></div>
                 </div>
-
 
                 <!-- VAULT TAB 4: CAMERA ANGLES & MOVEMENTS -->
                 <div id="vault-angles" class="vault-content hidden space-y-6">
@@ -1090,7 +1095,6 @@
             </div>
         </section>
 
-
         <!-- 5. PRODUCTION PIPELINE & TECH STACK -->
         <section id="pipeline" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
@@ -1098,74 +1102,62 @@
                 <p class="text-xs sm:text-sm text-gray-400 mt-1">Multi-tool orchestration for maximum character consistency and cinematic dynamic motion control.</p>
             </div>
 
-<!-- 1. Kling 3.0 Omni --> 
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
                 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
                     <i class="fa-solid fa-video text-brand-accent text-2xl"></i>
                     <h4 class="text-xs font-bold text-white">Kling 3.0 Omni</h4>
                     <p class="text-[10px] text-gray-400">Physics & Motion</p>
-                </div>                
-<!-- 2. Higgsfield AI -->                
-<div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-    <i class="fa-solid fa-person-running text-brand-gold text-2xl"></i>
-    <h4 class="text-xs font-bold text-white">Higgsfield AI</h4>
-    <p class="text-[10px] text-gray-400">Physics-Based Motion Control</p>
-</div>
-<!-- 3. Runway Gen-3 -->
-<div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-    <i class="fa-solid fa-arrows-up-down-left-right text-brand-gold text-2xl"></i>
-    <h4 class="text-xs font-bold text-white">Runway Gen-3 Alpha</h4>
-    <p class="text-[10px] text-gray-400">Camera Control Vectors</p>
-</div>
-<!-- 4. OpenAI Sora -->
-<div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-    <i class="fa-solid fa-cubes text-brand-gold text-2xl"></i>
-    <h4 class="text-xs font-bold text-white">OpenAI Sora</h4>
-    <p class="text-[10px] text-gray-400">3D Temporal Consistency</p>
-</div>
-<!-- 5. Kling AI -->
-<div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-    <i class="fa-solid fa-eye text-brand-gold text-2xl"></i>
-    <h4 class="text-xs font-bold text-white">Kling AI</h4>
-    <p class="text-[10px] text-gray-400">Ultra-Realistic Faces</p>
-</div>
-<!-- 6. Midjourney v6 -->
-<div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-    <i class="fa-solid fa-palette text-brand-gold text-2xl"></i>
-    <h4 class="text-xs font-bold text-white">Midjourney v6</h4>
-    <p class="text-[10px] text-gray-400">Concept Art & Storyboards</p>
-</div>
-<!-- 7. Suno AI -->
-<div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-    <i class="fa-solid fa-music text-brand-gold text-2xl"></i>
-    <h4 class="text-xs font-bold text-white">Suno AI</h4>
-    <p class="text-[10px] text-gray-400">Cinematic Score & Beats</p>
-</div>
-<!-- 8. Google Veo 3.1 --> 
-<div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
+                </div>
+                <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
+                    <i class="fa-solid fa-person-running text-brand-gold text-2xl"></i>
+                    <h4 class="text-xs font-bold text-white">Higgsfield AI</h4>
+                    <p class="text-[10px] text-gray-400">Physics-Based Motion Control</p>
+                </div>
+                <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
+                    <i class="fa-solid fa-arrows-up-down-left-right text-brand-gold text-2xl"></i>
+                    <h4 class="text-xs font-bold text-white">Runway Gen-3 Alpha</h4>
+                    <p class="text-[10px] text-gray-400">Camera Control Vectors</p>
+                </div>
+                <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
+                    <i class="fa-solid fa-cubes text-brand-gold text-2xl"></i>
+                    <h4 class="text-xs font-bold text-white">OpenAI Sora</h4>
+                    <p class="text-[10px] text-gray-400">3D Temporal Consistency</p>
+                </div>
+                <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
+                    <i class="fa-solid fa-eye text-brand-gold text-2xl"></i>
+                    <h4 class="text-xs font-bold text-white">Kling AI</h4>
+                    <p class="text-[10px] text-gray-400">Ultra-Realistic Faces</p>
+                </div>
+                <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
+                    <i class="fa-solid fa-palette text-brand-gold text-2xl"></i>
+                    <h4 class="text-xs font-bold text-white">Midjourney v6</h4>
+                    <p class="text-[10px] text-gray-400">Concept Art & Storyboards</p>
+                </div>
+                <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
+                    <i class="fa-solid fa-music text-brand-gold text-2xl"></i>
+                    <h4 class="text-xs font-bold text-white">Suno AI</h4>
+                    <p class="text-[10px] text-gray-400">Cinematic Score & Beats</p>
+                </div>
+                <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
                     <i class="fa-solid fa-wand-magic-sparkles text-brand-gold text-2xl"></i>
                     <h4 class="text-xs font-bold text-white">Google Veo 3.1</h4>
                     <p class="text-[10px] text-gray-400">Cinematic Lighting</p>
                 </div>
-<!-- 9. ElevenLabs -->
                 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
                     <i class="fa-solid fa-microphone text-purple-400 text-2xl"></i>
                     <h4 class="text-xs font-bold text-white">ElevenLabs</h4>
                     <p class="text-[10px] text-gray-400">Dubbing & Voice Lock</p>
                 </div>
-<!-- 10. SDXL & ControlNet -->
                 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
                     <i class="fa-solid fa-layer-group text-green-400 text-2xl"></i>
                     <h4 class="text-xs font-bold text-white">SDXL & ControlNet</h4>
                     <p class="text-[10px] text-gray-400">Character Turnarounds</p>
                 </div>
-<!-- 11. Google Flow Music -->
                 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
                     <i class="fa-solid fa-music text-pink-400 text-2xl"></i>
                     <h4 class="text-xs font-bold text-white">Google Flow Music</h4>
                     <p class="text-[10px] text-gray-400">Sound Stem Scoring</p>
                 </div>
-<!-- 12. Premiere -->
                 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
                     <i class="fa-solid fa-sliders text-cyan-400 text-2xl"></i>
                     <h4 class="text-xs font-bold text-white">Premiere / AE</h4>
@@ -1174,8 +1166,7 @@
             </div>
         </section>
 
-
-<!-- 5B. 2026 AI MODELS DIRECTORY (100 ENTRIES) -->
+        <!-- 5B. 2026 AI MODELS DIRECTORY (100 ENTRIES) -->
         <section id="models2026" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-brand-border">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                 <div>
@@ -1212,8 +1203,6 @@
             </div>
         </section>
 
-
-        
         <!-- 6. CONTACT & BOOKING SECTION -->
         <section id="contact" class="py-16 bg-brand-card border-t border-brand-border">
             <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
@@ -1228,55 +1217,37 @@
                         Copy Email
                     </button>
 
-
                     <div id="interviewAvailabilityBox" class="max-w-xl mx-auto mt-6 p-4 rounded-xl bg-brand-dark border border-brand-border text-left text-xs font-mono text-gray-300 space-y-2">
-    <div class="flex items-center justify-between gap-2">
-        <span class="text-brand-accent uppercase">Interview Availability (10:00 AM – 10:00 PM)</span>
-        <button type="button" onclick="copyToClipboard(INTERVIEW_AVAILABILITY.formatForHR(5), 'HR availability copied!')" class="text-[11px] px-2.5 py-1 rounded bg-brand-card border border-brand-border hover:border-brand-accent text-white">
-            Copy for HR
-        </button>
-    </div>
-    <pre id="interviewAvailabilityText" class="whitespace-pre-wrap text-gray-300"></pre>
-</div>
-                    
-                    
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-brand-accent uppercase">Interview Availability (10:00 AM – 10:00 PM)</span>
+                            <button type="button" onclick="copyToClipboard(INTERVIEW_AVAILABILITY.formatForHR(5), 'HR availability copied!')" class="text-[11px] px-2.5 py-1 rounded bg-brand-card border border-brand-border hover:border-brand-accent text-white">
+                                Copy for HR
+                            </button>
+                        </div>
+                        <pre id="interviewAvailabilityText" class="whitespace-pre-wrap text-gray-300"></pre>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-
-
-<!-- FOOTER -->
-<footer class="py-8 bg-brand-dark border-t border-brand-border text-xs text-gray-500">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-
-        <p>© 2026 ML AI FILMMAKER FILMS. All AI generated assets & prompt blueprints protected. </p>
-
-        <div class="flex items-center gap-6">
-            <a href="https://lakhamohit.github.io/ML_AI_FILMMAKER/"
-               target="_blank" rel="noopener noreferrer"
-               class="hover:text-brand-accent">ML AI FILMMAKER</a>
-
-            <a href="https://www.youtube.com/@mohitaiuniverse"
-               target="_blank" rel="noopener noreferrer"
-               class="hover:text-brand-accent">YouTube</a>
-
-            <a href="https://in.linkedin.com/in/er-mohit-lakha"
-               target="_blank" rel="noopener noreferrer"
-               class="hover:text-brand-accent">LinkedIn</a>
+    <!-- FOOTER -->
+    <footer class="py-8 bg-brand-dark border-t border-brand-border text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 ML AI FILMMAKER FILMS. All AI generated assets & prompt blueprints protected.</p>
+            <div class="flex items-center gap-6">
+                <a href="https://lakhamohit.github.io/ML_AI_FILMMAKER/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-accent">ML AI FILMMAKER</a>
+                <a href="https://www.youtube.com/@mohitaiuniverse" target="_blank" rel="noopener noreferrer" class="hover:text-brand-accent">YouTube</a>
+                <a href="https://in.linkedin.com/in/er-mohit-lakha" target="_blank" rel="noopener noreferrer" class="hover:text-brand-accent">LinkedIn</a>
+            </div>
         </div>
-
-    </div>
-</footer>
-
-
+    </footer>
 
     <!-- MODAL 1: UNIVERSAL SHOWREEL POPUP (DYNAMIC ASPECT RATIO CONTAINER) -->
-    <div id="showreelModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div id="showreelModal" class="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md hidden flex items-center justify-center pt-20 px-4 pb-4">
         <div class="relative w-full flex items-center justify-center">
             <!-- Close Button -->
-            <button type="button" onclick="closeModal('showreelModal')" class="absolute -top-12 right-0 sm:right-4 z-10 w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center transition-all">
+            <button type="button" onclick="closeModal('showreelModal')" class="absolute -top-11 right-0 sm:right-4 z-10 w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center transition-all">
                 <i class="fa-solid fa-xmark text-base"></i>
             </button>
             
@@ -1296,12 +1267,10 @@
         </div>
     </div>
 
-
     <!-- MODAL 2: PROJECT DETAIL & COMPARISON MODAL (FIXED STICKY HEADER) -->
-    <div id="projectModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-brand-card border border-brand-border rounded-2xl w-full max-w-4xl my-8 overflow-hidden relative max-h-[90vh] flex flex-col">
-            
-            <div class="sticky top-0 z-50 bg-brand-card/95 backdrop-blur-md px-6 py-4 sm:px-8 border-b border-brand-border/60 flex items-center justify-between">
+    <div id="projectModal" class="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md hidden flex items-center justify-center pt-24 px-4 pb-4 overflow-y-auto">
+        <div class="bg-brand-card border border-brand-border rounded-2xl w-full max-w-4xl my-4 overflow-hidden relative max-h-[85vh] flex flex-col">
+            <div class="sticky top-0 z-10 bg-brand-card/95 backdrop-blur-md px-6 py-4 sm:px-8 border-b border-brand-border/60 flex items-center justify-between">
                 <div>
                     <span id="modalCategoryBadge" class="text-[10px] font-mono px-2.5 py-1 rounded bg-brand-accent/20 text-brand-accent border border-brand-accent/40">CATEGORY</span>
                     <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white mt-1">Project Title</h2>
@@ -1314,18 +1283,14 @@
             <div class="p-6 sm:p-8 space-y-6 overflow-y-auto flex-1">
                 <p id="modalDescription" class="text-xs sm:text-sm text-gray-400">Detailed narrative logline goes here.</p>
 
-
                 <!-- Linked Project Video Block (Auto Aspect Ratio) -->
                 <div id="modalVideoSection" class="hidden space-y-2">
                     <div class="flex items-center justify-between">
                         <h4 class="text-xs font-mono text-brand-accent">LINKED PROJECT VIDEO</h4>
                         <span id="modalVideoBadge" class="text-[10px] font-mono text-gray-400">AUTO-FIT</span>
                     </div>
-                    <div id="modalVideoFrame" class="w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center" style="aspect-ratio: 16 / 9;">
-                        <!-- Populated dynamically by openProjectModal -->
-                    </div>
+                    <div id="modalVideoFrame" class="w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center" style="aspect-ratio: 16 / 9;"></div>
                 </div>
-
 
                 <div>
                     <h4 class="text-xs font-mono text-brand-accent mb-2">BEFORE/AFTER: RAW PLATE VS FINAL COLOR GRADE & CLEANUP</h4>
@@ -1340,12 +1305,10 @@
                     </div>
                 </div>
 
-
                 <div class="space-y-3 pt-4 border-t border-brand-border">
                     <h4 class="text-xs font-mono text-brand-accent">ASPECT RATIO VARIATIONS (1:1 TO 16:9 GALLERY)</h4>
                     <div id="modalGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 max-h-96 overflow-y-auto p-1"></div>
                 </div>
-
 
                 <div class="bg-brand-dark p-4 rounded-xl border border-brand-border space-y-2">
                     <span class="text-xs font-mono text-brand-gold">PRODUCTION TOOLCHAIN & SPECIFICATIONS</span>
@@ -1355,15 +1318,43 @@
         </div>
     </div>
 
+    <!-- MODAL 3: ASSET FULLSCREEN LIGHTBOX MODAL (PLACED OUTSIDE <main> SO z-[70] SITS ABOVE HEADER) -->
+    <div id="assetLightboxModal" class="fixed inset-0 z-[70] bg-black/95 backdrop-blur-md hidden flex items-center justify-center pt-24 px-4 pb-4" onclick="if (event.target === this) closeAssetLightbox()">
+        <div class="bg-brand-card border border-brand-border rounded-2xl w-full max-w-5xl overflow-hidden flex flex-col max-h-[84vh]">
+            <div class="px-6 py-4 border-b border-brand-border flex items-center justify-between gap-4">
+                <div>
+                    <span id="lightboxAssetBadge" class="text-[10px] font-mono px-2.5 py-1 rounded bg-brand-accent/20 text-brand-accent border border-brand-accent/40 uppercase">ASSET</span>
+                    <h3 id="lightboxAssetTitle" class="text-lg sm:text-xl font-bold text-white mt-1">Asset Title</h3>
+                </div>
+                <button type="button" onclick="closeAssetLightbox()" class="w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 bg-black flex-1 overflow-auto flex items-center justify-center">
+                <img id="lightboxAssetImg" src="" alt="Production Asset Preview" class="max-h-[65vh] w-auto object-contain rounded-lg">
+            </div>
+            <div class="px-6 py-3 bg-brand-dark border-t border-brand-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-gray-400">
+                <span id="lightboxAssetDesc">Description</span>
+                <span id="lightboxAssetMeta" class="text-brand-gold">35mm Studio Plate</span>
+            </div>
+        </div>
+    </div>
 
     <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-brand-accent text-black font-semibold text-xs px-4 py-2.5 rounded-lg shadow-xl translate-y-20 opacity-0 transition-all duration-300">
+    <div id="toast" class="fixed bottom-6 right-6 z-[80] bg-brand-accent text-black font-semibold text-xs px-4 py-2.5 rounded-lg shadow-xl translate-y-20 opacity-0 transition-all duration-300">
         Notification Message
     </div>
 
-
     <!-- JAVASCRIPT LOGIC DATABASE & UI FUNCTIONS -->
     <script>
+        // --- DEV NOTICE DISMISS ---
+        function dismissDevNotice() {
+            const notice = document.getElementById('devNotice');
+            if (!notice) return;
+            notice.classList.add('dismissed');
+            setTimeout(() => notice.remove(), 260);
+        }
+
         // --- THEME SWITCHER LOGIC ---
         const palettes = {
           dark:     { bg: '#08090c', text: '#f3f4f6', isLight: false },
@@ -1468,10 +1459,8 @@
             { name: "12. Appeal", desc: "Charismatic character lock and design aesthetic appeal.", icon: "fa-star" }
         ];
 
-
-        // --- 2. COMPLETE 100 CINEMATIC SHOT TYPES DATABASE (10 CATEGORIES x 10 SHOTS) ---
+        // --- 2. COMPLETE 100 CINEMATIC SHOT TYPES DATABASE ---
         const shotTypes = [
-            // 1. Environment Shots
             { name: "Extreme Wide Shot (EWS)", size: "Extreme Wide", subject: "environment", desc: "Subject appears microscopic within a vast environment." },
             { name: "Extreme Long Shot (ELS)", size: "Extreme Wide", subject: "environment", desc: "Environment dominates the entire frame completely." },
             { name: "Wide Shot (WS)", size: "Wide", subject: "environment", desc: "Shows the subject within its full surroundings." },
@@ -1483,8 +1472,6 @@
             { name: "Bird's-Eye View", size: "Top-Down", subject: "environment", desc: "Direct 90-degree overhead view of a location." },
             { name: "Aerial Shot", size: "Drone / High", subject: "environment", desc: "Captures broad environment sweeping from above." },
 
-
-            // 2. Full Character Shots
             { name: "Full Shot (FS)", size: "Full Body", subject: "character", desc: "Character framed precisely from head to toe." },
             { name: "Full Body Shot", size: "Full Body", subject: "character", desc: "Entire character body clearly visible in frame." },
             { name: "Long Shot Character", size: "Full Body", subject: "character", desc: "Full character framed with environmental context." },
@@ -1496,8 +1483,6 @@
             { name: "Wide Character Shot", size: "Full Body", subject: "character", desc: "Full character with additional surrounding negative space." },
             { name: "Silhouette Shot", size: "Dark Outline", subject: "character", desc: "Character appears as a dark outline against backlight." },
 
-
-            // 3. Medium Character Shots
             { name: "Medium Shot (MS)", size: "Waist Up", subject: "character", desc: "Standard dialogue framing from waist upward." },
             { name: "Medium Full Shot", size: "Thighs Up", subject: "character", desc: "Shows most of the character's body." },
             { name: "Medium Wide Shot", size: "Knees Up", subject: "character", desc: "Character occupies moderate spatial frame space." },
@@ -1509,8 +1494,6 @@
             { name: "Over-The-Shoulder (OTS)", size: "Dialogue", subject: "character", desc: "Looks past one character's shoulder toward another." },
             { name: "Reverse OTS Shot", size: "Dialogue Flip", subject: "character", desc: "Opposite perspective of an over-the-shoulder shot." },
 
-
-            // 4. Face and Close-Up Shots
             { name: "Medium Close-Up (MCU)", size: "Chest Up", subject: "face", desc: "Framed from chest upward focusing on reactions." },
             { name: "Close-Up (CU)", size: "Shoulders Up", subject: "face", desc: "Face fills most of the frame to capture emotion." },
             { name: "Tight Close-Up", size: "Face Tight", subject: "face", desc: "Extremely tight facial framing from chin to forehead." },
@@ -1522,8 +1505,6 @@
             { name: "Three-Quarter Face Shot", size: "45 Degree Face", subject: "face", desc: "Face turned approximately 45 degrees to camera." },
             { name: "Front-Facing Portrait", size: "Direct Eye-Contact", subject: "face", desc: "Character looks directly forward toward camera." },
 
-
-            // 5. Eye and Micro Facial Shots
             { name: "Italian Shot", size: "Eyes Crop", subject: "face", desc: "Tight Spaghetti Western crop emphasizing the eyes." },
             { name: "Eyes-Only Shot", size: "Eyes Focus", subject: "face", desc: "Only the eyes and immediate surrounding area visible." },
             { name: "Single-Eye ECU", size: "Micro Eye", subject: "face", desc: "Extreme close-up focusing on a single eye." },
@@ -1535,8 +1516,6 @@
             { name: "Nose Detail Shot", size: "Micro Texture", subject: "face", desc: "Focuses on nose shape, skin texture, and lighting." },
             { name: "Facial Expression Shot", size: "Micro Muscle", subject: "face", desc: "Captures subtle emotional micro-expressions." },
 
-
-            // 6. Prop and Detail Shots
             { name: "Insert Shot", size: "Prop Focus", subject: "prop", desc: "Highlights an important narrative object." },
             { name: "Extreme Macro Shot", size: "Microscope", subject: "prop", desc: "Captures microscopic surface textures and details." },
             { name: "Macro Detail Shot", size: "Texture Close-Up", subject: "prop", desc: "Shows small textures and intricate mechanical features." },
@@ -1548,8 +1527,6 @@
             { name: "Mechanism Detail Shot", size: "Gear / Tech", subject: "prop", desc: "Shows how an internal object or mechanism works." },
             { name: "Document Insert Shot", size: "Paper / Screen", subject: "prop", desc: "Highlights a letter, paper document, or UI screen." },
 
-
-            // 7. Perspective and Point-of-View Shots
             { name: "Point-of-View (POV)", size: "First Person", subject: "environment", desc: "Shows exactly what a character sees through their eyes." },
             { name: "First-Person Shot", size: "FPS Angle", subject: "environment", desc: "Presents the scene from direct character perspective." },
             { name: "Second-Person Perspective", size: "Addressed Subject", subject: "character", desc: "Frames the viewer as the addressed subject." },
@@ -1561,8 +1538,6 @@
             { name: "Ground-Level Shot", size: "Floor Level", subject: "environment", desc: "Camera positioned close to floor or ground surface." },
             { name: "Worm's-Eye View", size: "Extreme Upward", subject: "environment", desc: "Dramatic upward perspective from extreme ground level." },
 
-
-            // 8. Dynamic and Cinematic Shots
             { name: "Dutch Angle Shot", size: "Tilted Frame", subject: "character", desc: "Camera tilted diagonally to create psychological tension." },
             { name: "Tracking Shot", size: "Lateral Movement", subject: "character", desc: "Camera moves side-by-side alongside the subject." },
             { name: "Dolly-In Shot", size: "Forward Track", subject: "character", desc: "Camera physically moves forward toward the subject." },
@@ -1574,8 +1549,6 @@
             { name: "Whip Pan Shot", size: "Fast Rotation", subject: "environment", desc: "Rapid horizontal camera pan creating motion blur." },
             { name: "Follow Shot", size: "Chasing Motion", subject: "character", desc: "Camera tracks closely behind a moving character." },
 
-
-            // 9. Composition and Special Framing
             { name: "Frame Within a Frame", size: "Architectural Framing", subject: "character", desc: "Subject framed through a window, door, or structure." },
             { name: "Leading Lines Shot", size: "Visual Depth", subject: "environment", desc: "Uses environmental lines to guide eyes to subject." },
             { name: "Negative Space Shot", size: "Minimalist", subject: "environment", desc: "Subject surrounded by vast empty visual space." },
@@ -1587,8 +1560,6 @@
             { name: "Shallow Focus Shot", size: "Bokeh Blur", subject: "face", desc: "Background is softly blurred while subject is razor-sharp." },
             { name: "Split Diopter Shot", size: "Dual Focus Planes", subject: "character", desc: "Keeps two distinct background/foreground depth planes sharp." },
 
-
-            // 10. Special Cinematic Shots
             { name: "Rack Focus Shot", size: "Focus Pull", subject: "prop", desc: "Focus shifts dynamically between two depth targets." },
             { name: "Zoom-In Shot", size: "Focal Magnify", subject: "face", desc: "Lens focal length magnifies subject without camera move." },
             { name: "Zoom-Out Shot", size: "Focal Widen", subject: "environment", desc: "Lens focal length widens field of view instantly." },
@@ -1601,7 +1572,6 @@
             { name: "Freeze-Frame Shot", size: "Frozen Motion", subject: "character", desc: "Captures a high-speed action moment frozen in time." }
         ];
 
-
         // --- 3. LENSES DATA ---
         const lenses = [
             { mm: "8mm - 14mm", type: "Fisheye Ultra-Wide", desc: "Extreme spherical distortion & expansive spatial FOV." },
@@ -1611,7 +1581,6 @@
             { mm: "85mm - 105mm", type: "Portrait & Bokeh", desc: "Flattering facial geometry with creamy background separation." },
             { mm: "135mm - 300mm", type: "Telephoto Compression", desc: "Pulls background elements right up against the character." }
         ];
-
 
         // --- 4. CAMERA ANGLES & MOVEMENTS DATA ---
         const cameraAngles = [
@@ -1625,7 +1594,6 @@
             { title: "Orbital Tracking 360", cat: "Motion", desc: "Camera rotates completely around character focal point." },
             { title: "Whip Pan", cat: "Motion", desc: "Rapid rotational pan creating motion blur scene transition." }
         ];
-
 
         // --- 5. RENDER FUNCTIONS ---
         function renderPrinciples() {
@@ -1645,7 +1613,6 @@
             }
         }
 
-
         function renderShots(filterSubject = 'all') {
             const container = document.getElementById('shotsGrid');
             if(container) {
@@ -1663,7 +1630,6 @@
             }
         }
 
-
         function renderLenses() {
             const container = document.getElementById('lensesGrid');
             if(container) {
@@ -1680,7 +1646,6 @@
             }
         }
 
-
         function renderAngles() {
             const container = document.getElementById('anglesGrid');
             if(container) {
@@ -1693,7 +1658,6 @@
                 `).join('');
             }
         }
-
 
         // --- 6. TAB SWITCHING LOGIC ---
         function switchVaultTab(tabName) {
@@ -1708,7 +1672,6 @@
             activeBtn.classList.remove('text-gray-400', 'border-transparent');
         }
 
-
         function filterShotsSubject(subject, btnEl) {
             document.querySelectorAll('.shot-sub-filter').forEach(btn => {
                 btn.classList.remove('bg-brand-accent', 'text-black', 'font-semibold');
@@ -1721,7 +1684,6 @@
             }
             renderShots(subject);
         }
-
 
         function filterProjects(cat, btnEl) {
             document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -1739,7 +1701,6 @@
                 card.style.display = (cat === 'all' || cardCategories.includes(cat)) ? 'block' : 'none';
             });
         }
-
 
         // --- 7. UNIVERSAL SHOWREEL: AUTOMATIC ASPECT-RATIO DETECTION ---
         const SHOWREEL_VIDEO_URL = 'https://www.youtube.com/embed/A4JoZQmiboo';
@@ -1792,8 +1753,8 @@
 
             if (container) {
                 container.style.aspectRatio = String(safeRatio);
-                container.style.width = `min(90vw, ${85 * safeRatio}vh)`;
-                container.style.maxHeight = '85vh';
+                container.style.width = `min(90vw, ${80 * safeRatio}vh)`;
+                container.style.maxHeight = '80vh';
             }
         }
 
@@ -1803,7 +1764,7 @@
             const container = document.getElementById('showreelContainer');
 
             modal.classList.remove('hidden');
-            container.style.width = `min(90vw, ${85 * SHOWREEL_ASPECT_RATIO}vh)`;
+            container.style.width = `min(90vw, ${80 * SHOWREEL_ASPECT_RATIO}vh)`;
             container.style.aspectRatio = String(SHOWREEL_ASPECT_RATIO || (16 / 9));
             iframe.src = videoUrl;
 
@@ -1816,18 +1777,6 @@
             }
         }
 
-        document.addEventListener('DOMContentLoaded', async () => {
-            initThemeSwatches();
-            setTheme('system');
-            try {
-                const ratio = await getShowreelAspectRatio(SHOWREEL_VIDEO_URL);
-                applyShowreelAspectRatio(ratio);
-            } catch (error) {
-                applyShowreelAspectRatio(SHOWREEL_ASPECT_RATIO || (16 / 9));
-            }
-        });
-
-
         // --- 8. PROJECT MODAL & GALLERY BUILDER ---
         const galleryRatios = ["1:1", "16:9", "9:16", "4:3", "3:2", "2:3", "3:4", "4:5", "21:9", "5:4"];
         function makeProjectGallery(folder) {
@@ -1837,7 +1786,6 @@
                 label: `VAR ${String(index + 1).padStart(2, "0")} • ${ratio}`
             }));
         }
-
 
         const projectData = {
             1: {
@@ -1908,11 +1856,9 @@
             }
         };
 
-
         function openProjectModal(id) {
             const data = projectData[id];
             if (!data) return;
-
 
             document.getElementById('modalTitle').innerText = data.title || '';
             document.getElementById('modalCategoryBadge').innerText = data.category || '';
@@ -1920,7 +1866,6 @@
             document.getElementById('beforeImage').src = data.beforeImg || 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80';
             document.getElementById('afterImage').src = data.afterImg || 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80';
             document.getElementById('modalTechStack').innerText = data.tech || 'AI Cinema Pipeline';
-
 
             const videoSection = document.getElementById('modalVideoSection');
             const videoFrame = document.getElementById('modalVideoFrame');
@@ -1970,15 +1915,12 @@
                     };
                     videoFrame.appendChild(vid);
                 } else {
-                    videoFrame.innerHTML = `
-                        <iframe src="${data.videoUrl}" class="w-full h-full" allowfullscreen></iframe>
-                    `;
+                    videoFrame.innerHTML = `<iframe src="${data.videoUrl}" class="w-full h-full" allowfullscreen></iframe>`;
                 }
             } else {
                 videoSection.classList.add('hidden');
                 videoFrame.innerHTML = '';
             }
-
 
             document.getElementById('beforeBox').style.width = '50%';
             document.getElementById('sliderHandle').style.left = '50%';
@@ -1986,13 +1928,11 @@
             const galleryContainer = document.getElementById('modalGalleryGrid');
             galleryContainer.innerHTML = '';
 
-
             if(data.gallery) {
                 data.gallery.forEach((item) => {
                     const tile = document.createElement('div');
                     tile.className = 'relative group overflow-hidden rounded-lg border border-brand-border bg-black min-w-0';
                     tile.style.aspectRatio = item.ratio.replace(':', ' / ');
-
 
                     const image = document.createElement('img');
                     image.src = item.src;
@@ -2007,11 +1947,9 @@
                         tile.appendChild(fallback);
                     };
 
-
                     const label = document.createElement('div');
                     label.className = 'absolute bottom-1 left-1 right-1 bg-black/80 px-1.5 py-1 rounded text-[9px] font-mono text-cyan-400 text-center';
                     label.textContent = item.label;
-
 
                     tile.appendChild(image);
                     tile.appendChild(label);
@@ -2019,10 +1957,8 @@
                 });
             }
 
-
             document.getElementById('projectModal').classList.remove('hidden');
         }
-
 
         function closeModal(modalId) {
             document.getElementById(modalId).classList.add('hidden');
@@ -2034,7 +1970,6 @@
                 if (videoFrame) videoFrame.innerHTML = '';
             }
         }
-
 
         // --- 9. REAL-TIME SEARCH LOGIC ---
         function handleGlobalSearch(sourceEl) {
@@ -2055,7 +1990,6 @@
                 card.style.display = (query === '' || card.innerText.toLowerCase().includes(query)) ? 'block' : 'none';
             });
 
-
             document.querySelectorAll('.vault-card').forEach(card => {
                 const title = card.getAttribute('data-title') || '';
                 const desc = card.getAttribute('data-desc') || '';
@@ -2063,14 +1997,12 @@
             });
         }
 
-
         function handleShowcaseSearch() {
             const query = document.getElementById('showcaseSearchInput').value.toLowerCase().trim();
             document.querySelectorAll('.project-card').forEach(card => {
                 card.style.display = (query === '' || card.innerText.toLowerCase().includes(query)) ? 'block' : 'none';
             });
         }
-
 
         // --- 10. UTILITY HELPERS ---
         function copyToClipboard(text, msg) {
@@ -2093,7 +2025,6 @@
             showToast(msg);
         }
 
-
         function showToast(msg) {
             const toast = document.getElementById('toast');
             toast.innerText = msg;
@@ -2103,14 +2034,12 @@
             }, 3000);
         }
 
-
         function initSlider() {
             const box = document.getElementById('sliderBox');
             const handle = document.getElementById('sliderHandle');
             const before = document.getElementById('beforeBox');
             let isDragging = false;
             if (!box || !handle || !before) return;
-
 
             const updateSlider = (x) => {
                 const rect = box.getBoundingClientRect();
@@ -2122,7 +2051,6 @@
                 handle.style.left = `${percentage}%`;
             };
 
-
             box.addEventListener('mousedown', (e) => { isDragging = true; updateSlider(e.clientX); });
             window.addEventListener('mouseup', () => isDragging = false);
             window.addEventListener('mousemove', (e) => { if (isDragging) updateSlider(e.clientX); });
@@ -2131,55 +2059,8 @@
             window.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); });
         }
 
-
-
-        
-
-        // --- CUSTOM CINEMATIC CURSOR RING ---
-        function initCustomCursor() {
-          const ring = document.getElementById('cineCursorRing');
-          if (!ring || !window.matchMedia('(pointer: fine)').matches) return;
-
-          let mouseX = -100, mouseY = -100;
-          let ringX = -100, ringY = -100;
-          let started = false;
-
-          document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            if (!started) {
-              started = true;
-              ringX = mouseX;
-              ringY = mouseY;
-              ring.classList.add('visible');
-            }
-          });
-
-          document.addEventListener('mouseleave', () => ring.classList.remove('visible'));
-          document.addEventListener('mouseenter', () => { if (started) ring.classList.add('visible'); });
-
-          document.addEventListener('mousedown', () => ring.classList.add('clicking'));
-          document.addEventListener('mouseup', () => ring.classList.remove('clicking'));
-
-          document.addEventListener('mouseover', (e) => {
-            const interactive = e.target.closest('a, button, [role="button"], .cursor-pointer, input, video, iframe');
-            ring.classList.toggle('hovering', Boolean(interactive));
-          });
-
-          function animateRing() {
-            ringX += (mouseX - ringX) * 0.22;
-            ringY += (mouseY - ringY) * 0.22;
-            const offset = ring.offsetWidth / 2;
-            ring.style.transform = `translate3d(${ringX - offset}px, ${ringY - offset}px, 0)`;
-            requestAnimationFrame(animateRing);
-          }
-          requestAnimationFrame(animateRing);
-        }
-
-
         // --- 2026 AI MODELS DIRECTORY (100 ENTRIES) ---
         const models2026Registry = [
-            // 1. Large language models / multimodal / reasoning (1-50)
             { num: 1, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-6.2 Astra", dev: "OpenAI" },
             { num: 2, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-6.2 Sol", dev: "OpenAI" },
             { num: 3, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-6.2 Cyber", dev: "OpenAI" },
@@ -2230,7 +2111,6 @@
             { num: 48, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Amazon Ergo 1.0", dev: "Amazon" },
             { num: 49, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Inkling 2 Mini", dev: "Thinking Machines" },
             { num: 50, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Inkling 2 Small", dev: "Thinking Machines" },
-            // 2. Image generation (51-65)
             { num: 51, cat: "image", catLabel: "Image Generation", model: "FLUX 3.1 Image", dev: "Black Forest Labs" },
             { num: 52, cat: "image", catLabel: "Image Generation", model: "FLUX 3.1 Image Fast", dev: "Black Forest Labs" },
             { num: 53, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.6 Flare", dev: "OpenAI" },
@@ -2246,7 +2126,6 @@
             { num: 63, cat: "image", catLabel: "Image Generation", model: "MAI Image 2.5 Pro", dev: "Microsoft" },
             { num: 64, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.5 Flare", dev: "OpenAI" },
             { num: 65, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.5 Sunburst", dev: "OpenAI" },
-            // 3. Video generation (66-80)
             { num: 66, cat: "video", catLabel: "Video Generation", model: "Kling Video 4.0", dev: "Kuaishou" },
             { num: 67, cat: "video", catLabel: "Video Generation", model: "Kling Video 4.0 Flash", dev: "Kuaishou" },
             { num: 68, cat: "video", catLabel: "Video Generation", model: "Seedance 2.5", dev: "ByteDance" },
@@ -2262,7 +2141,6 @@
             { num: 78, cat: "video", catLabel: "Video Generation", model: "Kling 3.0 Turbo", dev: "Kuaishou" },
             { num: 79, cat: "video", catLabel: "Video Generation", model: "Kling 3.0 Omni 4K", dev: "Kuaishou" },
             { num: 80, cat: "video", catLabel: "Video Generation", model: "Grok Imagine Video 1.5", dev: "xAI" },
-            // 4. Audio / music / speech (81-90)
             { num: 81, cat: "audio", catLabel: "Audio / Music / Speech", model: "Gemini 4 Live", dev: "Google" },
             { num: 82, cat: "audio", catLabel: "Audio / Music / Speech", model: "Gemini 4 Live Translate", dev: "Google" },
             { num: 83, cat: "audio", catLabel: "Audio / Music / Speech", model: "Qwen-Audio-3.1-Live", dev: "Alibaba" },
@@ -2273,7 +2151,6 @@
             { num: 88, cat: "audio", catLabel: "Audio / Music / Speech", model: "Suno v6", dev: "Suno" },
             { num: 89, cat: "audio", catLabel: "Audio / Music / Speech", model: "Lyria 3 Pro", dev: "Google" },
             { num: 90, cat: "audio", catLabel: "Audio / Music / Speech", model: "Voxtral TTS 3", dev: "Mistral AI" },
-            // 5. Specialized / vision / scientific / coding (91-100)
             { num: 91, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Molmo 3", dev: "Allen Institute for AI" },
             { num: 92, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "MolmoWeb 2", dev: "Allen Institute for AI" },
             { num: 93, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "MedGemma 2", dev: "Google" },
@@ -2284,79 +2161,69 @@
             { num: 98, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Granite Speech 5.0 2B", dev: "IBM" },
             { num: 99, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Chronos-3", dev: "Amazon" },
             { num: 100, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "TabPFN-4", dev: "Prior Labs" }
-
-            ];
+        ];
 
         const latestAIModels2026 = [
-  // 1. Chat & Reasoning (1-15)
-  { num: 1, cat: "chat", catLabel: "Chat & Reasoning", model: "GPT-6.2 Astra", dev: "OpenAI", tag: "latest" },
-  { num: 2, cat: "chat", catLabel: "Chat & Reasoning", model: "GPT-6.2 Sol", dev: "OpenAI", tag: "fast" },
-  { num: 3, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Fable 5.2", dev: "Anthropic", tag: "latest" },
-  { num: 4, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Opus 5.5", dev: "Anthropic", tag: "flagship" },
-  { num: 5, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Sonnet 5.5", dev: "Anthropic", tag: "latest" },
-  { num: 6, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Haiku 5.5", dev: "Anthropic", tag: "fast" },
-  { num: 7, cat: "chat", catLabel: "Chat & Reasoning", model: "Gemini 4 Carbon", dev: "Google", tag: "latest" },
-  { num: 8, cat: "chat", catLabel: "Chat & Reasoning", model: "Gemini 4 Argon", dev: "Google", tag: "latest" },
-  { num: 9, cat: "chat", catLabel: "Chat & Reasoning", model: "Grok 4.7", dev: "xAI", tag: "latest" },
-  { num: 10, cat: "chat", catLabel: "Chat & Reasoning", model: "DeepSeek V4.1 Flash", dev: "DeepSeek", tag: "open-weight" },
-  { num: 11, cat: "chat", catLabel: "Chat & Reasoning", model: "DeepSeek V4 Pro", dev: "DeepSeek", tag: "latest" },
-  { num: 12, cat: "chat", catLabel: "Chat & Reasoning", model: "Qwen 4 Max", dev: "Alibaba", tag: "latest" },
-  { num: 13, cat: "chat", catLabel: "Chat & Reasoning", model: "Qwen 3.8 (2.4T)", dev: "Alibaba", tag: "open-weight" },
-  { num: 14, cat: "chat", catLabel: "Chat & Reasoning", model: "Kimi K3.1 Pro", dev: "Moonshot AI", tag: "open-weight" },
-  { num: 15, cat: "chat", catLabel: "Chat & Reasoning", model: "Mistral Large 4", dev: "Mistral AI", tag: "open-weight" },
-
-  // 2. Code & Agents (16-27)
-  { num: 16, cat: "code", catLabel: "Code & Agents", model: "Claude Mythos 5.2", dev: "Anthropic", tag: "latest" },
-  { num: 17, cat: "code", catLabel: "Code & Agents", model: "GPT-6.1 Terra", dev: "OpenAI", tag: "latest" },
-  { num: 18, cat: "code", catLabel: "Code & Agents", model: "Gemini 4 Neon", dev: "Google", tag: "latest" },
-  { num: 19, cat: "code", catLabel: "Code & Agents", model: "Antigravity Agent", dev: "Google", tag: "latest" },
-  { num: 20, cat: "code", catLabel: "Code & Agents", model: "Amazon Ergo 1.0", dev: "Amazon", tag: "open-weight" },
-  { num: 21, cat: "code", catLabel: "Code & Agents", model: "MiniMax M4", dev: "MiniMax", tag: "latest" },
-  { num: 22, cat: "code", catLabel: "Code & Agents", model: "GLM-5.4", dev: "Z.AI", tag: "latest" },
-  { num: 23, cat: "code", catLabel: "Code & Agents", model: "Grok 4.7 Code", dev: "xAI", tag: "latest" },
-  { num: 24, cat: "code", catLabel: "Code & Agents", model: "Qwen 4 Coder Max", dev: "Alibaba", tag: "latest" },
-  { num: 25, cat: "code", catLabel: "Code & Agents", model: "DeepSeek V4.1 Coder", dev: "DeepSeek", tag: "open-weight" },
-  { num: 26, cat: "code", catLabel: "Code & Agents", model: "Muse Wonder", dev: "Meta", tag: "latest" },
-  { num: 27, cat: "code", catLabel: "Code & Agents", model: "Gemma 4 (26B MoE)", dev: "Google", tag: "open-weight" },
-
-  // 3. Image Generation (28-40)
-  { num: 28, cat: "image", catLabel: "Image Generation", model: "Nano Banana 3", dev: "Google", tag: "latest" },
-  { num: 29, cat: "image", catLabel: "Image Generation", model: "FLUX 3.1 Image", dev: "Black Forest Labs", tag: "latest" },
-  { num: 30, cat: "image", catLabel: "Image Generation", model: "FLUX 3.1 Image Fast", dev: "Black Forest Labs", tag: "fast" },
-  { num: 31, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.6 Sunburst", dev: "OpenAI", tag: "latest" },
-  { num: 32, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.6 Flare", dev: "OpenAI", tag: "latest" },
-  { num: 33, cat: "image", catLabel: "Image Generation", model: "MAI Image 2.7", dev: "Microsoft", tag: "latest" },
-  { num: 34, cat: "image", catLabel: "Image Generation", model: "MAI Image 2.7 Flash", dev: "Microsoft", tag: "fast" },
-  { num: 35, cat: "image", catLabel: "Image Generation", model: "Ideogram 4.6", dev: "Ideogram", tag: "latest" },
-  { num: 36, cat: "image", catLabel: "Image Generation", model: "Ideogram Vector", dev: "Ideogram", tag: "latest" },
-  { num: 37, cat: "image", catLabel: "Image Generation", model: "Qwen Image 3.0 Pro", dev: "Alibaba", tag: "latest" },
-  { num: 38, cat: "image", catLabel: "Image Generation", model: "Grok Imagine Image 2.0", dev: "xAI", tag: "latest" },
-  { num: 39, cat: "image", catLabel: "Image Generation", model: "FLUX 3 Image Klein", dev: "Black Forest Labs", tag: "open-weight" },
-  { num: 40, cat: "image", catLabel: "Image Generation", model: "Molmo 3 (8B Vision)", dev: "Ai2", tag: "open-weight" },
-
-  // 4. Video Generation (41-50)
-  { num: 41, cat: "video", catLabel: "Video Generation", model: "Veo 3.1", dev: "Google", tag: "latest" },
-  { num: 42, cat: "video", catLabel: "Video Generation", model: "Kling 4.0", dev: "Kuaishou", tag: "latest" },
-  { num: 43, cat: "video", catLabel: "Video Generation", model: "Kling 3.0", dev: "Kuaishou", tag: "flagship" },
-  { num: 44, cat: "video", catLabel: "Video Generation", model: "Runway Gen-4.5", dev: "Runway", tag: "latest" },
-  { num: 45, cat: "video", catLabel: "Video Generation", model: "Seedance 2.5", dev: "ByteDance", tag: "latest" },
-  { num: 46, cat: "video", catLabel: "Video Generation", model: "SANA-Video 2.5", dev: "NVIDIA", tag: "fast" },
-  { num: 47, cat: "video", catLabel: "Video Generation", model: "Luma Ray3", dev: "Luma AI", tag: "latest" },
-  { num: 48, cat: "video", catLabel: "Video Generation", model: "Hailuo Video 2", dev: "MiniMax", tag: "latest" },
-  { num: 49, cat: "video", catLabel: "Video Generation", model: "Grok Imagine Video 2.0", dev: "xAI", tag: "latest" },
-  { num: 50, cat: "video", catLabel: "Video Generation", model: "Genie 4 (Interactive World)", dev: "Google", tag: "latest" },
-
-  // 5. Audio, Voice & Music (51-60)
-  { num: 51, cat: "audio", catLabel: "Audio & Voice", model: "Gemini 4 Live", dev: "Google", tag: "latest" },
-  { num: 52, cat: "audio", catLabel: "Audio & Voice", model: "Gemini 4 Live Translate", dev: "Google", tag: "latest" },
-  { num: 53, cat: "audio", catLabel: "Audio & Voice", model: "ElevenLabs v4", dev: "ElevenLabs", tag: "latest" },
-  { num: 54, cat: "audio", catLabel: "Audio & Voice", model: "ElevenLabs v4 Turbo", dev: "ElevenLabs", tag: "fast" },
-  { num: 55, cat: "audio", catLabel: "Audio & Voice", model: "ElevenLabs Music v2", dev: "ElevenLabs", tag: "latest" },
-  { num: 56, cat: "audio", catLabel: "Audio & Voice", model: "Lyria 3 Pro", dev: "Google", tag: "latest" },
-  { num: 57, cat: "audio", catLabel: "Audio & Voice", model: "MAI Transcribe 2.5", dev: "Microsoft", tag: "latest" },
-  { num: 58, cat: "audio", catLabel: "Audio & Voice", model: "Seed Audio 1.5", dev: "ByteDance", tag: "latest" },
-  { num: 59, cat: "audio", catLabel: "Audio & Voice", model: "NVIDIA PersonaPlex (7B)", dev: "NVIDIA", tag: "open-weight" },
-  { num: 60, cat: "audio", catLabel: "Audio & Voice", model: "ACE-Step 1.5", dev: "StepFun", tag: "open-weight" }
+            { num: 1, cat: "chat", catLabel: "Chat & Reasoning", model: "GPT-6.2 Astra", dev: "OpenAI", tag: "latest" },
+            { num: 2, cat: "chat", catLabel: "Chat & Reasoning", model: "GPT-6.2 Sol", dev: "OpenAI", tag: "fast" },
+            { num: 3, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Fable 5.2", dev: "Anthropic", tag: "latest" },
+            { num: 4, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Opus 5.5", dev: "Anthropic", tag: "flagship" },
+            { num: 5, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Sonnet 5.5", dev: "Anthropic", tag: "latest" },
+            { num: 6, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Haiku 5.5", dev: "Anthropic", tag: "fast" },
+            { num: 7, cat: "chat", catLabel: "Chat & Reasoning", model: "Gemini 4 Carbon", dev: "Google", tag: "latest" },
+            { num: 8, cat: "chat", catLabel: "Chat & Reasoning", model: "Gemini 4 Argon", dev: "Google", tag: "latest" },
+            { num: 9, cat: "chat", catLabel: "Chat & Reasoning", model: "Grok 4.7", dev: "xAI", tag: "latest" },
+            { num: 10, cat: "chat", catLabel: "Chat & Reasoning", model: "DeepSeek V4.1 Flash", dev: "DeepSeek", tag: "open-weight" },
+            { num: 11, cat: "chat", catLabel: "Chat & Reasoning", model: "DeepSeek V4 Pro", dev: "DeepSeek", tag: "latest" },
+            { num: 12, cat: "chat", catLabel: "Chat & Reasoning", model: "Qwen 4 Max", dev: "Alibaba", tag: "latest" },
+            { num: 13, cat: "chat", catLabel: "Chat & Reasoning", model: "Qwen 3.8 (2.4T)", dev: "Alibaba", tag: "open-weight" },
+            { num: 14, cat: "chat", catLabel: "Chat & Reasoning", model: "Kimi K3.1 Pro", dev: "Moonshot AI", tag: "open-weight" },
+            { num: 15, cat: "chat", catLabel: "Chat & Reasoning", model: "Mistral Large 4", dev: "Mistral AI", tag: "open-weight" },
+            { num: 16, cat: "code", catLabel: "Code & Agents", model: "Claude Mythos 5.2", dev: "Anthropic", tag: "latest" },
+            { num: 17, cat: "code", catLabel: "Code & Agents", model: "GPT-6.1 Terra", dev: "OpenAI", tag: "latest" },
+            { num: 18, cat: "code", catLabel: "Code & Agents", model: "Gemini 4 Neon", dev: "Google", tag: "latest" },
+            { num: 19, cat: "code", catLabel: "Code & Agents", model: "Antigravity Agent", dev: "Google", tag: "latest" },
+            { num: 20, cat: "code", catLabel: "Code & Agents", model: "Amazon Ergo 1.0", dev: "Amazon", tag: "open-weight" },
+            { num: 21, cat: "code", catLabel: "Code & Agents", model: "MiniMax M4", dev: "MiniMax", tag: "latest" },
+            { num: 22, cat: "code", catLabel: "Code & Agents", model: "GLM-5.4", dev: "Z.AI", tag: "latest" },
+            { num: 23, cat: "code", catLabel: "Code & Agents", model: "Grok 4.7 Code", dev: "xAI", tag: "latest" },
+            { num: 24, cat: "code", catLabel: "Code & Agents", model: "Qwen 4 Coder Max", dev: "Alibaba", tag: "latest" },
+            { num: 25, cat: "code", catLabel: "Code & Agents", model: "DeepSeek V4.1 Coder", dev: "DeepSeek", tag: "open-weight" },
+            { num: 26, cat: "code", catLabel: "Code & Agents", model: "Muse Wonder", dev: "Meta", tag: "latest" },
+            { num: 27, cat: "code", catLabel: "Code & Agents", model: "Gemma 4 (26B MoE)", dev: "Google", tag: "open-weight" },
+            { num: 28, cat: "image", catLabel: "Image Generation", model: "Nano Banana 3", dev: "Google", tag: "latest" },
+            { num: 29, cat: "image", catLabel: "Image Generation", model: "FLUX 3.1 Image", dev: "Black Forest Labs", tag: "latest" },
+            { num: 30, cat: "image", catLabel: "Image Generation", model: "FLUX 3.1 Image Fast", dev: "Black Forest Labs", tag: "fast" },
+            { num: 31, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.6 Sunburst", dev: "OpenAI", tag: "latest" },
+            { num: 32, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.6 Flare", dev: "OpenAI", tag: "latest" },
+            { num: 33, cat: "image", catLabel: "Image Generation", model: "MAI Image 2.7", dev: "Microsoft", tag: "latest" },
+            { num: 34, cat: "image", catLabel: "Image Generation", model: "MAI Image 2.7 Flash", dev: "Microsoft", tag: "fast" },
+            { num: 35, cat: "image", catLabel: "Image Generation", model: "Ideogram 4.6", dev: "Ideogram", tag: "latest" },
+            { num: 36, cat: "image", catLabel: "Image Generation", model: "Ideogram Vector", dev: "Ideogram", tag: "latest" },
+            { num: 37, cat: "image", catLabel: "Image Generation", model: "Qwen Image 3.0 Pro", dev: "Alibaba", tag: "latest" },
+            { num: 38, cat: "image", catLabel: "Image Generation", model: "Grok Imagine Image 2.0", dev: "xAI", tag: "latest" },
+            { num: 39, cat: "image", catLabel: "Image Generation", model: "FLUX 3 Image Klein", dev: "Black Forest Labs", tag: "open-weight" },
+            { num: 40, cat: "image", catLabel: "Image Generation", model: "Molmo 3 (8B Vision)", dev: "Ai2", tag: "open-weight" },
+            { num: 41, cat: "video", catLabel: "Video Generation", model: "Veo 3.1", dev: "Google", tag: "latest" },
+            { num: 42, cat: "video", catLabel: "Video Generation", model: "Kling 4.0", dev: "Kuaishou", tag: "latest" },
+            { num: 43, cat: "video", catLabel: "Video Generation", model: "Kling 3.0", dev: "Kuaishou", tag: "flagship" },
+            { num: 44, cat: "video", catLabel: "Video Generation", model: "Runway Gen-4.5", dev: "Runway", tag: "latest" },
+            { num: 45, cat: "video", catLabel: "Video Generation", model: "Seedance 2.5", dev: "ByteDance", tag: "latest" },
+            { num: 46, cat: "video", catLabel: "Video Generation", model: "SANA-Video 2.5", dev: "NVIDIA", tag: "fast" },
+            { num: 47, cat: "video", catLabel: "Video Generation", model: "Luma Ray3", dev: "Luma AI", tag: "latest" },
+            { num: 48, cat: "video", catLabel: "Video Generation", model: "Hailuo Video 2", dev: "MiniMax", tag: "latest" },
+            { num: 49, cat: "video", catLabel: "Video Generation", model: "Grok Imagine Video 2.0", dev: "xAI", tag: "latest" },
+            { num: 50, cat: "video", catLabel: "Video Generation", model: "Genie 4 (Interactive World)", dev: "Google", tag: "latest" },
+            { num: 51, cat: "audio", catLabel: "Audio & Voice", model: "Gemini 4 Live", dev: "Google", tag: "latest" },
+            { num: 52, cat: "audio", catLabel: "Audio & Voice", model: "Gemini 4 Live Translate", dev: "Google", tag: "latest" },
+            { num: 53, cat: "audio", catLabel: "Audio & Voice", model: "ElevenLabs v4", dev: "ElevenLabs", tag: "latest" },
+            { num: 54, cat: "audio", catLabel: "Audio & Voice", model: "ElevenLabs v4 Turbo", dev: "ElevenLabs", tag: "fast" },
+            { num: 55, cat: "audio", catLabel: "Audio & Voice", model: "ElevenLabs Music v2", dev: "ElevenLabs", tag: "latest" },
+            { num: 56, cat: "audio", catLabel: "Audio & Voice", model: "Lyria 3 Pro", dev: "Google", tag: "latest" },
+            { num: 57, cat: "audio", catLabel: "Audio & Voice", model: "MAI Transcribe 2.5", dev: "Microsoft", tag: "latest" },
+            { num: 58, cat: "audio", catLabel: "Audio & Voice", model: "Seed Audio 1.5", dev: "ByteDance", tag: "latest" },
+            { num: 59, cat: "audio", catLabel: "Audio & Voice", model: "NVIDIA PersonaPlex (7B)", dev: "NVIDIA", tag: "open-weight" },
+            { num: 60, cat: "audio", catLabel: "Audio & Voice", model: "ACE-Step 1.5", dev: "StepFun", tag: "open-weight" }
         ];
 
         function renderModels2026(filterCat = 'all') {
@@ -2408,8 +2275,7 @@
             renderModels2026(cat);
         }
 
-
-        // --- PRODUCTION ASSETS DATABASE (DROPBOX DIRECT LINKS) ---
+        // --- PRODUCTION ASSETS DATABASE ---
         const productionAssets = [
             {
                 title: "ANIMATED PRODUCTION STYLE SHEET",
@@ -2421,7 +2287,7 @@
                 meta: "ANIMATED GEN"
             },
             {
-                title: " TRAVELER — HERO CHARACTER",
+                title: "TRAVELER — HERO CHARACTER",
                 category: "char",
                 badge: "CHARACTER • 9:16",
                 ratio: "9 / 16",
@@ -2457,7 +2323,7 @@
                 meta: "Macro Detail • Neutral Gray Studio"
             },
             {
-                title: " SWORD — PROP SHEET",
+                title: "SWORD — PROP SHEET",
                 category: "prop-sheet",
                 badge: "PROP SHEET • 1:1",
                 ratio: "1 / 1",
@@ -2469,7 +2335,6 @@
 
         let activeAssetCategory = 'all';
 
-        // Converts standard Dropbox share URLs (?dl=0 / ?dl=1) to direct image URLs (?raw=1)
         function normalizeDropboxUrl(url) {
             if (!url) return '';
             if (url.includes('dropbox.com')) {
@@ -2514,7 +2379,7 @@
                 return;
             }
 
-            grid.innerHTML = filtered.map((item, idx) => {
+            grid.innerHTML = filtered.map((item) => {
                 const directSrc = normalizeDropboxUrl(item.dropboxUrl);
                 return `
                     <div class="card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer flex flex-col" onclick="openAssetLightbox(${productionAssets.indexOf(item)})">
@@ -2551,10 +2416,47 @@
             document.getElementById('lightboxAssetImg').src = '';
         }
 
-        
+        // --- INTERVIEW AVAILABILITY ---
+        const INTERVIEW_AVAILABILITY = {
+            timezone: 'IST (UTC+5:30)',
+            dailyWindow: '10:00 AM – 10:00 PM',
+            startHour24: 10,
+            endHour24: 22,
+            slots12h: [
+                '10:00 AM', '11:00 AM', '12:00 PM',
+                '01:00 PM', '02:00 PM', '03:00 PM',
+                '04:00 PM', '05:00 PM', '06:00 PM',
+                '07:00 PM', '08:00 PM', '09:00 PM',
+                '10:00 PM'
+            ],
+            getUpcomingDates(daysAhead = 7, fromDate = new Date()) {
+                const list = [];
+                for (let i = 0; i < daysAhead; i++) {
+                    const d = new Date(fromDate);
+                    d.setDate(fromDate.getDate() + i);
+                    list.push({
+                        iso: d.toISOString().split('T')[0],
+                        label: d.toLocaleDateString('en-IN', {
+                            weekday: 'short',
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric'
+                        }),
+                        window: this.dailyWindow
+                    });
+                }
+                return list;
+            },
+            formatForHR(daysAhead = 5) {
+                const dates = this.getUpcomingDates(daysAhead)
+                    .map(d => `${d.label} (${this.dailyWindow} ${this.timezone})`)
+                    .join('\n• ');
+                return `Available for interviews across upcoming dates:\n• ${dates}`;
+            }
+        };
 
-        // --- 11. INITIALIZATION ON LOAD ---
-        window.onload = function() {
+        // --- INITIALIZATION ON LOAD ---
+        window.addEventListener('DOMContentLoaded', async () => {
             initThemeSwatches();
             setTheme('system');
             renderPrinciples();
@@ -2564,7 +2466,19 @@
             initSlider();
             renderModels2026();
             renderAssets();
-        };
+
+            const availEl = document.getElementById('interviewAvailabilityText');
+            if (availEl) {
+                availEl.textContent = INTERVIEW_AVAILABILITY.formatForHR(5);
+            }
+
+            try {
+                const ratio = await getShowreelAspectRatio(SHOWREEL_VIDEO_URL);
+                applyShowreelAspectRatio(ratio);
+            } catch (error) {
+                applyShowreelAspectRatio(SHOWREEL_ASPECT_RATIO || (16 / 9));
+            }
+        });
 
         // Close modals when clicking outside or pressing Escape
         document.addEventListener('click', (e) => {
@@ -2582,258 +2496,22 @@
             if (e.key === 'Escape') {
                 closeModal('showreelModal');
                 closeModal('projectModal');
+                closeAssetLightbox();
             }
+        });
+
+        // Protection Shortcuts
+        document.addEventListener('contextmenu', (e) => e.preventDefault());
+        document.addEventListener('keydown', (e) => {
+            const key = e.key.toLowerCase();
+            if (e.key === 'F12' || e.keyCode === 123) e.preventDefault();
+            if (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) e.preventDefault();
+            if (e.metaKey && e.altKey && (key === 'i' || key === 'j' || key === 'c' || key === 'u')) e.preventDefault();
+            if ((e.ctrlKey || e.metaKey) && key === 'u') e.preventDefault();
         });
     </script>
 
-
-
-    function dismissDevNotice() {
-    const notice = document.getElementById('devNotice');
-    if (!notice) return;
-    notice.classList.add('dismissed');
-    setTimeout(() => notice.remove(), 260);
-}
-
-    
-    
-<script>
-    // 1. Disable right-click context menu (Desktop & Android)
-    document.addEventListener('contextmenu', (e) => e.preventDefault());
-
-    // 2. Disable keyboard shortcuts for Windows/Linux AND macOS
-    document.addEventListener('keydown', (e) => {
-        const key = e.key.toLowerCase();
-
-        if (e.key === 'F12' || e.keyCode === 123) {
-            e.preventDefault();
-        }
-
-        if (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) {
-            e.preventDefault();
-        }
-
-        if (e.metaKey && e.altKey && (key === 'i' || key === 'j' || key === 'c' || key === 'u')) {
-            e.preventDefault();
-        }
-
-        if ((e.ctrlKey || e.metaKey) && key === 'u') {
-            e.preventDefault();
-        }
-    });
-</script>
-
-    
-<!-- --- 12. AI CHATBOT --- -->
-        <script src="chatbot.js" defer>
-        </script>
-    
-    
-<style>
-    body {
-        -webkit-touch-callout: none;
-        -webkit-user-select: none;
-        user-select: none;
-    }
-</style>
-
-<!-- --- 13. INTERVIEW AVAILABILITY CONSTANT --- -->
-<script>
-const INTERVIEW_AVAILABILITY = {
-    timezone: 'IST (UTC+5:30)',
-    dailyWindow: '10:00 AM – 10:00 PM',
-    startHour24: 10,
-    endHour24: 22,
-    slots12h: [
-        '10:00 AM', '11:00 AM', '12:00 PM',
-        '01:00 PM', '02:00 PM', '03:00 PM',
-        '04:00 PM', '05:00 PM', '06:00 PM',
-        '07:00 PM', '08:00 PM', '09:00 PM',
-        '10:00 PM'
-    ],
-    getUpcomingDates(daysAhead = 7, fromDate = new Date()) {
-        const list = [];
-        for (let i = 0; i < daysAhead; i++) {
-            const d = new Date(fromDate);
-            d.setDate(fromDate.getDate() + i);
-            list.push({
-                iso: d.toISOString().split('T')[0],
-                label: d.toLocaleDateString('en-IN', {
-                    weekday: 'short',
-                    day: '2-digit',
-                    month: 'short',
-                    year: 'numeric'
-                }),
-                window: this.dailyWindow
-            });
-        }
-        return list;
-    },
-    formatForHR(daysAhead = 5) {
-        const dates = this.getUpcomingDates(daysAhead)
-            .map(d => `${d.label} (${this.dailyWindow} ${this.timezone})`)
-            .join('\n• ');
-        return `Available for interviews across upcoming dates:\n• ${dates}`;
-    }
-};
-
-(function renderInterviewAvailability() {
-    const el = document.getElementById('interviewAvailabilityText');
-    if (el) {
-        el.textContent = INTERVIEW_AVAILABILITY.formatForHR(5);
-    }
-})();
-</script>
-    
+    <!-- AI CHATBOT -->
+    <script src="chatbot.js" defer></script>
 </body>
-
-
-
-
-
-
-
-    <!-- Full-Screen Background Video -->
-<div class="site-video-bg" aria-hidden="true">
-    <video autoplay loop muted playsinline preload="auto">
-        <source src="785848731594901752352.mp4" type="video/mp4">
-    </video>
-    <div class="site-video-scrim"></div>
-</div>
-
-<style>
-.site-video-bg {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-}
-
-.site-video-bg video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.75) contrast(1.05);
-}
-
-
-    
-/* Theme-aware tint overlay video ke upar */
-.site-video-scrim {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-        circle at 50% 30%,
-        color-mix(in srgb, var(--bg-color, #08090c) 22%, transparent),
-        color-mix(in srgb, var(--bg-color, #08090c) 76%, transparent) 85%
-    );
-    transition: background 0.35s ease;
-}
-
-/* Active theme color wash over the background video */
-.site-video-bg::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--text-color, #00f2fe);
-    opacity: 0.14;
-    mix-blend-mode: overlay;
-    pointer-events: none;
-    transition: background 0.35s ease, opacity 0.35s ease;
-}
-
-
-
-/* Website ka saara content video ke upar rahega */
-header, main, footer {
-    position: relative;
-    z-index: 2;
-}
-
-
-    .dev-notice {
-    position: fixed;
-    left: 16px;
-    top: 96px; /* Sticky header (~80px) ke neeche clean gap */
-    z-index: 35; /* Header (z-40) ke neeche aur modals (z-50/z-[70]) ke neeche */
-    max-width: min(290px, calc(100vw - 32px));
-    padding: 12px 14px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 183, 3, 0.45);
-    border-left: 3px solid #ffb703;
-    background: color-mix(in srgb, var(--bg-color, #08090c) 88%, #111319 12%);
-    color: var(--text-color, #f3f4f6);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-    transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.dev-notice.dismissed {
-    opacity: 0;
-    transform: translateX(-16px);
-    pointer-events: none;
-}
-
-.dev-notice-badge {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #ffb703;
-    margin-bottom: 6px;
-}
-
-.dev-notice-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 999px;
-    background: #ffb703;
-    box-shadow: 0 0 8px rgba(255, 183, 3, 0.8);
-}
-
-.dev-notice-close {
-    margin-left: auto;
-    background: transparent;
-    border: none;
-    color: inherit;
-    opacity: 0.65;
-    cursor: pointer;
-    padding: 2px 4px;
-    line-height: 1;
-}
-
-.dev-notice-close:hover {
-    opacity: 1;
-    color: #ffb703;
-}
-
-.dev-notice-text {
-    margin: 0;
-    font-size: 11px;
-    line-height: 1.45;
-    opacity: 0.9;
-}
-
-@media (max-width: 640px) {
-    .dev-notice {
-        top: auto;
-        bottom: 16px;
-        left: 12px;
-        right: 12px;
-        max-width: none;
-    }
-}
-
-
-    
-</style>
-
-    
-    
 </html>
