@@ -997,28 +997,28 @@
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="assetsGrid"></div>
         </section>
 
-        <!-- ASSET FULLSCREEN LIGHTBOX MODAL -->
-        <div id="assetLightboxModal" class="fixed inset-0 z-[70] bg-black/95 backdrop-blur-md hidden flex items-center justify-center pt-24 px-4 pb-4" onclick="if (event.target === this) closeAssetLightbox()">
+<!-- ASSET FULLSCREEN LIGHTBOX MODAL -->
+<div id="assetLightboxModal" class="fixed inset-0 z-[70] bg-black/95 backdrop-blur-md hidden flex items-center justify-center pt-24 px-4 pb-4" onclick="if (event.target === this) closeAssetLightbox()">
     <div class="bg-brand-card border border-brand-border rounded-2xl w-full max-w-5xl overflow-hidden flex flex-col max-h-[84vh]">
-        
-                <div class="px-6 py-4 border-b border-brand-border flex items-center justify-between gap-4">
-                    <div>
-                        <span id="lightboxAssetBadge" class="text-[10px] font-mono px-2.5 py-1 rounded bg-brand-accent/20 text-brand-accent border border-brand-accent/40 uppercase">ASSET</span>
-                        <h3 id="lightboxAssetTitle" class="text-lg sm:text-xl font-bold text-white mt-1">Asset Title</h3>
-                    </div>
-                    <button type="button" onclick="closeAssetLightbox()" class="w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-                <div class="p-4 bg-black flex-1 overflow-auto flex items-center justify-center">
-                    <img id="lightboxAssetImg" src="" alt="Production Asset Preview" class="max-h-[70vh] w-auto object-contain rounded-lg">
-                </div>
-                <div class="px-6 py-3 bg-brand-dark border-t border-brand-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-gray-400">
-                    <span id="lightboxAssetDesc">Description</span>
-                    <span id="lightboxAssetMeta" class="text-brand-gold">35mm Studio Plate</span>
-                </div>
+        <div class="px-6 py-4 border-b border-brand-border flex items-center justify-between gap-4">
+            <div>
+                <span id="lightboxAssetBadge" class="text-[10px] font-mono px-2.5 py-1 rounded bg-brand-accent/20 text-brand-accent border border-brand-accent/40 uppercase">ASSET</span>
+                <h3 id="lightboxAssetTitle" class="text-lg sm:text-xl font-bold text-white mt-1">Asset Title</h3>
             </div>
+            <button type="button" onclick="closeAssetLightbox()" class="w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
+        <div class="p-4 bg-black flex-1 overflow-auto flex items-center justify-center">
+            <img id="lightboxAssetImg" src="" alt="Production Asset Preview" class="max-h-[65vh] w-auto object-contain rounded-lg">
+        </div>
+        <div class="px-6 py-3 bg-brand-dark border-t border-brand-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-gray-400">
+            <span id="lightboxAssetDesc">Description</span>
+            <span id="lightboxAssetMeta" class="text-brand-gold">35mm Studio Plate</span>
+        </div>
+    </div>
+</div>
+
 
         
 
