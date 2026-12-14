@@ -52,6 +52,21 @@
           z-index: 60;
         }
 
+
+<!-- Left-Side Under-Development Notice -->
+<aside class="dev-notice" id="devNotice" role="status" aria-live="polite">
+    <div class="dev-notice-badge">
+        <span class="dev-notice-dot"></span>
+        <span>DEV NOTICE</span>
+        <button type="button" class="dev-notice-close" onclick="dismissDevNotice()" aria-label="Dismiss notice">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <p class="dev-notice-text">
+        THIS WEBSITE IS UNDER DEVELOPMENT, IF YOU SEE ANY ERROR OR UNABLE TO LOOK ANY PART OF FEATURE.
+    </p>
+</aside>
+        
         /* Attractive Glass Pill Button */
         .theme-trigger {
           display: flex;
@@ -1236,7 +1251,7 @@
 <footer class="py-8 bg-brand-dark border-t border-brand-border text-xs text-gray-500">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
 
-        <p>© 2026 ML AI FILMMAKER FILMS. All AI generated assets & prompt blueprints protected.</p>
+        <p>© 2026 ML AI FILMMAKER FILMS. All AI generated assets & prompt blueprints protected. </p>
 
         <div class="flex items-center gap-6">
             <a href="https://lakhamohit.github.io/ML_AI_FILMMAKER/"
@@ -2571,6 +2586,16 @@
         });
     </script>
 
+
+
+    function dismissDevNotice() {
+    const notice = document.getElementById('devNotice');
+    if (!notice) return;
+    notice.classList.add('dismissed');
+    setTimeout(() => notice.remove(), 260);
+}
+
+    
     
 <script>
     // 1. Disable right-click context menu (Desktop & Android)
@@ -2728,6 +2753,82 @@ header, main, footer {
     z-index: 2;
 }
 
+
+    .dev-notice {
+    position: fixed;
+    left: 16px;
+    top: 96px; /* Sticky header (~80px) ke neeche clean gap */
+    z-index: 35; /* Header (z-40) ke neeche aur modals (z-50/z-[70]) ke neeche */
+    max-width: min(290px, calc(100vw - 32px));
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 183, 3, 0.45);
+    border-left: 3px solid #ffb703;
+    background: color-mix(in srgb, var(--bg-color, #08090c) 88%, #111319 12%);
+    color: var(--text-color, #f3f4f6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.dev-notice.dismissed {
+    opacity: 0;
+    transform: translateX(-16px);
+    pointer-events: none;
+}
+
+.dev-notice-badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #ffb703;
+    margin-bottom: 6px;
+}
+
+.dev-notice-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #ffb703;
+    box-shadow: 0 0 8px rgba(255, 183, 3, 0.8);
+}
+
+.dev-notice-close {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    color: inherit;
+    opacity: 0.65;
+    cursor: pointer;
+    padding: 2px 4px;
+    line-height: 1;
+}
+
+.dev-notice-close:hover {
+    opacity: 1;
+    color: #ffb703;
+}
+
+.dev-notice-text {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.45;
+    opacity: 0.9;
+}
+
+@media (max-width: 640px) {
+    .dev-notice {
+        top: auto;
+        bottom: 16px;
+        left: 12px;
+        right: 12px;
+        max-width: none;
+    }
+}
 
 
     
