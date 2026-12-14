@@ -998,8 +998,9 @@
         </section>
 
         <!-- ASSET FULLSCREEN LIGHTBOX MODAL -->
-        <div id="assetLightboxModal" class="fixed inset-0 z-[70] bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-4" onclick="if (event.target === this) closeAssetLightbox()">
-            <div class="bg-brand-card border border-brand-border rounded-2xl w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh]">
+        <div id="assetLightboxModal" class="fixed inset-0 z-[70] bg-black/95 backdrop-blur-md hidden flex items-center justify-center pt-24 px-4 pb-4" onclick="if (event.target === this) closeAssetLightbox()">
+    <div class="bg-brand-card border border-brand-border rounded-2xl w-full max-w-5xl overflow-hidden flex flex-col max-h-[84vh]">
+        
                 <div class="px-6 py-4 border-b border-brand-border flex items-center justify-between gap-4">
                     <div>
                         <span id="lightboxAssetBadge" class="text-[10px] font-mono px-2.5 py-1 rounded bg-brand-accent/20 text-brand-accent border border-brand-accent/40 uppercase">ASSET</span>
@@ -2722,10 +2723,16 @@ const INTERVIEW_AVAILABILITY = {
 
 
 /* Website ka saara content video ke upar rahega */
-header, main, footer {
+header, footer {
     position: relative;
-    z-index: 2;
+    z-index: 10;
 }
+main {
+    position: relative;
+}
+
+
+    
 </style>
 
     
