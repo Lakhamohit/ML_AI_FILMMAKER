@@ -998,7 +998,7 @@
         </section>
 
         <!-- ASSET FULLSCREEN LIGHTBOX MODAL -->
-        <div id="assetLightboxModal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-4" onclick="if (event.target === this) closeAssetLightbox()">
+        <div id="assetLightboxModal" class="fixed inset-0 z-[70] bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-4" onclick="if (event.target === this) closeAssetLightbox()">
             <div class="bg-brand-card border border-brand-border rounded-2xl w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh]">
                 <div class="px-6 py-4 border-b border-brand-border flex items-center justify-between gap-4">
                     <div>
@@ -2693,29 +2693,32 @@ const INTERVIEW_AVAILABILITY = {
     filter: brightness(0.75) contrast(1.05);
 }
 
+
+    
 /* Theme-aware tint overlay video ke upar */
 .site-video-scrim {
     position: absolute;
     inset: 0;
     background: radial-gradient(
         circle at 50% 30%,
-        color-mix(in srgb, var(--bg-color, #0b0d12) 35%, transparent),
-        color-mix(in srgb, var(--bg-color, #0b0d12) 82%, transparent) 85%
+        color-mix(in srgb, var(--bg-color, #08090c) 22%, transparent),
+        color-mix(in srgb, var(--bg-color, #08090c) 76%, transparent) 85%
     );
-    transition: background 0.4s ease;
+    transition: background 0.35s ease;
 }
 
-/* Optional: Video par bhi active theme ka halka color wash dene ke liye */
+/* Active theme color wash over the background video */
 .site-video-bg::after {
     content: "";
     position: absolute;
     inset: 0;
     background: var(--text-color, #00f2fe);
-    opacity: 0.08;
-    mix-blend-mode: color;
+    opacity: 0.14;
+    mix-blend-mode: overlay;
     pointer-events: none;
-    transition: background 0.4s ease;
+    transition: background 0.35s ease, opacity 0.35s ease;
 }
+
 
 
 /* Website ka saara content video ke upar rahega */
