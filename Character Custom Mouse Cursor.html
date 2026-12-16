@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Mouse Cursor Snippet</title>
+  <style>
+    /* ==========================================================================
+       DROP-IN CUSTOM CURSOR STYLES
+       Copy the .custom-cursor rules and the HTML/JS snippet into any page.
+       ========================================================================== */
+    :root {
+      --cursor-body-color: #283593;
+      --cursor-belly-color: #e6a842;
+      --cursor-accent-color: #d93829;
+      --cursor-eye-color: #ffffff;
+      --cursor-pupil-color: #141413;
+      --cursor-size: 46px;
+    }
+
+    /* Hide system cursor only on pointer devices when custom character cursor is active */
+    @media (hover: hover) and (pointer: fine) {
+      body.has-custom-cursor,
+      body.has-custom-cursor a,
+      body.has-custom-cursor button,
+      body.has-custom-cursor [role="button"],
+      body.has-custom-cursor input,
+      body.has-custom-cursor textarea,
+      body.has-custom-cursor select {
+        cursor: none;
+      }
+    }
+
+    .custom-cursor-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99999;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .custom-cursor-layer.is-visible {
+      opacity: 1;
+    }
+
+    /* Trailing slithering tail segments */
+    .cursor-tail-seg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 9999px;
+      background: var(--cursor-body-color);
+      border: 1.5px solid var(--cursor-belly-color);
+      transform: translate3d(-120px, -120px, 0);
+      will-change: transform;
+    }
+
+    /* Main character head container */
+    .cursor-character {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--cursor-size);
+      height: var(--cursor-size);
+      margin-left: calc(var(--cursor-size) / -2);
+      margin-top: calc(var(--cursor-size) / -2);
+      transform: translate3d(-120px, -120px, 0) rotate(0deg) scale(1);
+      transform-origin: center center;
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      filter: drop-shadow(0 6px 12px rgba(20, 20, 19, 0.22));
+    }
+
+    .cursor-character svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Eye blink animation */
+    .char-eyelid {
+      transform-box: fill-box;
+      transform-origin: center top;
+      transform: scaleY(0);
+      animation: charBlink 4.8s infinite;
+    }
+
+    @keyframes charBlink {
+      0%, 94%, 100% { transform: scaleY(0); }
+      96%, 98% { transform: scaleY(1); }
+    }
+
+    /* Tongue flick animation */
+    .char-tongue {
+      transform-box: fill-box;
+      transform-origin: center top;
+      transform: scaleY(0.15);
+      opacity: 0.75;
+      transition: transform 180ms ease, opacity 180ms ease;
+      animation: tongueIdle 3.2s ease-in-out infinite;
+    }
+
+    @keyframes tongueIdle {
+      0%, 78%, 100% { transform: scaleY(0.15); }
+      85%, 92% { transform: scaleY(1.05); }
+    }
+
+    /* Hovering interactive targets: character perks up & flicks tongue */
+    .custom-cursor-layer.is-hovering .cursor-character {
+      transform: translate3d(var(--char-x, -120px), var(--char-y, -120px), 0) rotate(var(--char-angle, 0deg)) scale(1.22);
+    }
+
+    .custom-cursor-layer.is-hovering .char-tongue {
+      animation: tongueExcited 0.55s ease-in-out infinite;
+      opacity: 1;
+    }
+
+    @keyframes tongueExcited {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1.25); }
+    }
+
+    /* Clicking / pressing: character chomps / leans in */
+    .custom-cursor-layer.is-pressed .cursor-character {
+      transform: translate3d(var(--char-x, -120px), var(--char-y, -120px), 0) rotate(var(--char-angle, 0deg)) scale(0.92);
+    }
+
+    .custom-cursor-layer.is-pressed .char-eyelid {
+      animation: none;
+      transform: scaleY(0.65);
+    }
+
+    /* Respect reduced motion and touch devices */
+    @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+      .custom-cursor-layer {
+        display: none !important;
+      }
+      body.has-custom-cursor,
+      body.has-custom-cursor a,
+      body.has-custom-cursor button {
+        cursor: auto !important;
+      }
+    }
+
+    /* Demo page styling (not needed when copying cursor into your site) */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #faf8f5;
+      color: #141413;
+    }
+    .demo-box {
+      text-align: center;
+      max-width: 460px;
+      padding: 2rem;
+    }
+    .demo-btn {
+      margin-top: 1.25rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      border: 1px solid #283593;
+      background: #283593;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-box">
+    <h1>Character Cursor Preview</h1>
+    <p>Move your mouse to steer the serpent character—it turns toward movement direction, leaves a slithering tail, and flicks its tongue on hover or click.</p>
+    <button type="button" class="demo-btn" data-cursor="hover">Feed / Hover Me</button>
+  </div>
+
+  <!-- ========================================================================
+       DROP-IN CHARACTER CURSOR MARKUP & SCRIPT
+       Paste right before </body> in any HTML file.
+       ======================================================================== -->
+  <div id="customCursor" class="custom-cursor-layer" aria-hidden="true">
+    <!-- Trailing tail beads (positioned via JS) -->
+    <div class="cursor-tail-seg" data-tail="0" style="width: 16px; height: 16px; margin: -8px;"></div>
+    <div class="cursor-tail-seg" data-tail="1" style="width: 13px; height: 13px; margin: -6.5px;"></div>
+    <div class="cursor-tail-seg" data-tail="2" style="width: 10px; height: 10px; margin: -5px;"></div>
+    <div class="cursor-tail-seg" data-tail="3" style="width: 7px; height: 7px; margin: -3.5px;"></div>
+
+    <!-- Expressive Character Head (points UP at 0deg so movement angle maps cleanly) -->
+    <div id="cursorCharacter" class="cursor-character">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Forked tongue extending upward -->
+        <g class="char-tongue">
+          <line x1="32" y1="16" x2="32" y2="5" stroke="var(--cursor-accent-color)" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M32 6 L27.5 1.5 M32 6 L36.5 1.5" stroke="var(--cursor-accent-color)" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+
+        <!-- Sculpted serpent head -->
+        <path
+          d="M32 10 C42 10 48 18 49 28 C50 38 45 48 32 50 C19 48 14 38 15 28 C16 18 22 10 32 10 Z"
+          fill="var(--cursor-body-color)"
+          stroke="#141413"
+          stroke-width="2"
+        />
+
+        <!-- Crown / brow crest -->
+        <path
+          d="M23 23 C27 19 37 19 41 23"
+          stroke="var(--cursor-belly-color)"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+
+        <!-- Left & Right Eyes -->
+        <circle cx="24.5" cy="27.5" r="5.2" fill="var(--cursor-eye-color)" stroke="#141413" stroke-width="1.6" />
+        <circle cx="39.5" cy="27.5" r="5.2" fill="var(--cursor-eye-color)" stroke="#141413" stroke-width="1.6" />
+
+        <!-- Pupils (shifted slightly via JS for look-ahead) -->
+        <g id="charPupils">
+          <circle cx="24.5" cy="26.2" r="2.3" fill="var(--cursor-pupil-color)" />
+          <circle cx="39.5" cy="26.2" r="2.3" fill="var(--cursor-pupil-color)" />
+          <circle cx="23.6" cy="25.2" r="0.9" fill="#ffffff" />
+          <circle cx="38.6" cy="25.2" r="0.9" fill="#ffffff" />
+        </g>
+
+        <!-- Eyelids for blinking & press state -->
+        <ellipse class="char-eyelid" cx="24.5" cy="27.5" rx="5.4" ry="5.4" fill="var(--cursor-body-color)" stroke="#141413" stroke-width="1.4" />
+        <ellipse class="char-eyelid" cx="39.5" cy="27.5" rx="5.4" ry="5.4" fill="var(--cursor-body-color)" stroke="#141413" stroke-width="1.4" />
+
+        <!-- Nostrils -->
+        <circle cx="29" cy="14.5" r="1.3" fill="#141413" />
+        <circle cx="35" cy="14.5" r="1.3" fill="#141413" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function initCharacterCursor() {
+      // Skip touch screens and reduced-motion preferences
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (prefersReducedMotion || !isFinePointer) return;
+
+      const layer = document.getElementById('customCursor');
+      const character = document.getElementById('cursorCharacter');
+      const pupils = document.getElementById('charPupils');
+      const tailEls = Array.from(document.querySelectorAll('.cursor-tail-seg'));
+      if (!layer || !character) return;
+
+      document.body.classList.add('has-custom-cursor');
+
+      let targetX = -120;
+      let targetY = -120;
+      let headX = -120;
+      let headY = -120;
+      let angleDeg = 0;
+      let isVisible = false;
+      let isPressed = false;
+      let isHovering = false;
+      let rafId = null;
+
+      // History trail for slithering tail segments
+      const trailPoints = tailEls.map(() => ({ x: -120, y: -120 }));
+      const interactiveSelector = 'a, button, [role="button"], input, textarea, select, [data-cursor="hover"]';
+
+      function updateHoverState(el) {
+        isHovering = Boolean(el && el.closest && el.closest(interactiveSelector));
+        layer.classList.toggle('is-hovering', isHovering);
+      }
+
+      function onMouseMove(e) {
+        const dx = e.clientX - targetX;
+        const dy = e.clientY - targetY;
+        targetX = e.clientX;
+        targetY = e.clientY;
+
+        if (!isVisible) {
+          isVisible = true;
+          headX = targetX;
+          headY = targetY;
+          trailPoints.forEach((pt) => {
+            pt.x = headX;
+            pt.y = headY;
+          });
+          layer.classList.add('is-visible');
+        }
+
+        // Rotate character nose (pointing up at -90deg in standard atan2) toward movement vector
+        const speed = Math.hypot(dx, dy);
+        if (speed > 1.2) {
+          const desiredAngle = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+          // Shortest angular delta so rotation never wraps 360 degrees wildly
+          let diff = ((desiredAngle - angleDeg + 540) % 360) - 180;
+          angleDeg += diff * 0.35;
+
+          if (pupils) {
+            const lookX = Math.max(-2.2, Math.min(2.2, dx * 0.12));
+            const lookY = Math.max(-2.2, Math.min(2.2, dy * 0.12));
+            pupils.setAttribute('transform', `translate(${lookX.toFixed(2)}, ${lookY.toFixed(2)})`);
+          }
+        }
+
+        updateHoverState(e.target);
+
+        if (!rafId) {
+          rafId = requestAnimationFrame(animateCharacter);
+        }
+      }
+
+      function animateCharacter() {
+        // Smooth follow for character head
+        const followEase = 0.24;
+        headX += (targetX - headX) * followEase;
+        headY += (targetY - headY) * followEase;
+
+        const baseScale = isHovering ? 1.22 : (isPressed ? 0.92 : 1);
+        layer.style.setProperty('--char-x', `${headX.toFixed(2)}px`);
+        layer.style.setProperty('--char-y', `${headY.toFixed(2)}px`);
+        layer.style.setProperty('--char-angle', `${angleDeg.toFixed(1)}deg`);
+        character.style.transform = `translate3d(${headX.toFixed(2)}px, ${headY.toFixed(2)}px, 0) rotate(${angleDeg.toFixed(1)}deg) scale(${baseScale})`;
+
+        // Chain each tail segment behind the previous point
+        let leaderX = headX;
+        let leaderY = headY;
+        let stillMoving = Math.abs(targetX - headX) > 0.2 || Math.abs(targetY - headY) > 0.2;
+
+        tailEls.forEach((seg, idx) => {
+          const pt = trailPoints[idx];
+          const segEase = Math.max(0.14, 0.38 - idx * 0.06);
+          pt.x += (leaderX - pt.x) * segEase;
+          pt.y += (leaderY - pt.y) * segEase;
+
+          seg.style.transform = `translate3d(${pt.x.toFixed(2)}px, ${pt.y.toFixed(2)}px, 0)`;
+          if (Math.abs(leaderX - pt.x) > 0.2 || Math.abs(leaderY - pt.y) > 0.2) {
+            stillMoving = true;
+          }
+          leaderX = pt.x;
+          leaderY = pt.y;
+        });
+
+        if (stillMoving || isHovering || isPressed) {
+          rafId = requestAnimationFrame(animateCharacter);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function onMouseDown(e) {
+        isPressed = true;
+        layer.classList.add('is-pressed');
+        updateHoverState(e.target);
+        if (!rafId) {
+          rafId = requestAnimationFrame(animateCharacter);
+        }
+      }
+
+      function onMouseUp() {
+        isPressed = false;
+        layer.classList.remove('is-pressed');
+      }
+
+      function onMouseLeave() {
+        isVisible = false;
+        isPressed = false;
+        isHovering = false;
+        layer.classList.remove('is-visible', 'is-pressed', 'is-hovering');
+      }
+
+      document.addEventListener('mousemove', onMouseMove, { passive: true });
+      document.addEventListener('mousedown', onMouseDown, { passive: true });
+      document.addEventListener('mouseup', onMouseUp, { passive: true });
+      document.addEventListener('mouseleave', onMouseLeave);
+      window.addEventListener('blur', onMouseLeave);
+    })();
+  </script>
+</body>
+</html>
