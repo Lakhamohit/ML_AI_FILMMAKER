@@ -890,8 +890,8 @@
 <!-- Video Card 13: (4:3 HORIZONTAL) -->
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
   <div class="w-full flex items-center justify-center">
-    <div class="w-full max-h-[min(600px,75vh)] aspect-[4/3] mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
-      <video class="w-full h-full object-cover" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
+    <div class="w-full max-w-[min(100%,800px,calc(75vh*4/3))] aspect-[4/3] mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
+      <video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
         <source src="https://www.dropbox.com/scl/fi/hlap998afv3zfljgmk7xz/hf_20261217_173155_7dcac785-6798-4a3a-b573-b3c9be6886d8.mp4?rlkey=fn29eps9wojgzl6alhztj6cak&st=hm71nqs5&raw=1" type="video/mp4">
         Your browser does not support the video tag.
       </video>
@@ -908,6 +908,7 @@
     <p class="text-xs text-gray-400"> IDENTITY REPLACEMENT </p>
   </div>
 </div>
+
 
         <!-- 3. FEATURED PROJECTS SHOWCASE -->
         <section id="showcase" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
