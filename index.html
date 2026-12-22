@@ -3540,36 +3540,22 @@
 
         // --- THEME SWITCHER LOGIC ---
 
-        const palettes = {
-
-          dark:     { bg: '#08090c', text: '#f3f4f6', isLight: false },
-
-          light:    { bg: '#f3f4f6', text: '#08090c', isLight: true  },
-
-          maroon:   { bg: '#2b090c', text: '#f3f4f6', isLight: false },
-
-          navy:     { bg: '#09152b', text: '#f3f4f6', isLight: false },
-
-          forest:   { bg: '#092b16', text: '#f3f4f6', isLight: false },
-
-          plum:     { bg: '#22092b', text: '#f3f4f6', isLight: false },
-
-          slate:    { bg: '#1e293b', text: '#f8fafc', isLight: false },
-
-          espresso: { bg: '#23170f', text: '#f5ebe0', isLight: false },
-
-          matrix:   { bg: '#050f05', text: '#4ade80', isLight: false },
-
-          amber:    { bg: '#140c02', text: '#fbbf24', isLight: false },
-
-          sepia:    { bg: '#f4ecd8', text: '#433422', isLight: true  },
-
-          mint:     { bg: '#ecfdf5', text: '#064e3b', isLight: true  },
-
-          sky:      { bg: '#f0f9ff', text: '#0c4a6e', isLight: true  }
-
-        };
-
+const palettes = {
+  system:   { bg: '#8fbf86', text: '#102013', isLight: true  },
+  dark:     { bg: '#08090c', text: '#f3f4f6', isLight: false },
+  light:    { bg: '#f3f4f6', text: '#08090c', isLight: true  },
+  maroon:   { bg: '#2b090c', text: '#f3f4f6', isLight: false },
+  navy:     { bg: '#09152b', text: '#f3f4f6', isLight: false },
+  forest:   { bg: '#092b16', text: '#f3f4f6', isLight: false },
+  plum:     { bg: '#22092b', text: '#f3f4f6', isLight: false },
+  slate:    { bg: '#1e293b', text: '#f8fafc', isLight: false },
+  espresso: { bg: '#23170f', text: '#f5ebe0', isLight: false },
+  matrix:   { bg: '#050f05', text: '#4ade80', isLight: false },
+  amber:    { bg: '#140c02', text: '#fbbf24', isLight: false },
+  sepia:    { bg: '#f4ecd8', text: '#433422', isLight: true  },
+  mint:     { bg: '#ecfdf5', text: '#064e3b', isLight: true  },
+  sky:      { bg: '#f0f9ff', text: '#0c4a6e', isLight: true  }
+};
 
 
         const customColors = [
@@ -3646,15 +3632,10 @@
 
 
 
-        function setTheme(mode) {
-
-          currentMode = mode;
-
-          const activePalette = mode === 'system'
-
-            ? (systemMediaQuery.matches ? palettes.dark : palettes.light)
-
-            : (palettes[mode] || palettes.dark);
+function setTheme(mode) {
+  currentMode = mode;
+  const activePalette = palettes[mode] || palettes.dark;
+  // rest of your setTheme code stays the same
 
 
 
