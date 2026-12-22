@@ -1,5403 +1,2703 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>AI Filmmaker & Generative Director Portfolio</title>
-
 <!-- Tailwind CSS CDN -->
-
 <script src="https://cdn.tailwindcss.com"></script>
-
 <!-- FontAwesome Icons -->
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
 <script>
-
 tailwind.config = {
-
 darkMode: 'class',
-
 theme: {
-
 extend: {
-
 colors: {
-
 brand: {
-
 dark: '#08090c',
-
 card: '#111319',
-
 border: '#1f2430',
-
 accent: '#00f2fe',
-
 accentHover: '#4facfe',
-
 gold: '#ffb703',
-
 muted: '#8b949e'
-
 }
-
 },
-
 fontFamily: {
-
 sans: ['"Courier New"', 'Courier', 'monospace'],
-
 mono: ['"Courier New"', 'Courier', 'monospace']
-
 }
-
 }
-
 }
-
 }
-
 </script>
-
 <style>
-
 :root {
-
 --bg-color: #08090c;
-
 --text-color: #f3f4f6;
-
 --surface-bg: rgba(255, 255, 255, 0.08);
-
 --border-color: rgba(255, 255, 255, 0.18);
-
 --accent-dot: #f3f4f6;
-
 --mouse-x: 50vw;
-
 --mouse-y: 35vh;
-
 }
-
 /* Snake / Serpent Character Custom Cursor */
-
 .snake-cursor-layer {
-
 position: fixed;
-
 inset: 0;
-
 pointer-events: none;
-
 z-index: 99999;
-
 overflow: hidden;
-
 opacity: 0;
-
 transition: opacity 0.25s ease;
-
 }
-
 .snake-cursor-layer.visible {
-
 opacity: 1;
-
 }
-
 .snake-svg {
-
 width: 100%;
-
 height: 100%;
-
 display: block;
-
 overflow: visible;
-
 filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
-
 }
-
 .snake-body-path {
-
 fill: none;
-
 stroke: var(--text-color, #00f2fe);
-
 stroke-linecap: round;
-
 stroke-linejoin: round;
-
 opacity: 0.28;
-
 }
-
 .snake-segment {
-
 transform-box: fill-box;
-
 transform-origin: center;
-
 }
-
 .snake-segment-fill {
-
 fill: #122620;
-
 stroke: #00f2fe;
-
 stroke-width: 1.8;
-
 }
-
 .snake-segment-scale {
-
 fill: #00f2fe;
-
 opacity: 0.35;
-
 }
-
+/* FIXED: Use SVG view-box (0,0) as the rotation pivot so the head stays attached to the neck at all 360° angles */
 .snake-head-group {
-
-transform-box: fill-box;
-
+transform-box: view-box;
 transform-origin: 0px 0px;
-
 }
-
 .snake-head-shape {
-
 fill: #0f2922;
-
 stroke: #00f2fe;
-
 stroke-width: 2.2;
-
 stroke-linejoin: round;
-
 }
-
 .snake-head-highlight {
-
 fill: #00f2fe;
-
 opacity: 0.28;
-
 }
-
 .snake-eye-bg {
-
 fill: #f8fafc;
-
 stroke: #08090c;
-
 stroke-width: 1.2;
-
 }
-
 .snake-pupil {
-
 fill: #08090c;
-
 }
-
 .snake-eyelid {
-
 fill: #0f2922;
-
 transform-box: fill-box;
-
 transform-origin: center top;
-
 transform: scaleY(0);
-
 transition: transform 0.12s ease-in-out;
-
 }
-
 .snake-cursor-layer.blinking .snake-eyelid {
-
 transform: scaleY(1);
-
 }
-
 .snake-tongue {
-
 fill: none;
-
 stroke: #ff4d6d;
-
 stroke-width: 2;
-
 stroke-linecap: round;
-
 stroke-linejoin: round;
-
 opacity: 0;
-
 transform-origin: 18px 0px;
-
 transition: opacity 0.12s ease;
-
 }
-
 .snake-cursor-layer.tongue-out .snake-tongue {
-
 opacity: 1;
-
 animation: snakeTongueFlick 0.34s ease-in-out;
-
 }
-
 @keyframes snakeTongueFlick {
-
 0% { transform: translateX(0px) scaleX(0.3); }
-
 45% { transform: translateX(9px) scaleX(1.15); }
-
 75% { transform: translateX(5px) scaleX(0.9); }
-
 100% { transform: translateX(0px) scaleX(0.3); }
-
 }
-
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-
 .snake-cursor-layer {
-
 display: none !important;
-
 }
-
 }
-
 /* Container anchored below top-right header */
-
 .theme-widget {
-
 position: fixed;
-
 top: 90px;
-
 right: 24px;
-
 z-index: 60;
-
 }
-
 /* Attractive Glass Pill Button */
-
 .theme-trigger {
-
 display: flex;
-
 align-items: center;
-
 gap: 10px;
-
 background: var(--surface-bg);
-
 color: var(--text-color);
-
 border: 1px solid var(--border-color);
-
 backdrop-filter: blur(12px);
-
 -webkit-backdrop-filter: blur(12px);
-
 padding: 9px 16px;
-
 border-radius: 999px;
-
 font-family: inherit;
-
 font-size: 13px;
-
 font-weight: bold;
-
 cursor: pointer;
-
 box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-
 transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-
 }
-
 .theme-trigger:hover {
-
 transform: translateY(-2px);
-
 box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-
 border-color: var(--text-color);
-
 }
-
 .theme-trigger:active {
-
 transform: scale(0.97);
-
 }
-
 /* Glowing Active Color Dot */
-
 .status-dot {
-
 width: 11px;
-
 height: 11px;
-
 border-radius: 50%;
-
 background-color: var(--accent-dot);
-
 border: 1.5px solid var(--text-color);
-
 box-shadow: 0 0 8px var(--accent-dot);
-
 }
-
 /* Dropdown Swatch Panel */
-
 .theme-menu {
-
 position: absolute;
-
 top: 48px;
-
 right: 0;
-
 width: 240px;
-
 background: var(--bg-color);
-
 color: var(--text-color);
-
 border: 1px solid var(--border-color);
-
 border-radius: 16px;
-
 padding: 14px;
-
 box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-
 opacity: 0;
-
 visibility: hidden;
-
 transform: translateY(-10px) scale(0.96);
-
 transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-
 }
-
 .theme-menu.open {
-
 opacity: 1;
-
 visibility: visible;
-
 transform: translateY(0) scale(1);
-
 }
-
 /* Top Mode Buttons (System / Light / Dark) */
-
 .base-modes {
-
 display: grid;
-
 grid-template-columns: repeat(3, 1fr);
-
 gap: 6px;
-
 margin-bottom: 12px;
-
 padding-bottom: 12px;
-
 border-bottom: 1px solid var(--border-color);
-
 }
-
 .mode-chip {
-
 background: var(--surface-bg);
-
 color: var(--text-color);
-
 border: 1px solid transparent;
-
 border-radius: 8px;
-
 padding: 6px 4px;
-
 font-family: inherit;
-
 font-size: 12px;
-
 cursor: pointer;
-
 transition: all 0.2s ease;
-
 }
-
 .mode-chip:hover, .mode-chip.active {
-
 border-color: var(--text-color);
-
 font-weight: bold;
-
 }
-
 /* Color Swatch Grid */
-
 .swatch-grid {
-
 display: grid;
-
 grid-template-columns: repeat(4, 1fr);
-
 gap: 10px;
-
 }
-
 .swatch-btn {
-
 width: 100%;
-
 aspect-ratio: 1;
-
 border-radius: 10px;
-
 border: 2px solid rgba(128, 128, 128, 0.35);
-
 cursor: pointer;
-
 position: relative;
-
 transition: transform 0.2s ease, border-color 0.2s ease;
-
 }
-
 .swatch-btn:hover {
-
 transform: scale(1.12);
-
 border-color: var(--text-color);
-
 }
-
 .swatch-btn.active {
-
 border-color: var(--text-color);
-
 box-shadow: 0 0 0 2px var(--bg-color), 0 0 0 4px var(--text-color);
-
 }
-
 /* Left-Side Under-Development Notice (Collapsible / Wrap & Unwrap) */
-
 .dev-notice {
-
 position: fixed;
-
 left: 16px;
-
 top: 96px;
-
 z-index: 35;
-
 max-width: min(290px, calc(100vw - 32px));
-
 padding: 10px 14px;
-
 border-radius: 12px;
-
 border: 1px solid rgba(255, 183, 3, 0.45);
-
 border-left: 3px solid #ffb703;
-
 background: color-mix(in srgb, var(--bg-color, #08090c) 88%, #111319 12%);
-
 color: var(--text-color, #f3f4f6);
-
 backdrop-filter: blur(12px);
-
 -webkit-backdrop-filter: blur(12px);
-
 box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-
 transition: width 0.25s ease, max-width 0.25s ease, padding 0.25s ease, border-radius 0.25s ease;
-
 }
-
 .dev-notice.collapsed {
-
 width: fit-content;
-
 max-width: fit-content;
-
 padding: 8px 12px;
-
 border-radius: 999px;
-
 }
-
 .dev-notice-badge {
-
 display: flex;
-
 align-items: center;
-
 gap: 7px;
-
 font-size: 10px;
-
 font-weight: 700;
-
 letter-spacing: 0.08em;
-
 color: #ffb703;
-
 margin-bottom: 6px;
-
 cursor: pointer;
-
 }
-
 .dev-notice.collapsed .dev-notice-badge {
-
 margin-bottom: 0;
-
 }
-
 .dev-notice-dot {
-
 width: 7px;
-
 height: 7px;
-
 border-radius: 999px;
-
 background: #ffb703;
-
 box-shadow: 0 0 8px rgba(255, 183, 3, 0.8);
-
 flex-shrink: 0;
-
 }
-
 .dev-notice-close {
-
 margin-left: auto;
-
 background: transparent;
-
 border: none;
-
 color: inherit;
-
 opacity: 0.75;
-
 cursor: pointer;
-
 padding: 2px 4px;
-
 line-height: 1;
-
 }
-
 .dev-notice-close:hover {
-
 opacity: 1;
-
 color: #ffb703;
-
 }
-
 .dev-notice-body {
-
 display: grid;
-
 grid-template-rows: 1fr;
-
 transition: grid-template-rows 0.28s ease-out;
-
 }
-
 .dev-notice.collapsed .dev-notice-body {
-
 grid-template-rows: 0fr;
-
 }
-
 .dev-notice-body-inner {
-
 overflow: hidden;
-
 }
-
 .dev-notice-text {
-
 margin: 0;
-
 font-size: 11px;
-
 line-height: 1.45;
-
 opacity: 0.9;
-
 }
-
 @media (max-width: 640px) {
-
 .dev-notice {
-
 top: auto;
-
 bottom: 16px;
-
 left: 12px;
-
 right: 12px;
-
 max-width: none;
-
 }
-
 .dev-notice.collapsed {
-
 right: auto;
-
 max-width: fit-content;
-
 }
-
 }
-
 /* Theme adaptation across portfolio containers */
-
 .hero-ambient-bg {
-
 background: radial-gradient(ellipse at top, color-mix(in srgb, var(--text-color) 10%, transparent), transparent 65%);
-
 }
-
 body.theme-active main,
-
 body.theme-active section {
-
 background-color: transparent !important;
-
 }
-
 body.theme-active #vault,
-
 body.theme-active #contact,
-
 body.theme-active footer {
-
 background-color: var(--surface-bg) !important;
-
 border-color: var(--border-color) !important;
-
 }
-
 body.theme-active h1,
-
 body.theme-active h2,
-
 body.theme-active h3,
-
 body.theme-active h4 {
-
 color: var(--text-color) !important;
-
 }
-
 body.theme-active p,
-
 body.theme-active .text-gray-400,
-
 body.theme-active .text-gray-500 {
-
 color: color-mix(in srgb, var(--text-color) 76%, transparent) !important;
-
 }
-
 body.theme-active .text-gray-200,
-
 body.theme-active .text-gray-300 {
-
 color: color-mix(in srgb, var(--text-color) 90%, transparent) !important;
-
 }
-
 body.theme-active .bg-brand-card {
-
 background-color: var(--surface-bg) !important;
-
 border-color: var(--border-color) !important;
-
 }
-
 body.theme-active .bg-brand-dark {
-
 background-color: color-mix(in srgb, var(--bg-color) 94%, var(--text-color) 6%) !important;
-
 border-color: var(--border-color) !important;
-
 }
-
 body.theme-active #showreelModal > div > button,
-
 body.theme-active #projectModal button,
-
 body.theme-active #assetLightboxModal button {
-
 background-color: var(--bg-color) !important;
-
 color: var(--text-color) !important;
-
 border-color: var(--border-color) !important;
-
 }
-
 body.theme-active {
-
 background-color: var(--bg-color) !important;
-
 color: var(--text-color) !important;
-
 transition: background-color 0.35s ease, color 0.35s ease;
-
 }
-
 body.theme-active .glass-nav {
-
 background: color-mix(in srgb, var(--bg-color) 86%, transparent) !important;
-
 border-bottom-color: var(--border-color) !important;
-
 }
-
 body.theme-active .bg-brand-dark,
-
 body.theme-active .bg-brand-card,
-
 body.theme-active #contact,
-
 body.theme-active footer,
-
 body.theme-active #projectModal > div,
-
 body.theme-active #assetLightboxModal > div {
-
 background-color: var(--surface-bg) !important;
-
 border-color: var(--border-color) !important;
-
 }
-
 body.theme-active .border-brand-border,
-
 body.theme-active .border-brand-border\/60 {
-
 border-color: var(--border-color) !important;
-
 }
-
 body.theme-active .text-white {
-
 color: var(--text-color) !important;
-
 }
-
 body.theme-active .text-gray-200,
-
 body.theme-active .text-gray-300 {
-
 color: color-mix(in srgb, var(--text-color) 88%, transparent) !important;
-
 }
-
 body.theme-active .text-gray-400,
-
 body.theme-active .text-gray-500 {
-
 color: color-mix(in srgb, var(--text-color) 66%, transparent) !important;
-
 }
-
 body.theme-active input,
-
 body.theme-active input::placeholder {
-
 color: var(--text-color) !important;
-
 }
-
 body.theme-active input::placeholder {
-
 opacity: 0.55;
-
 }
-
 *:not(.fa):not(.fas):not(.far):not(.fal):not(.fad):not(.fab):not([class*="fa-"]),
-
 *:not(.fa):not(.fas):not(.far):not(.fal):not(.fad):not(.fab):not([class*="fa-"])::before,
-
 *:not(.fa):not(.fas):not(.far):not(.fal):not(.fad):not(.fab):not([class*="fa-"])::after {
-
 font-family: 'Courier New', Courier, monospace;
-
 }
-
 body {
-
 background-color: #08090c;
-
 color: #f3f4f6;
-
 font-family: 'Courier New', Courier, monospace;
-
 overflow-x: hidden;
-
 -webkit-touch-callout: none;
-
 -webkit-user-select: none;
-
 user-select: none;
-
 }
-
 /* Custom Scrollbar */
-
 ::-webkit-scrollbar {
-
 width: 6px;
-
 height: 6px;
-
 }
-
 ::-webkit-scrollbar-track {
-
 background: #08090c;
-
 }
-
 ::-webkit-scrollbar-thumb {
-
 background: #1f2430;
-
 border-radius: 4px;
-
 }
-
 ::-webkit-scrollbar-thumb:hover {
-
 background: #00f2fe;
-
 }
-
 /* Image comparison slider styling */
-
 .comparison-slider {
-
 position: relative;
-
 overflow: hidden;
-
 user-select: none;
-
 touch-action: none;
-
 }
-
 .comparison-before {
-
 position: absolute;
-
 top: 0;
-
 left: 0;
-
 height: 100%;
-
 width: 50%;
-
 overflow: hidden;
-
 border-right: 2px solid #00f2fe;
-
 }
-
 .comparison-handle {
-
 position: absolute;
-
 top: 50%;
-
 left: 50%;
-
 transform: translate(-50%, -50%);
-
 width: 36px;
-
 height: 36px;
-
 border-radius: 50%;
-
 background: #00f2fe;
-
 color: #000;
-
 display: flex;
-
 align-items: center;
-
 justify-content: center;
-
 box-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
-
 cursor: ew-resize;
-
 z-index: 10;
-
 }
-
 .glass-nav {
-
 background: rgba(8, 9, 12, 0.85);
-
 backdrop-filter: blur(12px);
-
 border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-
 }
-
 .card-hover-effect {
-
 transform-style: preserve-3d;
-
 will-change: transform;
-
 transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-
 }
-
 .card-hover-effect:hover {
-
 box-shadow: 0 12px 30px -10px rgba(0, 242, 254, 0.15);
-
 border-color: rgba(0, 242, 254, 0.4);
-
 }
-
 /* Hide scrollbars for dynamic clean horizontal scrolling */
-
 .no-scrollbar::-webkit-scrollbar {
-
 display: none;
-
 }
-
 .no-scrollbar {
-
 -ms-overflow-style: none;
-
 scrollbar-width: none;
-
 }
-
 /* Full-Screen Background Video & Theme Tint */
-
 .site-video-bg {
-
 position: fixed;
-
 inset: 0;
-
 width: 100%;
-
 height: 100%;
-
 z-index: 0;
-
 pointer-events: none;
-
 overflow: hidden;
-
 }
-
 .site-video-bg video {
-
 width: 100%;
-
 height: 100%;
-
 object-fit: cover;
-
 filter: brightness(0.75) contrast(1.05);
-
 }
-
 .site-video-scrim {
-
 position: absolute;
-
 inset: 0;
-
 background: radial-gradient(
-
 circle at 50% 30%,
-
 color-mix(in srgb, var(--bg-color, #08090c) 22%, transparent),
-
 color-mix(in srgb, var(--bg-color, #08090c) 76%, transparent) 85%
-
 );
-
 transition: background 0.35s ease;
-
 }
-
 .site-video-bg::after {
-
 content: "";
-
 position: absolute;
-
 inset: 0;
-
 background: var(--text-color, #00f2fe);
-
 opacity: 0.14;
-
 mix-blend-mode: overlay;
-
 pointer-events: none;
-
 transition: background 0.35s ease, opacity 0.35s ease;
-
 }
-
 header, main, footer {
-
 position: relative;
-
 z-index: 2;
-
 }
-
 </style>
-
 </head>
-
 <body class="antialiased min-h-screen flex flex-col justify-between">
-
 <!-- Snake / Serpent Character Custom Cursor -->
-
 <div class="snake-cursor-layer" id="snakeCursor" aria-hidden="true">
-
 <svg class="snake-svg" id="snakeSvg" viewBox="0 0 1200 800" preserveAspectRatio="none">
-
 <path class="snake-body-path" id="snakeSpinePath" d=""></path>
-
 <g id="snakeSegmentsGroup"></g>
-
 <g class="snake-head-group" id="snakeHeadGroup">
-
 <path class="snake-tongue" id="snakeTongue"
-
 d="M 18 0 L 31 0 M 31 0 L 38 -5 M 31 0 L 38 5"></path>
-
 <path class="snake-head-shape"
-
 d="M -14 -11 C -4 -15, 11 -13, 21 -5 C 25 -2, 25 2, 21 5 C 11 13, -4 15, -14 11 C -19 7, -19 -7, -14 -11 Z"></path>
-
 <path class="snake-head-highlight"
-
 d="M -8 -7 C 1 -9, 10 -7, 15 -2 C 9 -3, 1 -4, -8 -2 Z"></path>
-
 <circle class="snake-eye-bg" cx="5" cy="-7" r="4.4"></circle>
-
 <circle class="snake-pupil" id="snakePupilL" cx="6.5" cy="-7" r="2.1"></circle>
-
 <ellipse class="snake-eyelid" cx="5" cy="-7" rx="4.6" ry="4.5"></ellipse>
-
 <circle class="snake-eye-bg" cx="5" cy="7" r="4.4"></circle>
-
 <circle class="snake-pupil" id="snakePupilR" cx="6.5" cy="7" r="2.1"></circle>
-
 <ellipse class="snake-eyelid" cx="5" cy="7" rx="4.6" ry="4.5"></ellipse>
-
 </g>
-
 </svg>
-
 </div>
-
 <!-- Full-Screen Background Video -->
-
 <div class="site-video-bg" aria-hidden="true">
-
 <video autoplay loop muted playsinline preload="auto">
-
 <source src="785848731594901752352.mp4" type="video/mp4">
-
 </video>
-
 <div class="site-video-scrim"></div>
-
 </div>
-
 <!-- Left-Side Under-Development Notice (Click x/+ or header to wrap/unwrap) -->
-
 <aside class="dev-notice" id="devNotice" role="status" aria-live="polite" data-collapsed="false">
-
 <div class="dev-notice-badge" onclick="handleDevNoticeHeaderClick(event)">
-
 <span class="dev-notice-dot"></span>
-
 <span>SYSTEM NOTICE</span>
-
 <button type="button" class="dev-notice-close" id="devNoticeToggleBtn" onclick="toggleDevNotice(event)" aria-label="Collapse or expand notice" aria-expanded="true">
-
 <i class="fa-solid fa-xmark" id="devNoticeToggleIcon"></i>
-
 </button>
-
 </div>
-
 <div class="dev-notice-body">
-
 <div class="dev-notice-body-inner">
-
 <p class="dev-notice-text">
-
 This website is currently under development. If you encounter any errors or experience difficulty accessing any feature or section, please bear with us as we work to improve your experience. We appreciate your patience and understanding.
-
 </p>
-
 </div>
-
 </div>
-
 </aside>
-
 <!-- Floating Theme Switcher -->
-
 <div class="theme-widget" id="themeWidget">
-
 <button type="button" class="theme-trigger" id="themeTrigger" onclick="toggleMenu()">
-
 <span class="status-dot" id="statusDot"></span>
-
 <span id="themeLabel">System</span>
-
 <span>▾</span>
-
 </button>
-
 <div class="theme-menu" id="themeMenu">
-
 <div class="base-modes">
-
 <button type="button" class="mode-chip active" data-mode="system" onclick="setTheme('system')">Auto</button>
-
 <button type="button" class="mode-chip" data-mode="light" onclick="setTheme('light')">Light</button>
-
 <button type="button" class="mode-chip" data-mode="dark" onclick="setTheme('dark')">Dark</button>
-
 </div>
-
 <div class="swatch-grid" id="swatchGrid"></div>
-
 </div>
-
 </div>
-
 <!-- 1. HEADER & NAVIGATION -->
-
 <header class="sticky top-0 z-40 glass-nav">
-
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-
 <div class="flex items-center gap-6">
-
 <!-- Brand Logo -->
-
 <a href="#" class="flex items-center gap-3 group shrink-0">
-
 <div class="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center group-hover:scale-105 transition-transform overflow-hidden"
-
 style="clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);">
-
 <img src="logo02.png" alt="ML AI Filmmaker Logo" class="w-full h-full object-cover scale-110" />
-
 </div>
-
 <div>
-
 <span class="text-lg font-bold tracking-wider text-white group-hover:text-cyan-400 transition-colors uppercase block leading-none">ML AI FILMMAKER</span>
-
 <span class="text-[10px] font-mono text-cyan-400 tracking-widest block uppercase mt-1">FILMMAKER &amp; DIRECTING</span>
-
 </div>
-
 </a>
-
 <!-- Quick Navigation to Video Showcase -->
-
 <a href="#videos" class="hidden sm:flex text-gray-300 hover:text-brand-accent transition-colors items-center gap-1.5 text-xs font-mono bg-brand-card px-3 py-1.5 rounded-full border border-brand-border hover:border-brand-accent">
-
 <i class="fa-solid fa-circle-play text-red-400 text-xs"></i>
-
 <span>Films & Videos</span>
-
 </a>
-
 </div>
-
 <!-- Search Bar -->
-
 <div class="hidden md:flex flex-1 max-w-md relative">
-
 <input type="text" id="globalSearchInput" onkeyup="handleGlobalSearch(this)" placeholder="Search 100 shots, 35mm lenses, tools (Veo, Kling), concepts..." class="w-full bg-brand-card text-xs text-gray-200 pl-10 pr-4 py-2.5 rounded-full border border-brand-border focus:border-brand-accent focus:outline-none transition-all placeholder-gray-500">
-
 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-500 text-xs"></i>
-
 </div>
-
 <!-- Navigation Links -->
-
 <nav class="flex items-center gap-6 text-sm font-medium">
-
 <a href="#showcase" class="text-gray-300 hover:text-brand-accent transition-colors hidden lg:block">Showcase</a>
-
 <a href="#vault" class="text-gray-300 hover:text-brand-accent transition-colors flex items-center gap-1.5">
-
 <i class="fa-solid fa-book-bookmark text-brand-accent text-xs"></i>
-
 <span>Knowledge Vault</span>
-
 </a>
-
 <a href="#pipeline" class="text-gray-300 hover:text-brand-accent transition-colors hidden xl:block">Pipeline</a>
-
 <a href="#contact" class="px-4 py-2 text-xs font-semibold rounded-full bg-brand-accent text-black hover:bg-cyan-300 transition-all shadow-md shadow-cyan-500/20">Book Inquiry</a>
-
 </nav>
-
 </div>
-
 <!-- Mobile Search -->
-
 <div class="md:hidden px-4 pb-3">
-
 <div class="relative">
-
 <input type="text" id="mobileSearchInput" onkeyup="handleGlobalSearch(this)" placeholder="Search 100 shot types, tools, lenses..." class="w-full bg-brand-card text-xs text-gray-200 pl-9 pr-4 py-2 rounded-lg border border-brand-border focus:border-brand-accent focus:outline-none">
-
 <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-gray-500 text-xs"></i>
-
 </div>
-
 </div>
-
 </header>
-
 <main class="flex-grow">
-
 <!-- 2. HERO SECTION -->
-
 <section class="relative py-16 lg:py-24 overflow-hidden border-b border-brand-border">
-
 <div class="hero-ambient-bg absolute inset-0 pointer-events-none"></div>
-
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
 <div class="grid lg:grid-cols-12 gap-12 items-center">
-
 <!-- Left Hero Content -->
-
 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-
 <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-500/30 text-cyan-400 text-xs font-mono">
-
 <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-
 GEN-3 / VEO 3.1 & KLING PIPELINE READY
-
 </div>
-
 <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-
 Cinematic AI Storytelling & <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Pipeline Control</span>
-
 </h1>
-
 <p class="text-gray-400 text-base sm:text-lg max-w-2xl font-light leading-relaxed">
-
 Script-to-Screen Execution • Multi-Angle Character Lock • Camera Motion Framing • High-Fidelity Sound Stem Mixing.
-
 </p>
-
 <!-- Production Metrics -->
-
 <div class="grid grid-cols-3 gap-4 pt-4 border-t border-brand-border/60 max-w-lg mx-auto lg:mx-0">
-
 <div>
-
 <span class="block text-xl font-bold font-mono text-brand-accent">2-3 Days</span>
-
 <span class="text-[11px] text-gray-400">Turnaround / Episode</span>
-
 </div>
-
 <div>
-
 <span class="block text-xl font-bold font-mono text-brand-gold">100%</span>
-
 <span class="text-[11px] text-gray-400">Character Lock</span>
-
 </div>
-
 <div>
-
 <span class="block text-xl font-bold font-mono text-purple-400">100</span>
-
 <span class="text-[11px] text-gray-400">Cinematic Shot Types</span>
-
 </div>
-
 </div>
-
 <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-
 <a href="#showcase" class="px-6 py-3 rounded-xl bg-brand-accent text-black font-semibold text-sm hover:bg-cyan-300 transition-all flex items-center gap-2">
-
 <i class="fa-solid fa-play text-xs"></i> Explore Works
-
 </a>
-
 <button type="button" onclick="openShowreel(SHOWREEL_VIDEO_URL)" class="px-6 py-3 rounded-xl bg-brand-card text-gray-200 border border-brand-border hover:border-brand-accent font-medium text-sm transition-all flex items-center gap-2">
-
 <i class="fa-solid fa-film text-brand-accent"></i> Watch 60s Reel
-
 </button>
-
 </div>
-
 </div>
-
 <!-- Right Hero Media (Showreel Card) -->
-
 <div class="lg:col-span-5">
-
 <div class="relative rounded-2xl overflow-hidden border border-brand-border bg-brand-card group shadow-2xl">
-
 <div id="showreelPreviewFrame" class="relative bg-slate-900 flex items-center justify-center mx-auto w-full overflow-hidden" style="aspect-ratio: 9 / 16; max-height: 520px;">
-
 <img src="https://i.ytimg.com/vi/A4JoZQmiboo/oar3.jpg?sqp=-oaymwErCJUDEOAESFqQAgHyq4qpAxoIARUAAIhCyAEB2AEB4gEKCBgQAhgGOAFAAQ==&rs=AOn4CLAaSXM6N52Q-3XM_BUEF_Qt6bGySw" alt="Cinematic Preview" class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity">
-
 <button type="button" onclick="openShowreel(SHOWREEL_VIDEO_URL)" class="absolute w-16 h-16 rounded-full bg-brand-accent/90 text-black flex items-center justify-center text-xl shadow-lg shadow-cyan-500/40 hover:scale-110 transition-transform">
-
 <i class="fa-solid fa-play ml-1"></i>
-
 </button>
-
 </div>
-
 <div class="p-4 bg-brand-card flex items-center justify-between border-t border-brand-border text-xs">
-
 <div class="flex items-center gap-2">
-
 <span class="w-2 h-2 rounded-full bg-red-500"></span>
-
 <span class="font-mono text-gray-300">Showreel 2026 | Chalk Lines | Microdrama | 60 Seconds</span>
-
 </div>
-
 <span class="font-mono text-brand-accent">00:01:00</span>
-
 </div>
-
 </div>
-
 </div>
-
 </div>
-
 </div>
-
 </section>
-
 <!-- 3B. CINEMATIC VIDEO & FILM SHOWCASE (GROUPED BY ASPECT RATIO) -->
-
 <section id="videos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-brand-border space-y-14">
-
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-
 <div>
-
 <span class="text-xs font-mono text-brand-accent tracking-widest uppercase">Motion & Sound Pipeline</span>
-
 <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">Cinematic Video & Trailers Showcase</h2>
-
 <p class="text-xs sm:text-sm text-gray-400 mt-1">Organized by aspect ratio: 21:9 Ultra-Wide, 16:9 Widescreen, 4:3 Classic, 1:1 Square, and 9:16 Vertical.</p>
-
 </div>
-
 </div>
-
 <!-- SECTION: 21:9 ULTRA-WIDE -->
-
 <div class="space-y-4">
-
 <div class="flex items-center justify-between border-b border-brand-border pb-2">
-
 <h3 class="text-sm sm:text-base font-bold font-mono text-purple-400 uppercase tracking-wider">21:9 • Ultra-Wide Cinematic</h3>
-
 <span class="text-[11px] font-mono text-gray-400">1 Video</span>
-
 </div>
-
 <div class="grid grid-cols-1 gap-6">
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0">
-
 <div class="w-full rounded-xl overflow-hidden bg-black border border-brand-border" style="aspect-ratio: 21 / 9;">
-
 <iframe src="https://www.youtube.com/embed/q_jabOsL3JA" class="w-full h-full border-0" allowfullscreen></iframe>
-
 </div>
-
 <div class="space-y-2">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-purple-600/20 text-purple-400 border border-purple-500/30">21:9 • The Smelting Pier Betrayal</span>
-
 <span class="text-xs font-mono text-gray-400">AI ULTRA WIDE CINEMATIC FILM SCENE</span>
-
 </div>
-
 <h3 class="text-lg font-bold text-white">No Rescue at Midnight</h3>
-
 <p class="text-xs text-gray-400">This scene—featuring Darius, Sora, and Kael at a midnight rain-lashed dockside foundry and smelting pier with an antique brass astrolabe, heavy iron ledger, and oil lantern.</p>
-
 </div>
-
 </div>
-
 </div>
-
 </div>
-
 <!-- SECTION: 16:9 WIDESCREEN -->
-
 <div class="space-y-4">
-
 <div class="flex items-center justify-between border-b border-brand-border pb-2">
-
 <h3 class="text-sm sm:text-base font-bold font-mono text-brand-accent uppercase tracking-wider">16:9 • Widescreen</h3>
-
 <span class="text-[11px] font-mono text-gray-400">5 Videos</span>
-
 </div>
-
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
-
 <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
-
 <video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-
 <source src="https://www.dropbox.com/scl/fi/wxefe9e1zqb0uyubhhxai/THE-LIGHT-UPON-YOUR-FACE.mp4?rlkey=n8n33qr9f0nta5eii4394d1yt&st=hm71nqs5&raw=1" type="video/mp4">
-
 Your browser does not support the video tag.
-
 </video>
-
 </div>
-
 <div class="space-y-2">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">16:9 • AI ANIMATION</span>
-
 <span class="text-[10px] font-mono text-gray-400">MUSIC VIDEO</span>
-
 </div>
-
 <h3 class="text-base font-bold text-white">THE LIGHT UPON YOUR FACE</h3>
-
 <p class="text-xs text-gray-400">A short animated story about timing, a pink rose, and ending up right where you're meant to be.</p>
-
 </div>
-
 </div>
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
-
 <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
-
 <video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-
 <source src="https://www.dropbox.com/scl/fi/s47vc1v82lu7kbzg68dyg/MUSIC-VIDEO.mp4?rlkey=hhojs3swfj6l1qp8zz584ixph&st=hm71nqs5&raw=1" type="video/mp4">
-
 Your browser does not support the video tag.
-
 </video>
-
 </div>
-
 <div class="space-y-2">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">16:9 • MUSIC VIDEO</span>
-
 <span class="text-[10px] font-mono text-gray-400">OFFICIAL VISUAL</span>
-
 </div>
-
 <h3 class="text-base font-bold text-white">Waris Shah: Echoes of the Chenab</h3>
-
 <p class="text-xs text-gray-400">Cinematic tribute inspired by Amrita Pritam's 1948 poem "Ajj Aakhaan Waris Shah Nu", addressing Waris Shah.</p>
-
 </div>
-
 </div>
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
-
 <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border">
-
 <iframe src="https://www.youtube.com/embed/TlyBpUTx8yM" class="w-full h-full border-0" allowfullscreen></iframe>
-
 </div>
-
 <div class="space-y-2">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-red-600/20 text-red-400 border border-red-500/30">16:9 • AI VIDEO</span>
-
 <span class="text-[10px] font-mono text-gray-400">SORA</span>
-
 </div>
-
 <h3 class="text-base font-bold text-white">AI GENERATED VIDEO</h3>
-
 <p class="text-xs text-gray-400">Generative video demonstration showcasing atmospheric rendering and temporal motion control.</p>
-
 </div>
-
 </div>
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
-
 <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border">
-
 <iframe src="https://www.youtube.com/embed/Qg-itznl0hc" class="w-full h-full border-0" allowfullscreen></iframe>
-
 </div>
-
 <div class="space-y-2">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-purple-600/20 text-purple-400 border border-purple-500/30">16:9 • CINEMATIC</span>
-
 <span class="text-[10px] font-mono text-gray-400">SORA</span>
-
 </div>
-
 <h3 class="text-base font-bold text-white">CINEMATIC VIDEOS</h3>
-
 <p class="text-xs text-gray-400">Multi-scene cinematic composition rendered with high-bitrate audio and lens control.</p>
-
 </div>
-
 </div>
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
-
 <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border">
-
 <iframe src="https://www.youtube.com/embed/7UGv56vJNoc" class="w-full h-full border-0" allowfullscreen></iframe>
-
 </div>
-
 <div class="space-y-2">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-purple-600/20 text-purple-400 border border-purple-500/30">16:9 • ANIMATION</span>
-
 <span class="text-[10px] font-mono text-gray-400">AI VIDEO</span>
-
 </div>
-
 <h3 class="text-base font-bold text-white">The Us We Got</h3>
-
 <p class="text-xs text-gray-400">Sooner, I was someone else. So were you.</p>
-
 </div>
-
 </div>
-
 </div>
-
 </div>
-
 <!-- SECTION: 4:3 & 1:1 (CLASSIC & SQUARE) -->
-
 <div class="space-y-4">
-
 <div class="flex items-center justify-between border-b border-brand-border pb-2">
-
 <h3 class="text-sm sm:text-base font-bold font-mono text-brand-gold uppercase tracking-wider">4:3 &amp; 1:1 • Classic &amp; Square</h3>
-
 <span class="text-[11px] font-mono text-gray-400">2 Videos</span>
-
 </div>
-
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
-
 <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
-
 <video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-
 <source src="https://www.dropbox.com/scl/fi/hlap998afv3zfljgmk7xz/hf_20261217_173155_7dcac785-6798-4a3a-b573-b3c9be6886d8.mp4?rlkey=fn29eps9wojgzl6alhztj6cak&st=hm71nqs5&raw=1" type="video/mp4">
-
 Your browser does not support the video tag.
-
 </video>
-
 </div>
-
 <div class="space-y-2">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">4:3 • FACE REPLACEMENT</span>
-
 <span class="text-[10px] font-mono text-gray-400">AI GEN MUSIC VIDEO</span>
-
 </div>
-
 <h3 class="text-base font-bold text-white">MUSIC VIDEO</h3>
-
 <p class="text-xs text-gray-400">IDENTITY REPLACEMENT</p>
-
 </div>
-
 </div>
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
-
 <div class="w-full max-w-md mx-auto aspect-square rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
-
 <video class="w-full h-full object-contain" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-
 <source src="https://www.dropbox.com/scl/fi/kc704ey1djy47e85h738t/ACTION-VIDEO.mp4?rlkey=crqr3e0pc64w1efefp992x1zp&st=hm71nqs5&raw=1" type="video/mp4">
-
 Your browser does not support the video tag.
-
 </video>
-
 </div>
-
 <div class="space-y-2">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">1:1 • ACTION SEQUENCE</span>
-
 <span class="text-[10px] font-mono text-gray-400">DIRECT MP4</span>
-
 </div>
-
 <h3 class="text-base font-bold text-white">ACTION VIDEO</h3>
-
 <p class="text-xs text-gray-400">High-octane generative action sequence in 1:1 format.</p>
-
 </div>
-
 </div>
-
 </div>
-
 </div>
-
 <!-- SECTION: 9:16 VERTICAL / REELS / SHORTS -->
-
 <div class="space-y-4">
-
 <div class="flex items-center justify-between border-b border-brand-border pb-2">
-
 <h3 class="text-sm sm:text-base font-bold font-mono text-red-400 uppercase tracking-wider">9:16 • Vertical / Reels / Shorts</h3>
-
 <span class="text-[11px] font-mono text-gray-400">8 Videos</span>
-
 </div>
-
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
-
 <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
-
 <video class="w-full h-full object-cover" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-
 <source src="https://www.dropbox.com/scl/fi/5oesidu2q6nde0z7xywga/COMMERCIAL-VERTICAL-ELECTRIC-CAR-AD.mp4?rlkey=ksrkop3jou7qyi7l106qhctxd&st=hm71nqs5&raw=1" type="video/mp4">
-
 Your browser does not support the video tag.
-
 </video>
-
 </div>
-
 <div class="space-y-1.5">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">9:16 • AD</span>
-
 <span class="text-[10px] font-mono text-gray-400">ELECTRIC CAR</span>
-
 </div>
-
 <h3 class="text-sm font-bold text-white line-clamp-2">Mohit Electric: Official 2026 Ad</h3>
-
 <p class="text-[11px] text-gray-400 line-clamp-2">Zero Emissions. Pure Torque. Autonomous &amp; Electric Performance.</p>
-
 </div>
-
 </div>
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
-
 <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
-
 <video class="w-full h-full object-cover" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-
 <source src="https://www.dropbox.com/scl/fi/1st683te9hdc4gghztsv9/AuraBrew.mp4?rlkey=vyak38t7dxflysvepl22d875r&st=hm71nqs5&raw=1" type="video/mp4">
-
 Your browser does not support the video tag.
-
 </video>
-
 </div>
-
 <div class="space-y-1.5">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">9:16 • AD</span>
-
 <span class="text-[10px] font-mono text-gray-400">AURABREW</span>
-
 </div>
-
 <h3 class="text-sm font-bold text-white line-clamp-2">AuraBrew: Cold-Brew Coffee Ad</h3>
-
 <p class="text-[11px] text-gray-400 line-clamp-2">Zero bitterness, brewed in five minutes—meet AuraBrew.</p>
-
 </div>
-
 </div>
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
-
 <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
-
 <video class="w-full h-full object-cover" controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-
 <source src="https://www.dropbox.com/scl/fi/c7se5j0l2tey3oslmp5n5/MOHIT-FRAGRANCE.mp4?rlkey=p1z32knm7z39afirtawtcvm2j&st=hm71nqs5&raw=1" type="video/mp4">
-
 Your browser does not support the video tag.
-
 </video>
-
 </div>
-
 <div class="space-y-1.5">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">9:16 • AD</span>
-
 <span class="text-[10px] font-mono text-gray-400">FRAGRANCE</span>
-
 </div>
-
 <h3 class="text-sm font-bold text-white line-clamp-2">MOHIT FRAGRANCE: Official Ad</h3>
-
 <p class="text-[11px] text-gray-400 line-clamp-2">NOT FROM THIS WORLD, WEAR MOHIT FRAGRANCE.</p>
-
 </div>
-
 </div>
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
-
 <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
-
 <iframe src="https://www.youtube.com/embed/lxfyu5hUul8" class="w-full h-full border-0" allowfullscreen></iframe>
-
 </div>
-
 <div class="space-y-1.5">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-500/30">9:16 • MUSIC</span>
-
 <span class="text-[10px] font-mono text-gray-400">AI GEN</span>
-
 </div>
-
 <h3 class="text-sm font-bold text-white line-clamp-2">THE HIGHWAY DON'T LIE</h3>
-
 <p class="text-[11px] text-gray-400 line-clamp-2">Vertical cinematic AI-generated music video.</p>
-
 </div>
-
 </div>
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
-
 <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
-
 <iframe src="https://www.youtube.com/embed/NdTW36APRgY" class="w-full h-full border-0" allowfullscreen></iframe>
-
 </div>
-
 <div class="space-y-1.5">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-500/30">9:16 • SERIES</span>
-
 <span class="text-[10px] font-mono text-gray-400">GOOGLE FLOW</span>
-
 </div>
-
 <h3 class="text-sm font-bold text-white line-clamp-2">Lantern Row</h3>
-
 <p class="text-[11px] text-gray-400 line-clamp-2">Vertical cinematic storytelling, performance, and camera motion.</p>
-
 </div>
-
 </div>
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
-
 <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
-
 <iframe src="https://www.youtube.com/embed/dNolP9ncN_M" class="w-full h-full border-0" allowfullscreen></iframe>
-
 </div>
-
 <div class="space-y-1.5">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-500/30">9:16 • SHORTS</span>
-
 <span class="text-[10px] font-mono text-gray-400">GEN AI</span>
-
 </div>
-
 <h3 class="text-sm font-bold text-white line-clamp-2">Bharjai Warning: No Cool Head</h3>
-
 <p class="text-[11px] text-gray-400 line-clamp-2">Vertical cinematic video with lip sync and English-Punjabi hook.</p>
-
 </div>
-
 </div>
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
-
 <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
-
 <iframe src="https://www.youtube.com/embed/mRKDu_NaOhs" class="w-full h-full border-0" allowfullscreen></iframe>
-
 </div>
-
 <div class="space-y-1.5">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-500/30">9:16 • EPISODE 1</span>
-
 <span class="text-[10px] font-mono text-gray-400">GEN AI</span>
-
 </div>
-
 <h3 class="text-sm font-bold text-white line-clamp-2">Subterranean Maglev Concourse Breach</h3>
-
 <p class="text-[11px] text-gray-400 line-clamp-2">Vertical cinematic video showcasing Episode part.</p>
-
 </div>
-
 </div>
-
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
-
 <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
-
 <iframe src="https://www.youtube.com/embed/2YfaQjN7gpc" class="w-full h-full border-0" allowfullscreen></iframe>
-
 </div>
-
 <div class="space-y-1.5">
-
 <div class="flex items-center justify-between gap-2 flex-wrap">
-
 <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-500/30">9:16 • EPISODE 1</span>
-
 <span class="text-[10px] font-mono text-gray-400">GEN AI</span>
-
 </div>
-
 <h3 class="text-sm font-bold text-white line-clamp-2">Cute AI Video</h3>
-
 <p class="text-[11px] text-gray-400 line-clamp-2">Vertical Reel Made with AI.</p>
-
 </div>
-
 </div>
-
 </div>
-
 </div>
-
 </section>
-
 <!-- 3. FEATURED PROJECTS SHOWCASE -->
-
 <section id="showcase" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
 <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
-
 <div>
-
 <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Production Showcase</h2>
-
 <p class="text-xs sm:text-sm text-gray-400 mt-1">Categorized generative productions with character lock & prompt breakdowns.</p>
-
 </div>
-
 <div class="relative w-full md:w-80">
-
 <input type="text" id="showcaseSearchInput" onkeyup="handleShowcaseSearch()" placeholder="Search showcase projects..." class="w-full bg-brand-card text-xs text-gray-200 pl-9 pr-4 py-2.5 rounded-full border border-brand-border focus:border-brand-accent focus:outline-none transition-all placeholder-gray-500">
-
 <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-gray-500 text-xs"></i>
-
 </div>
-
 </div>
-
 <!-- Category Filters Row -->
-
 <div class="w-full overflow-x-auto pb-4 mb-8 no-scrollbar" id="categoryFilters">
-
 <div class="flex items-center gap-2 w-max">
-
 <button type="button" onclick="filterProjects('all', this)" class="filter-btn active text-xs font-medium px-4 py-2 rounded-full border border-brand-accent bg-brand-accent text-black transition-all shrink-0">All Projects</button>
-
 <button type="button" onclick="filterProjects('episodic', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Episodic Series</button>
-
 <button type="button" onclick="filterProjects('shorts', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Short Films</button>
-
 <button type="button" onclick="filterProjects('vertical', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">9:16 Vertical</button>
-
 <button type="button" onclick="filterProjects('horizontal', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">16:9 Horizontal</button>
-
 <button type="button" onclick="filterProjects('spec', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Spec Ads & Trailers</button>
-
 <button type="button" onclick="filterProjects('character', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Character Turnarounds</button>
-
 <button type="button" onclick="filterProjects('scifi', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Sci-Fi & Cyberpunk</button>
-
 <button type="button" onclick="filterProjects('historical', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Historical Drama</button>
-
 <button type="button" onclick="filterProjects('thriller', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Thriller & Micro-Dramas</button>
-
 <button type="button" onclick="filterProjects('environments', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Environment Plates</button>
-
 <button type="button" onclick="filterProjects('motion', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Camera Motion Control</button>
-
 <button type="button" onclick="filterProjects('vfx', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">VFX & Composition</button>
-
 <button type="button" onclick="filterProjects('colorgrade', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">35mm Kodak Stock Grade</button>
-
 <button type="button" onclick="filterProjects('voice', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">AI Voice & Dubbing</button>
-
 <button type="button" onclick="filterProjects('score', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Music & Sound Stems</button>
-
 <button type="button" onclick="filterProjects('kling', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Kling 3.0 Omni</button>
-
 <button type="button" onclick="filterProjects('veo', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Google Veo 3.1</button>
-
 <button type="button" onclick="filterProjects('highsfield', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Highsfield AI</button>
-
 <button type="button" onclick="filterProjects('automation', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Photoshop ExtendScript (.jsx)</button>
-
 </div>
-
 </div>
-
 <!-- Projects Grid -->
-
 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="projectsGrid">
-
 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="episodic horizontal scifi kling" onclick="openProjectModal(1)">
-
 <div class="aspect-video relative overflow-hidden bg-gray-900">
-
 <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="NEON DRIFT 2099" class="w-full h-full object-cover">
-
 <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-cyan-400 border border-cyan-500/30">16:9 • EPISODIC</div>
-
 <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>EP 01-04 • VIDEO</div>
-
 </div>
-
 <div class="p-5 space-y-3">
-
 <h3 class="text-lg font-bold text-white group-hover:text-brand-accent">NEON DRIFT 2099</h3>
-
 <p class="text-xs text-gray-400 line-clamp-2">Sci-Fi cyberpunk thriller series exploring AI identity across consistent futuristic environments.</p>
-
 <div class="flex flex-wrap gap-1.5 pt-2">
-
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">Kling 3.0</span>
-
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">ElevenLabs</span>
-
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">ControlNet</span>
-
 </div>
-
 </div>
-
 </div>
-
 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="shorts horizontal historical veo" onclick="openProjectModal(2)">
-
 <div class="aspect-video relative overflow-hidden bg-gray-900">
-
 <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80" alt="THE LAST MONK" class="w-full h-full object-cover">
-
 <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-brand-gold border border-amber-500/30">16:9 • SHORT FILM</div>
-
 <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>VIDEO</div>
-
 </div>
-
 <div class="p-5 space-y-3">
-
 <h3 class="text-lg font-bold text-white">THE LAST MONK</h3>
-
 <p class="text-xs text-gray-400 line-clamp-2">High-altitude cinematic narrative demonstrating 35mm film grain aesthetic and facial consistency.</p>
-
 <div class="flex flex-wrap gap-1.5 pt-2">
-
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">Veo 3.1</span>
-
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">Midjourney v6</span>
-
 </div>
-
 </div>
-
 </div>
-
 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="vertical thriller voice" onclick="openProjectModal(3)">
-
 <div class="aspect-video relative overflow-hidden bg-gray-900">
-
 <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80" alt="CHRONOS: MICRO-DRAMA" class="w-full h-full object-cover">
-
 <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-purple-400 border border-purple-500/30">9:16 • VERTICAL REEL</div>
-
 <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>VIDEO</div>
-
 </div>
-
 <div class="p-5 space-y-3">
-
 <h3 class="text-lg font-bold text-white">CHRONOS: MICRO-DRAMA</h3>
-
 <p class="text-xs text-gray-400 line-clamp-2">Fast-paced vertical episodic trailer optimized for TikTok & Shorts with synthetic audio dialogue.</p>
-
 <div class="flex flex-wrap gap-1.5 pt-2">
-
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">Runway Gen-3</span>
-
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">Suno AI</span>
-
 </div>
-
 </div>
-
 </div>
-
 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="spec horizontal highsfield" onclick="openProjectModal(4)">
-
 <div class="aspect-video relative overflow-hidden bg-gray-900">
-
 <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80" alt="AURA HYPERCAR" class="w-full h-full object-cover">
-
 <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-green-400 border border-green-500/30">1:1 • SPEC COMMERCIAL</div>
-
 <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>1:1 VIDEO</div>
-
 </div>
-
 <div class="p-5 space-y-3">
-
 <h3 class="text-lg font-bold text-white">AURA HYPERCAR</h3>
-
 <p class="text-xs text-gray-400 line-clamp-2">High-speed automotive spec commercial with reflections, hard surface modeling, and dynamic camera pans.</p>
-
 <div class="flex flex-wrap gap-1.5 pt-2">
-
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">Highsfield Soul</span>
-
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">AE Post</span>
-
 </div>
-
 </div>
-
 </div>
-
 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="character automation" onclick="openProjectModal(5)">
-
 <div class="aspect-video relative overflow-hidden bg-gray-900">
-
 <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80" alt="AGENT MAYA: TURNAROUNDS" class="w-full h-full object-cover">
-
 <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-pink-400 border border-pink-500/30">9:16 • CHARACTER LOCK</div>
-
 <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>VIDEO</div>
-
 </div>
-
 <div class="p-5 space-y-3">
-
 <h3 class="text-lg font-bold text-white">AGENT MAYA: TURNAROUNDS</h3>
-
 <p class="text-xs text-gray-400 line-clamp-2">Multi-angle facial & costume turnaround sheet proving character consistency across 50+ scenes.</p>
-
 <div class="flex flex-wrap gap-1.5 pt-2">
-
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">SDXL Lora</span>
-
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">FaceID</span>
-
 </div>
-
 </div>
-
 </div>
-
 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="shorts horizontal historical score colorgrade veo" onclick="openProjectModal(6)">
-
 <div class="aspect-video relative overflow-hidden bg-gray-900">
-
 <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="CALL TO WARIS SHAH" class="w-full h-full object-cover">
-
 <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-brand-accent border border-cyan-500/30">16:9 • MUSIC VIDEO</div>
-
 <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 border border-cyan-500/30"><i class="fa-solid fa-play mr-1"></i>16:9 VIDEO</div>
-
 </div>
-
 <div class="p-5 space-y-3">
-
 <h3 class="text-lg font-bold text-white">CALL TO WARIS SHAH</h3>
-
 <p class="text-xs text-gray-400 line-clamp-2">Amrita Pritam, who wrote the poem Ajj Aakhaan Waris Shah Nu, in 1948 addressing the 18th-century Punjabi Sufi poet Waris Shah.</p>
-
 <div class="flex flex-wrap gap-1.5 pt-2">
-
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">Veo 3.1</span>
-
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">Suno AI</span>
-
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">35mm Grade</span>
-
 </div>
-
 </div>
-
 </div>
-
 </div>
-
 </section>
-
 <!-- 3C. PRODUCTION ASSETS SHOWCASE -->
-
 <section id="assets" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-brand-border">
-
 <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
-
 <div>
-
 <span class="text-xs font-mono text-brand-accent tracking-widest uppercase">Pre-Production & Continuity</span>
-
 <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">Production Assets Vault</h2>
-
 <p class="text-xs sm:text-sm text-gray-400 mt-1">Characters, turnaround sheets, empty environment plates, hero props, and prop sheets.</p>
-
 </div>
-
 <div class="relative w-full md:w-80">
-
 <input type="text" id="assetSearchInput" onkeyup="filterAssets()" placeholder="Search characters, sheets, props, plates..." class="w-full bg-brand-card text-xs text-gray-200 pl-9 pr-4 py-2.5 rounded-full border border-brand-border focus:border-brand-accent focus:outline-none transition-all placeholder-gray-500">
-
 <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-gray-500 text-xs"></i>
-
 </div>
-
 </div>
-
 <div class="w-full overflow-x-auto pb-4 mb-8 no-scrollbar">
-
 <div class="flex items-center gap-2 w-max">
-
 <button type="button" onclick="setAssetCategory('all', this)" class="asset-filter-btn active text-xs font-medium px-4 py-2 rounded-full border border-brand-accent bg-brand-accent text-black transition-all shrink-0">All Assets</button>
-
 <button type="button" onclick="setAssetCategory('char', this)" class="asset-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Characters</button>
-
 <button type="button" onclick="setAssetCategory('char-sheet', this)" class="asset-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Character Sheets</button>
-
 <button type="button" onclick="setAssetCategory('environment', this)" class="asset-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Environments</button>
-
 <button type="button" onclick="setAssetCategory('prop', this)" class="asset-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Hero Props</button>
-
 <button type="button" onclick="setAssetCategory('prop-sheet', this)" class="asset-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Prop Sheets</button>
-
 <button type="button" onclick="setAssetCategory('STYLE SHEET', this)" class="asset-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">STYLE SHEET</button>
-
 </div>
-
 </div>
-
 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="assetsGrid"></div>
-
 </section>
-
 <!-- 4. CINEMATIC KNOWLEDGE VAULT (100 SHOTS TAXONOMY) -->
-
 <section id="vault" class="py-16 bg-brand-dark border-t border-b border-brand-border">
-
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
 <div class="text-center max-w-3xl mx-auto mb-12">
-
 <span class="text-xs font-mono text-brand-accent tracking-widest uppercase">Director's AI Playbook</span>
-
 <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Cinematic Knowledge Vault</h2>
-
 <p class="text-sm text-gray-400 mt-2">An interactive breakdown of camera grammar, lens choices, angles, and 100 complete shot types used in AI prompt synthesis.</p>
-
 </div>
-
 <div class="flex items-center justify-center gap-2 sm:gap-4 border-b border-brand-border mb-8 overflow-x-auto pb-3">
-
 <button type="button" onclick="switchVaultTab('principles')" id="tab-principles" class="vault-tab-btn active px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-brand-accent bg-brand-card border border-brand-accent">Principles of Animation</button>
-
 <button type="button" onclick="switchVaultTab('shots')" id="tab-shots" class="vault-tab-btn px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-gray-400 hover:text-white border border-transparent">Camera Shot Sizes (100)</button>
-
 <button type="button" onclick="switchVaultTab('lenses')" id="tab-lenses" class="vault-tab-btn px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-gray-400 hover:text-white border border-transparent">Focal Length (mm)</button>
-
 <button type="button" onclick="switchVaultTab('angles')" id="tab-angles" class="vault-tab-btn px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-gray-400 hover:text-white border border-transparent">Angles & Motions</button>
-
 </div>
-
 <div id="vault-principles" class="vault-content space-y-6">
-
 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="principlesGrid"></div>
-
 </div>
-
 <div id="vault-shots" class="vault-content hidden space-y-6">
-
 <div class="flex items-center gap-2 mb-6 flex-wrap">
-
 <span class="text-xs text-gray-400 mr-2 font-mono">FILTER SUBJECT:</span>
-
 <button type="button" onclick="filterShotsSubject('all', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-accent text-black font-semibold">All Subjects</button>
-
 <button type="button" onclick="filterShotsSubject('face', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Person Face</button>
-
 <button type="button" onclick="filterShotsSubject('character', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Full Character</button>
-
 <button type="button" onclick="filterShotsSubject('environment', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Environment</button>
-
 <button type="button" onclick="filterShotsSubject('prop', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Props & Detail</button>
-
 </div>
-
 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="shotsGrid"></div>
-
 </div>
-
 <div id="vault-lenses" class="vault-content hidden space-y-6">
-
 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="lensesGrid"></div>
-
 </div>
-
 <div id="vault-angles" class="vault-content hidden space-y-6">
-
 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="anglesGrid"></div>
-
 </div>
-
 </div>
-
 </section>
-
 <!-- 5. PRODUCTION PIPELINE & TECH STACK -->
-
 <section id="pipeline" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
 <div class="text-center max-w-2xl mx-auto mb-12">
-
 <h2 class="text-2xl sm:text-3xl font-bold text-white">Generative Toolchain & Stack</h2>
-
 <p class="text-xs sm:text-sm text-gray-400 mt-1">Multi-tool orchestration for maximum character consistency and cinematic dynamic motion control.</p>
-
 </div>
-
 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-
 <i class="fa-solid fa-video text-brand-accent text-2xl"></i>
-
 <h4 class="text-xs font-bold text-white">Kling 3.0 Omni</h4>
-
 <p class="text-[10px] text-gray-400">Physics & Motion</p>
-
 </div>
-
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-
 <i class="fa-solid fa-person-running text-brand-gold text-2xl"></i>
-
 <h4 class="text-xs font-bold text-white">Higgsfield AI</h4>
-
 <p class="text-[10px] text-gray-400">Physics-Based Motion Control</p>
-
 </div>
-
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-
 <i class="fa-solid fa-arrows-up-down-left-right text-brand-gold text-2xl"></i>
-
 <h4 class="text-xs font-bold text-white">Runway Gen-3 Alpha</h4>
-
 <p class="text-[10px] text-gray-400">Camera Control Vectors</p>
-
 </div>
-
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-
 <i class="fa-solid fa-cubes text-brand-gold text-2xl"></i>
-
 <h4 class="text-xs font-bold text-white">OpenAI Sora</h4>
-
 <p class="text-[10px] text-gray-400">3D Temporal Consistency</p>
-
 </div>
-
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-
 <i class="fa-solid fa-eye text-brand-gold text-2xl"></i>
-
 <h4 class="text-xs font-bold text-white">Kling AI</h4>
-
 <p class="text-[10px] text-gray-400">Ultra-Realistic Faces</p>
-
 </div>
-
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-
 <i class="fa-solid fa-palette text-brand-gold text-2xl"></i>
-
 <h4 class="text-xs font-bold text-white">Midjourney v6</h4>
-
 <p class="text-[10px] text-gray-400">Concept Art & Storyboards</p>
-
 </div>
-
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-
 <i class="fa-solid fa-music text-brand-gold text-2xl"></i>
-
 <h4 class="text-xs font-bold text-white">Suno AI</h4>
-
 <p class="text-[10px] text-gray-400">Cinematic Score & Beats</p>
-
 </div>
-
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-
 <i class="fa-solid fa-wand-magic-sparkles text-brand-gold text-2xl"></i>
-
 <h4 class="text-xs font-bold text-white">Google Veo 3.1</h4>
-
 <p class="text-[10px] text-gray-400">Cinematic Lighting</p>
-
 </div>
-
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-
 <i class="fa-solid fa-microphone text-purple-400 text-2xl"></i>
-
 <h4 class="text-xs font-bold text-white">ElevenLabs</h4>
-
 <p class="text-[10px] text-gray-400">Dubbing & Voice Lock</p>
-
 </div>
-
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-
 <i class="fa-solid fa-layer-group text-green-400 text-2xl"></i>
-
 <h4 class="text-xs font-bold text-white">SDXL & ControlNet</h4>
-
 <p class="text-[10px] text-gray-400">Character Turnarounds</p>
-
 </div>
-
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-
 <i class="fa-solid fa-music text-pink-400 text-2xl"></i>
-
 <h4 class="text-xs font-bold text-white">Google Flow Music</h4>
-
 <p class="text-[10px] text-gray-400">Sound Stem Scoring</p>
-
 </div>
-
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
-
 <i class="fa-solid fa-sliders text-cyan-400 text-2xl"></i>
-
 <h4 class="text-xs font-bold text-white">Premiere / AE</h4>
-
 <p class="text-[10px] text-gray-400">Color Grading & Edit</p>
-
 </div>
-
 </div>
-
 </section>
-
 <!-- 5B. 2026 AI MODELS DIRECTORY (100 ENTRIES) -->
-
 <section id="models2026" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-brand-border">
-
 <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-
 <div>
-
 <span id="modelDirectoryKicker" class="text-xs font-mono text-brand-accent tracking-widest uppercase">2026 Model Index</span>
-
 <h2 id="modelDirectoryTitle" class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">100 AI Models Directory</h2>
-
 <p id="modelDirectoryDescription" class="text-xs sm:text-sm text-gray-400 mt-1">Filter across LLMs, image, video, audio, and specialized models.</p>
-
 </div>
-
 </div>
-
 <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
-
 <button type="button" onclick="filterModelIndex('all', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-accent bg-brand-accent text-black transition-all shrink-0">All (100)</button>
-
 <button type="button" onclick="filterModelIndex('llm', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">LLM / Multimodal</button>
-
 <button type="button" onclick="filterModelIndex('image', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Image</button>
-
 <button type="button" onclick="filterModelIndex('video', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Video</button>
-
 <button type="button" onclick="filterModelIndex('audio', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Audio / Music</button>
-
 <button type="button" onclick="filterModelIndex('specialized', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Specialized</button>
-
 <button type="button" onclick="filterModelIndex('latest2026', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">LATEST AI MODELS 2026 (60)</button>
-
 </div>
-
 <div class="overflow-x-auto rounded-2xl border border-brand-border bg-brand-card">
-
 <table class="w-full text-left text-xs font-mono">
-
 <thead class="bg-brand-dark border-b border-brand-border text-gray-400 uppercase">
-
 <tr>
-
 <th class="py-3 px-4">#</th>
-
 <th class="py-3 px-4">Category</th>
-
 <th class="py-3 px-4">Model</th>
-
 <th class="py-3 px-4">Developer</th>
-
 </tr>
-
 </thead>
-
 <tbody id="models2026TableBody" class="divide-y divide-brand-border/60"></tbody>
-
 </table>
-
 </div>
-
 </section>
-
 <!-- 6. CONTACT & BOOKING SECTION -->
-
 <section id="contact" class="py-16 bg-brand-card border-t border-brand-border">
-
 <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
-
 <h2 class="text-3xl font-extrabold text-white">Ready to Execute Your Next AI Film?</h2>
-
 <p class="text-sm text-gray-400 max-w-xl mx-auto">Available for directorial hiring, episodic generative series production, spec ads, and studio pipeline consulting.</p>
-
 <div class="flex flex-wrap justify-center gap-4 pt-4">
-
 <a href="mailto:lakhwinderdasslakha10@gmail.com" class="px-8 py-3.5 rounded-full bg-brand-accent text-black font-bold text-sm hover:bg-cyan-300 transition-all shadow-lg shadow-cyan-500/20 flex items-center gap-2">
-
 <i class="fa-solid fa-envelope"></i> Send Direct Inquiry
-
 </a>
-
 <button type="button" onclick="copyToClipboard('lakhwinderdasslakha10@gmail.com', 'Email copied!')" class="px-6 py-3.5 rounded-full bg-brand-dark text-gray-300 border border-brand-border hover:border-brand-accent text-sm font-medium transition-all">
-
 Copy Email
-
 </button>
-
 <div id="interviewAvailabilityBox" class="max-w-xl mx-auto mt-6 p-4 rounded-xl bg-brand-dark border border-brand-border text-left text-xs font-mono text-gray-300 space-y-2">
-
 <div class="flex items-center justify-between gap-2">
-
 <span class="text-brand-accent uppercase">Interview Availability (10:00 AM – 10:00 PM)</span>
-
 <button type="button" onclick="copyToClipboard(INTERVIEW_AVAILABILITY.formatForHR(5), 'HR availability copied!')" class="text-[11px] px-2.5 py-1 rounded bg-brand-card border border-brand-border hover:border-brand-accent text-white">
-
 Copy for HR
-
 </button>
-
 </div>
-
 <pre id="interviewAvailabilityText" class="whitespace-pre-wrap text-gray-300"></pre>
-
 </div>
-
 </div>
-
 </div>
-
 </section>
-
 </main>
-
 <!-- FOOTER -->
-
 <footer class="pt-12 pb-28 bg-brand-dark border-t border-brand-border text-xs text-gray-500">
-
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 sm:pr-48">
-
 <p>© 2026 ML AI FILMMAKER FILMS. All AI generated assets & prompt blueprints protected.</p>
-
 <div class="flex items-center gap-6">
-
 <a href="https://lakhamohit.github.io/ML_AI_FILMMAKER/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-accent">ML AI FILMMAKER</a>
-
 <a href="https://www.youtube.com/@mohitaiuniverse" target="_blank" rel="noopener noreferrer" class="hover:text-brand-accent">YouTube</a>
-
 <a href="https://in.linkedin.com/in/er-mohit-lakha" target="_blank" rel="noopener noreferrer" class="hover:text-brand-accent">LinkedIn</a>
-
 </div>
-
 </div>
-
 </footer>
-
 <!-- MODAL 1: UNIVERSAL SHOWREEL POPUP -->
-
 <div id="showreelModal" class="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md hidden flex items-center justify-center pt-20 px-4 pb-4">
-
 <div class="relative w-full flex items-center justify-center">
-
 <button type="button" onclick="closeModal('showreelModal')" class="absolute -top-11 right-0 sm:right-4 z-10 w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center transition-all">
-
 <i class="fa-solid fa-xmark text-base"></i>
-
 </button>
-
 <div id="showreelContainer" class="relative w-full max-w-4xl bg-black rounded-2xl overflow-hidden shadow-2xl border border-brand-border" style="aspect-ratio: 9 / 16;">
-
 <iframe
-
 id="showreelIframe"
-
 src=""
-
 title="Mohit Lakha — Showreel 2026"
-
 class="absolute inset-0 block w-full h-full"
-
 style="border:0;"
-
 referrerpolicy="strict-origin-when-cross-origin"
-
 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-
 allowfullscreen>
-
 </iframe>
-
 </div>
-
 </div>
-
 </div>
-
 <!-- MODAL 2: PROJECT DETAIL & COMPARISON MODAL -->
-
 <div id="projectModal" class="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md hidden flex items-center justify-center pt-24 px-4 pb-4 overflow-y-auto">
-
 <div class="bg-brand-card border border-brand-border rounded-2xl w-full max-w-4xl my-4 overflow-hidden relative max-h-[85vh] flex flex-col">
-
 <div class="sticky top-0 z-10 bg-brand-card/95 backdrop-blur-md px-6 py-4 sm:px-8 border-b border-brand-border/60 flex items-center justify-between">
-
 <div>
-
 <span id="modalCategoryBadge" class="text-[10px] font-mono px-2.5 py-1 rounded bg-brand-accent/20 text-brand-accent border border-brand-accent/40">CATEGORY</span>
-
 <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white mt-1">Project Title</h2>
-
 </div>
-
 <button type="button" onclick="closeModal('projectModal')" class="w-10 h-10 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white hover:border-brand-accent flex items-center justify-center transition-all shrink-0">
-
 <i class="fa-solid fa-xmark text-lg"></i>
-
 </button>
-
 </div>
-
 <div class="p-6 sm:p-8 space-y-6 overflow-y-auto flex-1">
-
 <p id="modalDescription" class="text-xs sm:text-sm text-gray-400">Detailed narrative logline goes here.</p>
-
 <div id="modalVideoSection" class="hidden space-y-2">
-
 <div class="flex items-center justify-between">
-
 <h4 class="text-xs font-mono text-brand-accent">LINKED PROJECT VIDEO</h4>
-
 <span id="modalVideoBadge" class="text-[10px] font-mono text-gray-400">AUTO-FIT</span>
-
 </div>
-
 <div id="modalVideoFrame" class="w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center" style="aspect-ratio: 16 / 9;"></div>
-
 </div>
-
 <div>
-
 <h4 class="text-xs font-mono text-brand-accent mb-2">BEFORE/AFTER: RAW PLATE VS FINAL COLOR GRADE & CLEANUP</h4>
-
 <div class="comparison-slider h-64 sm:h-80 rounded-xl border border-brand-border" id="sliderBox">
-
 <img id="afterImage" src="" alt="Final graded plate" class="w-full h-full object-cover">
-
 <div class="comparison-before" id="beforeBox">
-
 <img id="beforeImage" src="" alt="Raw plate preview" class="w-full h-full object-cover grayscale opacity-70">
-
 </div>
-
 <div class="comparison-handle" id="sliderHandle">
-
 <i class="fa-solid fa-arrows-left-right text-xs"></i>
-
 </div>
-
 </div>
-
 </div>
-
 <div class="space-y-3 pt-4 border-t border-brand-border">
-
 <h4 class="text-xs font-mono text-brand-accent">ASPECT RATIO VARIATIONS (1:1 TO 16:9 GALLERY)</h4>
-
 <div id="modalGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 max-h-96 overflow-y-auto p-1"></div>
-
 </div>
-
 <div class="bg-brand-dark p-4 rounded-xl border border-brand-border space-y-2">
-
 <span class="text-xs font-mono text-brand-gold">PRODUCTION TOOLCHAIN & SPECIFICATIONS</span>
-
 <p id="modalTechStack" class="text-xs font-mono text-gray-300">Kling 3.0 Omni • Kodak Vision3 500T • Multi-Angle Character Lock</p>
-
 </div>
-
 </div>
-
 </div>
-
 </div>
-
 <!-- MODAL 3: ASSET FULLSCREEN LIGHTBOX MODAL -->
-
 <div id="assetLightboxModal" class="fixed inset-0 z-[70] bg-black/95 backdrop-blur-md hidden flex items-center justify-center pt-24 px-4 pb-4" onclick="if (event.target === this) closeAssetLightbox()">
-
 <div class="bg-brand-card border border-brand-border rounded-2xl w-full max-w-5xl overflow-hidden flex flex-col max-h-[84vh]">
-
 <div class="px-6 py-4 border-b border-brand-border flex items-center justify-between gap-4">
-
 <div>
-
 <span id="lightboxAssetBadge" class="text-[10px] font-mono px-2.5 py-1 rounded bg-brand-accent/20 text-brand-accent border border-brand-accent/40 uppercase">ASSET</span>
-
 <h3 id="lightboxAssetTitle" class="text-lg sm:text-xl font-bold text-white mt-1">Asset Title</h3>
-
 </div>
-
 <button type="button" onclick="closeAssetLightbox()" class="w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center shrink-0">
-
 <i class="fa-solid fa-xmark"></i>
-
 </button>
-
 </div>
-
 <div class="p-4 bg-black flex-1 overflow-auto flex items-center justify-center">
-
 <img id="lightboxAssetImg" src="" alt="Production Asset Preview" class="max-h-[65vh] w-auto object-contain rounded-lg">
-
 </div>
-
 <div class="px-6 py-3 bg-brand-dark border-t border-brand-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-gray-400">
-
 <span id="lightboxAssetDesc">Description</span>
-
 <span id="lightboxAssetMeta" class="text-brand-gold">35mm Studio Plate</span>
-
 </div>
-
 </div>
-
 </div>
-
 <!-- TOAST NOTIFICATION -->
-
 <div id="toast" class="fixed bottom-6 right-6 z-[80] bg-brand-accent text-black font-semibold text-xs px-4 py-2.5 rounded-lg shadow-xl translate-y-20 opacity-0 transition-all duration-300">
-
 Notification Message
-
 </div>
-
 <!-- JAVASCRIPT LOGIC DATABASE & UI FUNCTIONS -->
-
 <script>
-
 // --- SNAKE / SERPENT CHARACTER CURSOR LOGIC ---
-
 function initMouseLogic() {
-
 const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
-
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 const layer = document.getElementById('snakeCursor');
-
 const svg = document.getElementById('snakeSvg');
-
 const segmentsGroup = document.getElementById('snakeSegmentsGroup');
-
 const spinePath = document.getElementById('snakeSpinePath');
-
 const headGroup = document.getElementById('snakeHeadGroup');
-
 const pupilL = document.getElementById('snakePupilL');
-
 const pupilR = document.getElementById('snakePupilR');
-
 if (isTouch || prefersReduced || !layer || !svg || !segmentsGroup || !headGroup) return;
-
 const SEGMENT_COUNT = 16;
-
 const SEGMENT_SPACING = 11;
-
 const SVG_NS = 'http://www.w3.org/2000/svg';
-
 let viewportW = window.innerWidth;
-
 let viewportH = window.innerHeight;
-
 const resizeSvg = () => {
-
 viewportW = window.innerWidth;
-
 viewportH = window.innerHeight;
-
 svg.setAttribute('viewBox', `0 0 ${viewportW} ${viewportH}`);
-
 };
-
 resizeSvg();
-
 window.addEventListener('resize', resizeSvg, { passive: true });
-
 const points = [];
-
 const startX = viewportW * 0.5;
-
 const startY = viewportH * 0.4;
-
 for (let i = 0; i < SEGMENT_COUNT; i++) {
-
 points.push({ x: startX - i * SEGMENT_SPACING, y: startY, angle: 0 });
-
 }
-
 const segmentEls = [];
-
 segmentsGroup.innerHTML = '';
-
 for (let i = 0; i < SEGMENT_COUNT; i++) {
-
 const t = i / (SEGMENT_COUNT - 1);
-
 const radius = Math.max(2.6, 11.5 * (1 - t * 0.78));
-
 const g = document.createElementNS(SVG_NS, 'g');
-
 g.setAttribute('class', 'snake-segment');
-
 const bodyCircle = document.createElementNS(SVG_NS, 'circle');
-
 bodyCircle.setAttribute('class', 'snake-segment-fill');
-
 bodyCircle.setAttribute('r', radius.toFixed(2));
-
 g.appendChild(bodyCircle);
-
 if (i % 2 === 0) {
-
 const scaleDot = document.createElementNS(SVG_NS, 'circle');
-
 scaleDot.setAttribute('class', 'snake-segment-scale');
-
 scaleDot.setAttribute('r', (radius * 0.42).toFixed(2));
-
 g.appendChild(scaleDot);
-
 }
-
 segmentsGroup.appendChild(g);
-
 segmentEls.push(g);
-
 }
-
 let targetX = startX;
-
 let targetY = startY;
-
 let headAngle = 0;
-
 let hasMoved = false;
-
 let tongueTimer = null;
-
 let blinkTimer = null;
-
 let rafId = null;
-
 const interactiveSelector = 'a, button, [role="button"], .project-card, .card-hover-effect, input, iframe, video';
-
 const triggerTongue = () => {
-
 layer.classList.remove('tongue-out');
-
 void layer.offsetWidth;
-
 layer.classList.add('tongue-out');
-
 clearTimeout(tongueTimer);
-
 tongueTimer = setTimeout(() => layer.classList.remove('tongue-out'), 360);
-
 };
-
 const scheduleBlink = () => {
-
 clearTimeout(blinkTimer);
-
 const nextDelay = 2400 + Math.random() * 3400;
-
 blinkTimer = setTimeout(() => {
-
 layer.classList.add('blinking');
-
 setTimeout(() => {
-
 layer.classList.remove('blinking');
-
 scheduleBlink();
-
 }, 135);
-
 }, nextDelay);
-
 };
-
 scheduleBlink();
-
 window.addEventListener('pointermove', (e) => {
-
 if (e.pointerType !== 'mouse') return;
-
 const prevX = targetX;
-
 const prevY = targetY;
-
 targetX = e.clientX;
-
 targetY = e.clientY;
-
 const dx = targetX - prevX;
-
 const dy = targetY - prevY;
-
 if (Math.hypot(dx, dy) > 1.2) {
-
 headAngle = Math.atan2(dy, dx);
-
 }
-
 if (!hasMoved) {
-
 hasMoved = true;
-
 for (let i = 0; i < SEGMENT_COUNT; i++) {
-
 points[i].x = targetX - Math.cos(headAngle) * i * SEGMENT_SPACING;
-
 points[i].y = targetY - Math.sin(headAngle) * i * SEGMENT_SPACING;
-
 points[i].angle = headAngle;
-
 }
-
 }
-
 layer.classList.add('visible');
-
 const overInteractive = e.target && e.target.closest ? e.target.closest(interactiveSelector) : null;
-
 if (overInteractive && !layer.dataset.hovered) {
-
 layer.dataset.hovered = '1';
-
 triggerTongue();
-
 } else if (!overInteractive) {
-
 delete layer.dataset.hovered;
-
 }
-
 if (!rafId) rafId = requestAnimationFrame(step);
-
 }, { passive: true });
-
 window.addEventListener('pointerdown', (e) => {
-
 if (e.pointerType !== 'mouse') return;
-
 layer.classList.add('visible');
-
 triggerTongue();
-
 }, { passive: true });
-
 document.addEventListener('mouseleave', () => {
-
 layer.classList.remove('visible');
-
 });
-
 // Subtle 3D tilt on cards driven by pointer position
-
 document.addEventListener('mousemove', (e) => {
-
 const card = e.target && e.target.closest ? e.target.closest('.card-hover-effect') : null;
-
 if (!card) return;
-
 const rect = card.getBoundingClientRect();
-
 const px = (e.clientX - rect.left) / rect.width - 0.5;
-
 const py = (e.clientY - rect.top) / rect.height - 0.5;
-
 const tiltX = (-py * 6).toFixed(2);
-
 const tiltY = (px * 6).toFixed(2);
-
 card.style.transform = `perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-4px)`;
-
 }, { passive: true });
-
 document.addEventListener('mouseout', (e) => {
-
 const card = e.target && e.target.closest ? e.target.closest('.card-hover-effect') : null;
-
 if (!card) return;
-
 if (!e.relatedTarget || !card.contains(e.relatedTarget)) {
-
 card.style.transform = '';
-
 }
-
 });
-
 let wavePhase = 0;
-
 function step() {
-
 wavePhase += 0.14;
-
 const head = points[0];
-
 const dx = targetX - head.x;
-
 const dy = targetY - head.y;
-
 const dist = Math.hypot(dx, dy);
-
 head.x += dx * 0.28;
-
 head.y += dy * 0.28;
-
 if (dist > 2) {
-
 const desiredAngle = Math.atan2(dy, dx);
-
 let diff = desiredAngle - head.angle;
-
 while (diff > Math.PI) diff -= Math.PI * 2;
-
 while (diff < -Math.PI) diff += Math.PI * 2;
-
 head.angle += diff * 0.25;
-
 }
-
 const perpX = -Math.sin(head.angle);
-
 const perpY = Math.cos(head.angle);
-
 const slitherAmp = Math.min(4.2, dist * 0.08 + 0.8);
-
 const headWaveX = head.x + perpX * Math.sin(wavePhase) * slitherAmp;
-
 const headWaveY = head.y + perpY * Math.sin(wavePhase) * slitherAmp;
-
 const headDeg = (head.angle * 180) / Math.PI;
-
 headGroup.setAttribute('transform', `translate(${headWaveX.toFixed(2)}, ${headWaveY.toFixed(2)}) rotate(${headDeg.toFixed(2)})`);
-
 const lookOffset = Math.min(1.6, dist * 0.015);
-
 if (pupilL && pupilR) {
-
 pupilL.setAttribute('cx', (6.2 + lookOffset).toFixed(2));
-
 pupilR.setAttribute('cx', (6.2 + lookOffset).toFixed(2));
-
 }
-
 for (let i = 1; i < SEGMENT_COUNT; i++) {
-
 const prev = points[i - 1];
-
 const curr = points[i];
-
 const sdx = prev.x - curr.x;
-
 const sdy = prev.y - curr.y;
-
 const angle = Math.atan2(sdy, sdx);
-
 curr.x = prev.x - Math.cos(angle) * SEGMENT_SPACING;
-
 curr.y = prev.y - Math.sin(angle) * SEGMENT_SPACING;
-
 curr.angle = angle;
-
 const nx = -Math.sin(angle);
-
 const ny = Math.cos(angle);
-
 const wave = Math.sin(wavePhase - i * 0.55) * (1.2 + i * 0.16);
-
 const drawX = curr.x + nx * wave;
-
 const drawY = curr.y + ny * wave;
-
 const deg = (angle * 180) / Math.PI;
-
 segmentEls[i - 1].setAttribute('transform', `translate(${drawX.toFixed(2)}, ${drawY.toFixed(2)}) rotate(${deg.toFixed(2)})`);
-
 }
-
 if (spinePath) {
-
 const coords = [`M ${headWaveX.toFixed(1)} ${headWaveY.toFixed(1)}`];
-
 for (let i = 1; i < SEGMENT_COUNT; i++) {
-
 const angle = points[i].angle;
-
 const nx = -Math.sin(angle);
-
 const ny = Math.cos(angle);
-
 const wave = Math.sin(wavePhase - i * 0.55) * (1.2 + i * 0.16);
-
 coords.push(`L ${(points[i].x + nx * wave).toFixed(1)} ${(points[i].y + ny * wave).toFixed(1)}`);
-
 }
-
 spinePath.setAttribute('d', coords.join(' '));
-
 }
-
 rafId = requestAnimationFrame(step);
-
 }
-
 }
-
 // --- DEV NOTICE WRAP / UNWRAP (COLLAPSE & EXPAND) ---
-
 function toggleDevNotice(e) {
-
 if (e) e.stopPropagation();
-
 const notice = document.getElementById('devNotice');
-
 const btn = document.getElementById('devNoticeToggleBtn');
-
 const icon = document.getElementById('devNoticeToggleIcon');
-
 if (!notice) return;
-
 const isCollapsed = notice.classList.toggle('collapsed');
-
 notice.dataset.collapsed = String(isCollapsed);
-
 if (btn) btn.setAttribute('aria-expanded', String(!isCollapsed));
-
 if (icon) {
-
 icon.classList.toggle('fa-xmark', !isCollapsed);
-
 icon.classList.toggle('fa-plus', isCollapsed);
-
 }
-
 }
-
 function handleDevNoticeHeaderClick(e) {
-
 const notice = document.getElementById('devNotice');
-
 if (!notice) return;
-
 if (notice.classList.contains('collapsed')) {
-
 toggleDevNotice(e);
-
 }
-
 }
-
 // --- THEME SWITCHER LOGIC ---
-
 const palettes = {
-
 system: { bg: '#08090c', text: '#ebf0ec', isLight: true },
-
 dark: { bg: '#08090c', text: '#f3f4f6', isLight: false },
-
 light: { bg: '#f3f4f6', text: '#08090c', isLight: true },
-
 maroon: { bg: '#2b090c', text: '#f3f4f6', isLight: false },
-
 navy: { bg: '#09152b', text: '#f3f4f6', isLight: false },
-
 forest: { bg: '#092b16', text: '#f3f4f6', isLight: false },
-
 plum: { bg: '#22092b', text: '#f3f4f6', isLight: false },
-
 slate: { bg: '#1e293b', text: '#f8fafc', isLight: false },
-
 espresso: { bg: '#23170f', text: '#f5ebe0', isLight: false },
-
 matrix: { bg: '#050f05', text: '#4ade80', isLight: false },
-
 amber: { bg: '#140c02', text: '#fbbf24', isLight: false },
-
 sepia: { bg: '#f4ecd8', text: '#433422', isLight: true },
-
 mint: { bg: '#ecfdf5', text: '#064e3b', isLight: true },
-
 sky: { bg: '#f0f9ff', text: '#0c4a6e', isLight: true }
-
 };
-
 const customColors = [
-
 'maroon', 'navy', 'forest', 'plum', 'slate',
-
 'espresso', 'matrix', 'amber', 'sepia', 'mint', 'sky'
-
 ];
-
 let currentMode = 'system';
-
 const systemMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
 function initThemeSwatches() {
-
 const swatchGrid = document.getElementById('swatchGrid');
-
 if (!swatchGrid) return;
-
 swatchGrid.innerHTML = '';
-
 customColors.forEach(name => {
-
 const btn = document.createElement('button');
-
 btn.type = 'button';
-
 btn.className = 'swatch-btn';
-
 btn.title = name.charAt(0).toUpperCase() + name.slice(1);
-
 btn.dataset.mode = name;
-
 btn.style.background = `linear-gradient(135deg, ${palettes[name].bg} 65%, ${palettes[name].text} 65%)`;
-
 btn.onclick = () => setTheme(name);
-
 swatchGrid.appendChild(btn);
-
 });
-
 }
-
 function toggleMenu() {
-
 const menu = document.getElementById('themeMenu');
-
 if (menu) menu.classList.toggle('open');
-
 }
-
 document.addEventListener('click', (e) => {
-
 const widget = document.getElementById('themeWidget');
-
 const menu = document.getElementById('themeMenu');
-
 if (widget && menu && !widget.contains(e.target)) {
-
 menu.classList.remove('open');
-
 }
-
 });
-
 function setTheme(mode) {
-
 currentMode = mode;
-
 const activePalette = palettes[mode] || palettes.dark;
-
 document.body.classList.add('theme-active');
-
 document.documentElement.style.setProperty('--bg-color', activePalette.bg);
-
 document.documentElement.style.setProperty('--text-color', activePalette.text);
-
 document.documentElement.style.setProperty('--accent-dot', activePalette.text);
-
 document.documentElement.style.setProperty(
-
 '--surface-bg',
-
 activePalette.isLight ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 255, 255, 0.06)'
-
 );
-
 document.documentElement.style.setProperty(
-
 '--border-color',
-
 activePalette.isLight ? 'rgba(0, 0, 0, 0.16)' : 'rgba(255, 255, 255, 0.16)'
-
 );
-
 const labelEl = document.getElementById('themeLabel');
-
 if (labelEl) {
-
 labelEl.textContent =
-
 mode === 'system' ? 'System' : mode.charAt(0).toUpperCase() + mode.slice(1);
-
 }
-
 document.querySelectorAll('.mode-chip, .swatch-btn').forEach(el => {
-
 el.classList.toggle('active', el.dataset.mode === mode);
-
 });
-
 }
-
 systemMediaQuery.addEventListener('change', () => {
-
 if (currentMode === 'system') setTheme('system');
-
 });
-
 // --- 1. ANIMATION PRINCIPLES DATA ---
-
 const animationPrinciples = [
-
 { name: "1. Squash and Stretch", desc: "Flexibility & weight recoil in facial muscles or bouncing props.", icon: "fa-compress" },
-
 { name: "2. Anticipation", desc: "Preparation motion before action (wind-up before running).", icon: "fa-person-running" },
-
 { name: "3. Staging", desc: "Directing user focus using cinematic light & silhouette placement.", icon: "fa-eye" },
-
 { name: "4. Pose to Pose", desc: "Keyframe control between AI generation iterations.", icon: "fa-shoe-prints" },
-
 { name: "5. Follow Through", desc: "Secondary momentum in hair, cloth, and fluid dynamics.", icon: "fa-wind" },
-
 { name: "6. Slow In & Slow Out", desc: "Acceleration & deceleration curves in prompt panning.", icon: "fa-gauge-high" },
-
 { name: "7. Arcs", desc: "Natural curved trajectories for limbs and camera tracks.", icon: "fa-route" },
-
 { name: "8. Secondary Action", desc: "Micro facial twitches accompanying primary walking movement.", icon: "fa-face-smile" },
-
 { name: "9. Timing", desc: "Frame density control for weight and gravity perception.", icon: "fa-stopwatch" },
-
 { name: "10. Exaggeration", desc: "Amplified dramatic expression and surreal color pop.", icon: "fa-wand-magic" },
-
 { name: "11. Solid Drawing / 3D Volume", desc: "Maintaining spatial consistency across multi-angle shots.", icon: "fa-cube" },
-
 { name: "12. Appeal", desc: "Charismatic character lock and design aesthetic appeal.", icon: "fa-star" }
-
 ];
-
 // --- 2. COMPLETE 100 CINEMATIC SHOT TYPES DATABASE ---
-
 const shotTypes = [
-
 { name: "Extreme Wide Shot (EWS)", size: "Extreme Wide", subject: "environment", desc: "Subject appears microscopic within a vast environment." },
-
 { name: "Extreme Long Shot (ELS)", size: "Extreme Wide", subject: "environment", desc: "Environment dominates the entire frame completely." },
-
 { name: "Wide Shot (WS)", size: "Wide", subject: "environment", desc: "Shows the subject within its full surroundings." },
-
 { name: "Very Wide Shot (VWS)", size: "Very Wide", subject: "environment", desc: "Captures a broad landscape with subject visible." },
-
 { name: "Establishing Shot", size: "Wide Scene", subject: "environment", desc: "Introduces location, atmosphere, and time of day." },
-
 { name: "Master Shot", size: "Full Scene", subject: "environment", desc: "Captures the entire scene and spatial relationships." },
-
 { name: "Long Shot (LS)", size: "Wide Context", subject: "environment", desc: "Shows full subject with surrounding environmental context." },
-
 { name: "Extreme High-Angle Wide", size: "Overhead Wide", subject: "environment", desc: "Looks down over a large environment from high altitude." },
-
 { name: "Bird's-Eye View", size: "Top-Down", subject: "environment", desc: "Direct 90-degree overhead view of a location." },
-
 { name: "Aerial Shot", size: "Drone / High", subject: "environment", desc: "Captures broad environment sweeping from above." },
-
 { name: "Full Shot (FS)", size: "Full Body", subject: "character", desc: "Character framed precisely from head to toe." },
-
 { name: "Full Body Shot", size: "Full Body", subject: "character", desc: "Entire character body clearly visible in frame." },
-
 { name: "Long Shot Character", size: "Full Body", subject: "character", desc: "Full character framed with environmental context." },
-
 { name: "Medium Long Shot (MLS)", size: "Knees Up", subject: "character", desc: "Character framed from knees upward." },
-
 { name: "Three-Quarter Shot", size: "Mid-Thigh Up", subject: "character", desc: "Framed from approximately mid-thigh upward." },
-
 { name: "Cowboy Shot", size: "Thighs Up", subject: "character", desc: "Framed from mid-thigh or holster level upward." },
-
 { name: "American Shot", size: "Western Thigh", subject: "character", desc: "Classic Western-style framing around the thighs." },
-
 { name: "Knee Shot", size: "Knees Up", subject: "character", desc: "Character framed distinctly from knees upward." },
-
 { name: "Wide Character Shot", size: "Full Body", subject: "character", desc: "Full character with additional surrounding negative space." },
-
 { name: "Silhouette Shot", size: "Dark Outline", subject: "character", desc: "Character appears as a dark outline against backlight." },
-
 { name: "Medium Shot (MS)", size: "Waist Up", subject: "character", desc: "Standard dialogue framing from waist upward." },
-
 { name: "Medium Full Shot", size: "Thighs Up", subject: "character", desc: "Shows most of the character's body." },
-
 { name: "Medium Wide Shot", size: "Knees Up", subject: "character", desc: "Character occupies moderate spatial frame space." },
-
 { name: "Medium Two-Shot", size: "Dialogue Pair", subject: "character", desc: "Two characters framed together waist up." },
-
 { name: "Three-Person Shot", size: "Group Trio", subject: "character", desc: "Three characters in a single balanced frame." },
-
 { name: "Group Shot", size: "Multi-Character", subject: "character", desc: "Multiple characters shown together in scene." },
-
 { name: "Profile Medium Shot", size: "Side Profile", subject: "character", desc: "Character viewed waist up from the side." },
-
 { name: "Back Medium Shot", size: "Rear Angle", subject: "character", desc: "Character viewed waist up from behind." },
-
 { name: "Over-The-Shoulder (OTS)", size: "Dialogue", subject: "character", desc: "Looks past one character's shoulder toward another." },
-
 { name: "Reverse OTS Shot", size: "Dialogue Flip", subject: "character", desc: "Opposite perspective of an over-the-shoulder shot." },
-
 { name: "Medium Close-Up (MCU)", size: "Chest Up", subject: "face", desc: "Framed from chest upward focusing on reactions." },
-
 { name: "Close-Up (CU)", size: "Shoulders Up", subject: "face", desc: "Face fills most of the frame to capture emotion." },
-
 { name: "Tight Close-Up", size: "Face Tight", subject: "face", desc: "Extremely tight facial framing from chin to forehead." },
-
 { name: "Extreme Close-Up (ECU)", size: "Feature Focus", subject: "face", desc: "Focuses tightly on a specific facial feature." },
-
 { name: "Choker Shot", size: "Tight Face", subject: "face", desc: "Tight crop strictly from chin to forehead." },
-
 { name: "Head-and-Shoulders Shot", size: "Standard Portrait", subject: "face", desc: "Head and shoulders clearly visible in frame." },
-
 { name: "Headshot", size: "Facial Focus", subject: "face", desc: "Focuses primarily on the face and facial structure." },
-
 { name: "Face Profile Shot", size: "Side View", subject: "face", desc: "Exact side view of the subject's face." },
-
 { name: "Three-Quarter Face Shot", size: "45 Degree Face", subject: "face", desc: "Face turned approximately 45 degrees to camera." },
-
 { name: "Front-Facing Portrait", size: "Direct Eye-Contact", subject: "face", desc: "Character looks directly forward toward camera." },
-
 { name: "Italian Shot", size: "Eyes Crop", subject: "face", desc: "Tight Spaghetti Western crop emphasizing the eyes." },
-
 { name: "Eyes-Only Shot", size: "Eyes Focus", subject: "face", desc: "Only the eyes and immediate surrounding area visible." },
-
 { name: "Single-Eye ECU", size: "Micro Eye", subject: "face", desc: "Extreme close-up focusing on a single eye." },
-
 { name: "Iris Detail Shot", size: "Micro Iris", subject: "face", desc: "Highlights detailed iris patterns and color texture." },
-
 { name: "Pupil Detail Shot", size: "Micro Pupil", subject: "face", desc: "Focuses on pupil dilation and micro reflections." },
-
 { name: "Eyebrow Detail Shot", size: "Micro Brow", subject: "face", desc: "Captures eyebrow movement and subtle expression." },
-
 { name: "Lips Close-Up", size: "Mouth Focus", subject: "face", desc: "Focuses closely on the mouth and lips motion." },
-
 { name: "Teeth Detail Shot", size: "Micro Expression", subject: "face", desc: "Highlights teeth or detailed facial expression." },
-
 { name: "Nose Detail Shot", size: "Micro Texture", subject: "face", desc: "Focuses on nose shape, skin texture, and lighting." },
-
 { name: "Facial Expression Shot", size: "Micro Muscle", subject: "face", desc: "Captures subtle emotional micro-expressions." },
-
 { name: "Insert Shot", size: "Prop Focus", subject: "prop", desc: "Highlights an important narrative object." },
-
 { name: "Extreme Macro Shot", size: "Microscope", subject: "prop", desc: "Captures microscopic surface textures and details." },
-
 { name: "Macro Detail Shot", size: "Texture Close-Up", subject: "prop", desc: "Shows small textures and intricate mechanical features." },
-
 { name: "Prop Close-Up", size: "Object Focus", subject: "prop", desc: "Focuses closely on a specific prop element." },
-
 { name: "Object Isolated Shot", size: "Isolated Item", subject: "prop", desc: "Object presented independently with key lighting." },
-
 { name: "Hand Detail Shot", size: "Hand Action", subject: "prop", desc: "Focuses on hands performing a specific action." },
-
 { name: "Finger Detail Shot", size: "Micro Fingers", subject: "prop", desc: "Highlights precise finger movements or triggers." },
-
 { name: "Texture Shot", size: "Material Focus", subject: "prop", desc: "Emphasizes material surface quality (leather, metal)." },
-
 { name: "Mechanism Detail Shot", size: "Gear / Tech", subject: "prop", desc: "Shows how an internal object or mechanism works." },
-
 { name: "Document Insert Shot", size: "Paper / Screen", subject: "prop", desc: "Highlights a letter, paper document, or UI screen." },
-
 { name: "Point-of-View (POV)", size: "First Person", subject: "environment", desc: "Shows exactly what a character sees through their eyes." },
-
 { name: "First-Person Shot", size: "FPS Angle", subject: "environment", desc: "Presents the scene from direct character perspective." },
-
 { name: "Second-Person Perspective", size: "Addressed Subject", subject: "character", desc: "Frames the viewer as the addressed subject." },
-
 { name: "Third-Person Shot", size: "External View", subject: "character", desc: "Shows the character from an external camera viewpoint." },
-
 { name: "Overhead Shot", size: "Top-Down", subject: "environment", desc: "Camera positioned directly above the subject." },
-
 { name: "High-Angle Shot", size: "Looking Down", subject: "character", desc: "Camera pitches downward making subject appear small." },
-
 { name: "Low-Angle Shot", size: "Looking Up", subject: "character", desc: "Camera pitches upward making subject look imposing." },
-
 { name: "Eye-Level Shot", size: "Neutral Height", subject: "character", desc: "Camera positioned at subject's exact eye level." },
-
 { name: "Ground-Level Shot", size: "Floor Level", subject: "environment", desc: "Camera positioned close to floor or ground surface." },
-
 { name: "Worm's-Eye View", size: "Extreme Upward", subject: "environment", desc: "Dramatic upward perspective from extreme ground level." },
-
 { name: "Dutch Angle Shot", size: "Tilted Frame", subject: "character", desc: "Camera tilted diagonally to create psychological tension." },
-
 { name: "Tracking Shot", size: "Lateral Movement", subject: "character", desc: "Camera moves side-by-side alongside the subject." },
-
 { name: "Dolly-In Shot", size: "Forward Track", subject: "character", desc: "Camera physically moves forward toward the subject." },
-
 { name: "Dolly-Out Shot", size: "Backward Track", subject: "character", desc: "Camera physically moves backward away from subject." },
-
 { name: "Crane Shot", size: "Vertical Elevation", subject: "environment", desc: "Camera moves vertically using a jib or crane arm." },
-
 { name: "Arc Shot", size: "360 Orbit", subject: "character", desc: "Camera orbits in a smooth circular arc around subject." },
-
 { name: "Push-In Shot", size: "Subtle Focus Push", subject: "face", desc: "Gradual movement toward the subject's face." },
-
 { name: "Pull-Back Shot", size: "Reveal Pull", subject: "environment", desc: "Gradual movement backward revealing surrounding scene." },
-
 { name: "Whip Pan Shot", size: "Fast Rotation", subject: "environment", desc: "Rapid horizontal camera pan creating motion blur." },
-
 { name: "Follow Shot", size: "Chasing Motion", subject: "character", desc: "Camera tracks closely behind a moving character." },
-
 { name: "Frame Within a Frame", size: "Architectural Framing", subject: "character", desc: "Subject framed through a window, door, or structure." },
-
 { name: "Leading Lines Shot", size: "Visual Depth", subject: "environment", desc: "Uses environmental lines to guide eyes to subject." },
-
 { name: "Negative Space Shot", size: "Minimalist", subject: "environment", desc: "Subject surrounded by vast empty visual space." },
-
 { name: "Centered Composition", size: "Symmetrical Core", subject: "character", desc: "Subject placed squarely in the horizontal center." },
-
 { name: "Symmetrical Shot", size: "Balanced Geometry", subject: "environment", desc: "Perfectly balanced visual composition on both sides." },
-
 { name: "Asymmetrical Shot", size: "Off-Center Balance", subject: "character", desc: "Deliberately uneven visual framing for dynamic tension." },
-
 { name: "Foreground Framing", size: "Layered Depth", subject: "character", desc: "Uses blurred foreground elements to frame subject." },
-
 { name: "Deep Focus Shot", size: "Infinite Focus", subject: "environment", desc: "Foreground, midground, and background all in sharp focus." },
-
 { name: "Shallow Focus Shot", size: "Bokeh Blur", subject: "face", desc: "Background is softly blurred while subject is razor-sharp." },
-
 { name: "Split Diopter Shot", size: "Dual Focus Planes", subject: "character", desc: "Keeps two distinct background/foreground depth planes sharp." },
-
 { name: "Rack Focus Shot", size: "Focus Pull", subject: "prop", desc: "Focus shifts dynamically between two depth targets." },
-
 { name: "Zoom-In Shot", size: "Focal Magnify", subject: "face", desc: "Lens focal length magnifies subject without camera move." },
-
 { name: "Zoom-Out Shot", size: "Focal Widen", subject: "environment", desc: "Lens focal length widens field of view instantly." },
-
 { name: "Crash Zoom Shot", size: "Rapid Snap Zoom", subject: "face", desc: "Sudden dramatic optical snap zoom toward subject." },
-
 { name: "Vertigo (Dolly Zoom)", size: "Spatial Distortion", subject: "character", desc: "Dolly back while zooming in; background warps depth." },
-
 { name: "Reflection Shot", size: "Mirrored Surface", subject: "character", desc: "Subject captured through water, glass, or glossy surface." },
-
 { name: "Mirror Shot", size: "Glass Reflection", subject: "face", desc: "Subject framed indirectly through a mirror reflection." },
-
 { name: "Shadow Shot", size: "Silhouette Shadow", subject: "prop", desc: "Uses cast shadows as the primary visual element." },
-
 { name: "Silhouette Backlight", size: "Rim Glow", subject: "character", desc: "Subject outlined by strong rim backlighting." },
-
 { name: "Freeze-Frame Shot", size: "Frozen Motion", subject: "character", desc: "Captures a high-speed action moment frozen in time." }
-
 ];
-
 // --- 3. LENSES DATA ---
-
 const lenses = [
-
 { mm: "8mm - 14mm", type: "Fisheye Ultra-Wide", desc: "Extreme spherical distortion & expansive spatial FOV." },
-
 { mm: "16mm - 24mm", type: "Wide Angle", desc: "Captures environment scale with subtle edge expansion." },
-
 { mm: "35mm", type: "Panavision Cinematic", desc: "Classic cinematic storytelling perspective with subtle context." },
-
 { mm: "50mm", type: "Standard / Human Eye", desc: "Zero facial distortion; natural spatial proportions." },
-
 { mm: "85mm - 105mm", type: "Portrait & Bokeh", desc: "Flattering facial geometry with creamy background separation." },
-
 { mm: "135mm - 300mm", type: "Telephoto Compression", desc: "Pulls background elements right up against the character." }
-
 ];
-
 // --- 4. CAMERA ANGLES & MOVEMENTS DATA ---
-
 const cameraAngles = [
-
 { title: "Eye-Level Shot", cat: "Angle", desc: "Neutral camera height creating direct viewer empathy." },
-
 { title: "Low Angle Shot", cat: "Angle", desc: "Camera points upward making character look heroic or menacing." },
-
 { title: "High Angle Shot", cat: "Angle", desc: "Pitches downward making subject look vulnerable or small." },
-
 { title: "Dutch Tilt / Angle", cat: "Angle", desc: "Tilted horizon creating psychological instability or tension." },
-
 { title: "Bird's Eye View", cat: "Angle", desc: "90-degree overhead top-down perspective." },
-
 { title: "Worm's Eye View", cat: "Angle", desc: "Ground-level camera looking straight up." },
-
 { title: "Dolly Zoom (Vertigo)", cat: "Motion", desc: "Dolly forward while zooming out; alters spatial depth dynamically." },
-
 { title: "Orbital Tracking 360", cat: "Motion", desc: "Camera rotates completely around character focal point." },
-
 { title: "Whip Pan", cat: "Motion", desc: "Rapid rotational pan creating motion blur scene transition." }
-
 ];
-
 // --- 5. RENDER FUNCTIONS ---
-
 function renderPrinciples() {
-
 const container = document.getElementById('principlesGrid');
-
 if(container) {
-
 container.innerHTML = animationPrinciples.map(p => `
-
 <div class="bg-brand-card p-5 rounded-2xl border border-brand-border space-y-3 card-hover-effect">
-
 <div class="flex items-center gap-3">
-
 <div class="w-10 h-10 rounded-xl bg-cyan-950/60 border border-cyan-500/30 text-brand-accent flex items-center justify-center text-lg">
-
 <i class="fa-solid ${p.icon}"></i>
-
 </div>
-
 <h3 class="text-sm font-bold text-white">${p.name}</h3>
-
 </div>
-
 <p class="text-xs text-gray-400 leading-relaxed">${p.desc}</p>
-
 </div>
-
 `).join('');
-
 }
-
 }
-
 function renderShots(filterSubject = 'all') {
-
 const container = document.getElementById('shotsGrid');
-
 if(container) {
-
 const filtered = filterSubject === 'all' ? shotTypes : shotTypes.filter(s => s.subject === filterSubject);
-
 container.innerHTML = filtered.map(s => `
-
 <div class="bg-brand-card p-5 rounded-2xl border border-brand-border space-y-3 card-hover-effect vault-card" data-title="${s.name.toLowerCase()}" data-desc="${s.desc.toLowerCase()}">
-
 <div class="flex items-center justify-between">
-
 <span class="text-[10px] font-mono text-brand-gold bg-amber-950/40 px-2 py-0.5 rounded border border-amber-500/30 uppercase">${s.size}</span>
-
 <span class="text-[10px] font-mono text-gray-400 uppercase">${s.subject}</span>
-
 </div>
-
 <h3 class="text-base font-bold text-white">${s.name}</h3>
-
 <p class="text-xs text-gray-400 leading-relaxed">${s.desc}</p>
-
 </div>
-
 `).join('');
-
 }
-
 }
-
 function renderLenses() {
-
 const container = document.getElementById('lensesGrid');
-
 if(container) {
-
 container.innerHTML = lenses.map(l => `
-
 <div class="bg-brand-card p-5 rounded-2xl border border-brand-border space-y-3 card-hover-effect">
-
 <div class="flex items-center justify-between">
-
 <span class="text-xl font-mono font-bold text-brand-accent">${l.mm}</span>
-
 <span class="text-[10px] font-mono text-gray-400 border border-brand-border px-2 py-0.5 rounded">LENS</span>
-
 </div>
-
 <h3 class="text-sm font-bold text-white">${l.type}</h3>
-
 <p class="text-xs text-gray-400 leading-relaxed">${l.desc}</p>
-
 </div>
-
 `).join('');
-
 }
-
 }
-
 function renderAngles() {
-
 const container = document.getElementById('anglesGrid');
-
 if(container) {
-
 container.innerHTML = cameraAngles.map(a => `
-
 <div class="bg-brand-card p-5 rounded-2xl border border-brand-border space-y-3 card-hover-effect">
-
 <span class="text-[10px] font-mono text-purple-400 bg-purple-950/40 px-2 py-0.5 rounded border border-purple-500/30 uppercase">${a.cat}</span>
-
 <h3 class="text-base font-bold text-white">${a.title}</h3>
-
 <p class="text-xs text-gray-400 leading-relaxed">${a.desc}</p>
-
 </div>
-
 `).join('');
-
 }
-
 }
-
 // --- 6. TAB SWITCHING LOGIC ---
-
 function switchVaultTab(tabName) {
-
 document.querySelectorAll('.vault-content').forEach(el => el.classList.add('hidden'));
-
 document.querySelectorAll('.vault-tab-btn').forEach(btn => {
-
 btn.classList.remove('active', 'text-brand-accent', 'bg-brand-card', 'border-brand-accent');
-
 btn.classList.add('text-gray-400', 'border-transparent');
-
 });
-
 document.getElementById(`vault-${tabName}`).classList.remove('hidden');
-
 const activeBtn = document.getElementById(`tab-${tabName}`);
-
 activeBtn.classList.add('active', 'text-brand-accent', 'bg-brand-card', 'border-brand-accent');
-
 activeBtn.classList.remove('text-gray-400', 'border-transparent');
-
 }
-
 function filterShotsSubject(subject, btnEl) {
-
 document.querySelectorAll('.shot-sub-filter').forEach(btn => {
-
 btn.classList.remove('bg-brand-accent', 'text-black', 'font-semibold');
-
 btn.classList.add('bg-brand-card', 'text-gray-300');
-
 });
-
 const target = btnEl || (typeof event !== 'undefined' && event ? event.target : null);
-
 if (target) {
-
 target.classList.add('bg-brand-accent', 'text-black', 'font-semibold');
-
 target.classList.remove('bg-brand-card', 'text-gray-300');
-
 }
-
 renderShots(subject);
-
 }
-
 function filterProjects(cat, btnEl) {
-
 document.querySelectorAll('.filter-btn').forEach(btn => {
-
 btn.classList.remove('active', 'bg-brand-accent', 'text-black', 'border-brand-accent');
-
 btn.classList.add('bg-brand-card', 'text-gray-300', 'border-brand-border');
-
 });
-
 const target = btnEl || (typeof event !== 'undefined' && event ? event.currentTarget : null);
-
 if (target) {
-
 target.classList.add('active', 'bg-brand-accent', 'text-black', 'border-brand-accent');
-
 target.classList.remove('bg-brand-card', 'text-gray-300', 'border-brand-border');
-
 }
-
 const cards = document.querySelectorAll('.project-card');
-
 cards.forEach(card => {
-
 const cardCategories = (card.getAttribute('data-category') || '').trim().split(/\s+/);
-
 card.style.display = (cat === 'all' || cardCategories.includes(cat)) ? 'block' : 'none';
-
 });
-
 }
-
 // --- 7. UNIVERSAL SHOWREEL: AUTOMATIC ASPECT-RATIO DETECTION ---
-
 const SHOWREEL_VIDEO_URL = 'https://www.youtube.com/embed/A4JoZQmiboo';
-
 const SHOWREEL_ASPECT_RATIO = 9 / 16;
-
 function getShowreelAspectRatio(videoUrl) {
-
 if (SHOWREEL_ASPECT_RATIO) return Promise.resolve(SHOWREEL_ASPECT_RATIO);
-
 const url = new URL(videoUrl, window.location.href);
-
 const host = url.hostname.replace(/^www\./, '');
-
 let oEmbedUrl = null;
-
 if (host === 'youtube.com' || host === 'youtu.be' || host === 'm.youtube.com') {
-
 let watchUrl = videoUrl;
-
 if (host === 'youtu.be') watchUrl = `https://www.youtube.com/watch?v=${url.pathname.slice(1)}`;
-
 else if (url.pathname.startsWith('/embed/')) watchUrl = `https://www.youtube.com/watch?v=${url.pathname.split('/')[2]}`;
-
 oEmbedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent(watchUrl)}&format=json`;
-
 } else if (host === 'vimeo.com' || host === 'player.vimeo.com') {
-
 oEmbedUrl = `https://vimeo.com/api/oembed.json?url=${encodeURIComponent(videoUrl)}`;
-
 }
-
 if (oEmbedUrl) {
-
 return fetch(oEmbedUrl).then(response => {
-
 if (!response.ok) throw new Error('Video metadata unavailable');
-
 return response.json();
-
 }).then(data => (data.width && data.height) ? data.width / data.height : 16 / 9);
-
 }
-
 if (/\.(mp4|webm|ogv)(\?.*)?$/i.test(url.href)) {
-
 return new Promise(resolve => {
-
 const video = document.createElement('video');
-
 video.preload = 'metadata';
-
 video.onloadedmetadata = () => resolve(video.videoWidth / video.videoHeight || 16 / 9);
-
 video.onerror = () => resolve(16 / 9);
-
 video.src = videoUrl;
-
 });
-
 }
-
 return Promise.resolve(16 / 9);
-
 }
-
 function applyShowreelAspectRatio(ratio) {
-
 const preview = document.getElementById('showreelPreviewFrame');
-
 const container = document.getElementById('showreelContainer');
-
 const safeRatio = (Number.isFinite(ratio) && ratio > 0) ? ratio : (SHOWREEL_ASPECT_RATIO || 16 / 9);
-
 if (preview) {
-
 preview.style.aspectRatio = String(safeRatio);
-
 preview.style.width = `min(100%, ${520 * safeRatio}px)`;
-
 }
-
 if (container) {
-
 container.style.aspectRatio = String(safeRatio);
-
 container.style.width = `min(90vw, ${80 * safeRatio}vh)`;
-
 container.style.maxHeight = '80vh';
-
 }
-
 }
-
 async function openShowreel(videoUrl = SHOWREEL_VIDEO_URL) {
-
 const modal = document.getElementById('showreelModal');
-
 const iframe = document.getElementById('showreelIframe');
-
 const container = document.getElementById('showreelContainer');
-
 modal.classList.remove('hidden');
-
 container.style.width = `min(90vw, ${80 * SHOWREEL_ASPECT_RATIO}vh)`;
-
 container.style.aspectRatio = String(SHOWREEL_ASPECT_RATIO || (16 / 9));
-
 iframe.src = videoUrl;
-
 try {
-
 const ratio = await getShowreelAspectRatio(videoUrl);
-
 applyShowreelAspectRatio(ratio);
-
 } catch (error) {
-
 applyShowreelAspectRatio(SHOWREEL_ASPECT_RATIO || (16 / 9));
-
 console.warn('Could not detect showreel aspect ratio:', error);
-
 }
-
 }
-
 // --- 8. PROJECT MODAL & GALLERY BUILDER ---
-
 const galleryRatios = ["1:1", "16:9", "9:16", "4:3", "3:2", "2:3", "3:4", "4:5", "21:9", "5:4"];
-
 function makeProjectGallery(folder) {
-
 return galleryRatios.map((ratio, index) => ({
-
 src: `images/projects/${folder}/shot_${String(index + 1).padStart(2, "0")}.jpg`,
-
 ratio,
-
 label: `VAR ${String(index + 1).padStart(2, "0")} • ${ratio}`
-
 }));
-
 }
-
 const projectData = {
-
 1: {
-
 title: "NEON DRIFT 2099",
-
 category: "16:9 • EPISODIC SERIES",
-
 desc: "Sci-Fi cyberpunk thriller series exploring AI identity across consistent futuristic environments.",
-
 beforeImg: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
-
 afterImg: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
-
 tech: "Kling 3.0 Omni • ElevenLabs • ControlNet • 35mm Anamorphic",
-
 videoUrl: "https://www.youtube.com/embed/TlyBpUTx8yM",
-
 videoRatio: "16/9",
-
 gallery: makeProjectGallery("neon-drift-2099")
-
 },
-
 2: {
-
 title: "THE LAST MONK",
-
 category: "16:9 • SHORT FILM",
-
 desc: "High-altitude cinematic narrative demonstrating 35mm film grain aesthetic and facial consistency.",
-
 beforeImg: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80",
-
 afterImg: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80",
-
 tech: "Google Veo 3.1 • Midjourney v6 • Kodak Vision3 Stock",
-
 videoUrl: "https://www.youtube.com/embed/Qg-itznl0hc",
-
 videoRatio: "16/9",
-
 gallery: makeProjectGallery("the-last-monk")
-
 },
-
 3: {
-
 title: "CHRONOS: MICRO-DRAMA",
-
 category: "9:16 • VERTICAL REEL",
-
 desc: "Fast-paced vertical episodic trailer optimized for TikTok & Shorts with synthetic audio dialogue.",
-
 beforeImg: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-
 afterImg: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-
 tech: "Runway Gen-3 Alpha • Suno AI • ElevenLabs Dubbing",
-
 videoUrl: "https://www.youtube.com/embed/lxfyu5hUul8",
-
 videoRatio: "9/16",
-
 gallery: makeProjectGallery("chronos-micro-drama")
-
 },
-
 4: {
-
 title: "AURA HYPERCAR",
-
 category: "1:1 • ACTION SEQUENCE",
-
 desc: "High-speed automotive spec commercial with reflections, hard surface modeling, and dynamic camera pans.",
-
 beforeImg: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80",
-
 afterImg: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80",
-
 tech: "Higgsfield Soul • Adobe After Effects Post • Ray-traced Reflections",
-
 videoUrl: "https://www.dropbox.com/scl/fi/kc704ey1djy47e85h738t/ACTION-VIDEO.mp4?rlkey=crqr3e0pc64w1efefp992x1zp&st=hm71nqs5&raw=1",
-
 videoRatio: "1/1",
-
 gallery: makeProjectGallery("aura-hypercar")
-
 },
-
 5: {
-
 title: "Series One Lantern Row | Episode One The Eighty-Ninth Key | Mohit Lakha | Mohit AI Universe",
-
 category: "9:16 • VMDS ",
-
 desc: "Series One Lantern Row | Episode One The Eighty-Ninth Key | Mohit Lakha | Mohit AI Universe Episode 1, The Eighty-Ninth Key Series: Lantern Row Genre: An Horror Micro Drama Episode Script Written by Mohit Lakha Directed and Produced by Mohit Lakha AI Visuals & Production Mohit Lakha Music & Sound Design Mohit Lakha AI Video & Dialogue Generation Mohit Lakha © 2026 Mohit Lakha. All Rights Reserved. ML AI UNIVERSE",
-
 beforeImg: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80",
-
 afterImg: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80",
-
 tech: "SDXL LoRA • FaceID ControlNet • Photoshop ExtendScript (.jsx)",
-
 videoUrl: "https://www.youtube.com/embed/NdTW36APRgY",
-
 videoRatio: "9/16",
-
 gallery: makeProjectGallery("agent-maya-turnarounds")
-
 },
-
 6: {
-
 title: "CALL TO WARIS SHAH",
-
 category: "16:9 • MUSIC VIDEO",
-
 desc: "Amrita Pritam, who wrote the poem Ajj Aakhaan Waris Shah Nu, in 1948 addressing the 18th-century Punjabi Sufi poet Waris Shah.",
-
 beforeImg: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
-
 afterImg: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
-
 tech: "Google Veo 3.1 • Suno AI • 35mm Kodak Stock Grade • DaVinci Resolve",
-
 videoUrl: "https://www.dropbox.com/scl/fi/s47vc1v82lu7kbzg68dyg/MUSIC-VIDEO.mp4?rlkey=hhojs3swfj6l1qp8zz584ixph&st=hm71nqs5&raw=1",
-
 videoRatio: "16/9",
-
 gallery: makeProjectGallery("CALL_TO_WARIS_SHAH")
-
 }
-
 };
-
 function openProjectModal(id) {
-
 const data = projectData[id];
-
 if (!data) return;
-
 document.getElementById('modalTitle').innerText = data.title || '';
-
 document.getElementById('modalCategoryBadge').innerText = data.category || '';
-
 document.getElementById('modalDescription').innerText = data.desc || '';
-
 document.getElementById('beforeImage').src = data.beforeImg || 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80';
-
 document.getElementById('afterImage').src = data.afterImg || 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80';
-
 document.getElementById('modalTechStack').innerText = data.tech || 'AI Cinema Pipeline';
-
 const videoSection = document.getElementById('modalVideoSection');
-
 const videoFrame = document.getElementById('modalVideoFrame');
-
 const videoBadge = document.getElementById('modalVideoBadge');
-
 const ratioStr = data.videoRatio || '16/9';
-
 if (data.videoUrl) {
-
 videoSection.classList.remove('hidden');
-
 videoBadge.innerText = `${ratioStr.replace('/', ':')} FORMAT`;
-
 videoFrame.style.aspectRatio = ratioStr.replace('/', ' / ');
-
 const parts = ratioStr.split('/').map(Number);
-
 const numericRatio = (parts.length === 2 && parts[1] > 0) ? (parts[0] / parts[1]) : (16 / 9);
-
 if (numericRatio < 0.8) {
-
 videoFrame.className = "w-full max-w-xs mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
-
 } else if (numericRatio <= 1.2) {
-
 videoFrame.className = "w-full max-w-md mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
-
 } else {
-
 videoFrame.className = "w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
-
 }
-
 const isDirectMp4 = /\.(mp4|webm|ogv)(\?.*)?$/i.test(data.videoUrl) || data.videoUrl.includes('raw=1');
-
 if (isDirectMp4) {
-
 videoFrame.innerHTML = '';
-
 const vid = document.createElement('video');
-
 vid.src = data.videoUrl;
-
 vid.className = 'w-full h-full object-contain';
-
 vid.controls = true;
-
 vid.setAttribute('controlsList', 'nodownload');
-
 vid.oncontextmenu = () => false;
-
 vid.playsInline = true;
-
 vid.preload = 'metadata';
-
 vid.onloadedmetadata = () => {
-
 if (vid.videoWidth && vid.videoHeight) {
-
 const detectedRatio = vid.videoWidth / vid.videoHeight;
-
 videoFrame.style.aspectRatio = `${vid.videoWidth} / ${vid.videoHeight}`;
-
 videoBadge.innerText = `${vid.videoWidth}x${vid.videoHeight} AUTO-FIT`;
-
 if (detectedRatio < 0.8) {
-
 videoFrame.className = "w-full max-w-xs mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
-
 } else if (detectedRatio <= 1.2) {
-
 videoFrame.className = "w-full max-w-md mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
-
 } else {
-
 videoFrame.className = "w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
-
 }
-
 }
-
 };
-
 videoFrame.appendChild(vid);
-
 } else {
-
 videoFrame.innerHTML = `<iframe src="${data.videoUrl}" class="w-full h-full" allowfullscreen></iframe>`;
-
 }
-
 } else {
-
 videoSection.classList.add('hidden');
-
 videoFrame.innerHTML = '';
-
 }
-
 document.getElementById('beforeBox').style.width = '50%';
-
 document.getElementById('sliderHandle').style.left = '50%';
-
 const galleryContainer = document.getElementById('modalGalleryGrid');
-
 galleryContainer.innerHTML = '';
-
 if(data.gallery) {
-
 data.gallery.forEach((item) => {
-
 const tile = document.createElement('div');
-
 tile.className = 'relative group overflow-hidden rounded-lg border border-brand-border bg-black min-w-0';
-
 tile.style.aspectRatio = item.ratio.replace(':', ' / ');
-
 const image = document.createElement('img');
-
 image.src = item.src;
-
 image.alt = item.label;
-
 image.loading = 'lazy';
-
 image.className = 'w-full h-full object-contain transition-transform duration-300 group-hover:scale-105';
-
 image.onerror = () => {
-
 image.style.display = 'none';
-
 const fallback = document.createElement('div');
-
 fallback.className = 'absolute inset-0 flex items-center justify-center p-2 text-center text-[10px] font-mono text-gray-400';
-
 fallback.textContent = `ADD IMAGE: ${item.src}`;
-
 tile.appendChild(fallback);
-
 };
-
 const label = document.createElement('div');
-
 label.className = 'absolute bottom-1 left-1 right-1 bg-black/80 px-1.5 py-1 rounded text-[9px] font-mono text-cyan-400 text-center';
-
 label.textContent = item.label;
-
 tile.appendChild(image);
-
 tile.appendChild(label);
-
 galleryContainer.appendChild(tile);
-
 });
-
 }
-
 document.getElementById('projectModal').classList.remove('hidden');
-
 }
-
 function closeModal(modalId) {
-
 document.getElementById(modalId).classList.add('hidden');
-
 if (modalId === 'showreelModal') {
-
 document.getElementById('showreelIframe').src = '';
-
 }
-
 if (modalId === 'projectModal') {
-
 const videoFrame = document.getElementById('modalVideoFrame');
-
 if (videoFrame) videoFrame.innerHTML = '';
-
 }
-
 }
-
 // --- 9. REAL-TIME SEARCH LOGIC ---
-
 function handleGlobalSearch(sourceEl) {
-
 const desktopInput = document.getElementById('globalSearchInput');
-
 const mobileInput = document.getElementById('mobileSearchInput');
-
 const activeEl = sourceEl || document.activeElement;
-
 let query = '';
-
 if (activeEl === desktopInput && desktopInput) {
-
 query = desktopInput.value;
-
 } else if (activeEl === mobileInput && mobileInput) {
-
 query = mobileInput.value;
-
 } else {
-
 query = (desktopInput && desktopInput.value) || (mobileInput && mobileInput.value) || '';
-
 }
-
 query = query.toLowerCase().trim();
-
 document.querySelectorAll('.project-card').forEach(card => {
-
 card.style.display = (query === '' || card.innerText.toLowerCase().includes(query)) ? 'block' : 'none';
-
 });
-
 document.querySelectorAll('.vault-card').forEach(card => {
-
 const title = card.getAttribute('data-title') || '';
-
 const desc = card.getAttribute('data-desc') || '';
-
 card.style.display = (query === '' || title.includes(query) || desc.includes(query)) ? 'block' : 'none';
-
 });
-
 }
-
 function handleShowcaseSearch() {
-
 const query = document.getElementById('showcaseSearchInput').value.toLowerCase().trim();
-
 document.querySelectorAll('.project-card').forEach(card => {
-
 card.style.display = (query === '' || card.innerText.toLowerCase().includes(query)) ? 'block' : 'none';
-
 });
-
 }
-
 // --- 10. UTILITY HELPERS ---
-
 function copyToClipboard(text, msg) {
-
 if (navigator.clipboard && window.isSecureContext) {
-
 navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => {
-
 fallbackCopy(text, msg);
-
 });
-
 } else {
-
 fallbackCopy(text, msg);
-
 }
-
 }
-
 function fallbackCopy(text, msg) {
-
 const el = document.createElement('textarea');
-
 el.value = text;
-
 document.body.appendChild(el);
-
 el.select();
-
 document.execCommand('copy');
-
 document.body.removeChild(el);
-
 showToast(msg);
-
 }
-
 function showToast(msg) {
-
 const toast = document.getElementById('toast');
-
 toast.innerText = msg;
-
 toast.classList.remove('translate-y-20', 'opacity-0');
-
 setTimeout(() => {
-
 toast.classList.add('translate-y-20', 'opacity-0');
-
 }, 3000);
-
 }
-
 function initSlider() {
-
 const box = document.getElementById('sliderBox');
-
 const handle = document.getElementById('sliderHandle');
-
 const before = document.getElementById('beforeBox');
-
 let isDragging = false;
-
 if (!box || !handle || !before) return;
-
 const updateSlider = (x) => {
-
 const rect = box.getBoundingClientRect();
-
 let pos = x - rect.left;
-
 if (pos < 0) pos = 0;
-
 if (pos > rect.width) pos = rect.width;
-
 const percentage = (pos / rect.width) * 100;
-
 before.style.width = `${percentage}%`;
-
 handle.style.left = `${percentage}%`;
-
 };
-
 box.addEventListener('pointerdown', (e) => {
-
 isDragging = true;
-
 box.setPointerCapture?.(e.pointerId);
-
 updateSlider(e.clientX);
-
 });
-
 window.addEventListener('pointerup', () => { isDragging = false; });
-
 window.addEventListener('pointermove', (e) => {
-
 if (isDragging) updateSlider(e.clientX);
-
 });
-
 }
-
 // --- 2026 AI MODELS DIRECTORY (100 ENTRIES) ---
-
 const models2026Registry = [
-
 { num: 1, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-6.2 Astra", dev: "OpenAI" },
-
 { num: 2, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-6.2 Sol", dev: "OpenAI" },
-
 { num: 3, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-6.2 Cyber", dev: "OpenAI" },
-
 { num: 4, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-6.1 Terra", dev: "OpenAI" },
-
 { num: 5, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-6 Astra", dev: "OpenAI" },
-
 { num: 6, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-5.5", dev: "OpenAI" },
-
 { num: 7, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-5.4", dev: "OpenAI" },
-
 { num: 8, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-5.4 Mini", dev: "OpenAI" },
-
 { num: 9, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-5.4 Nano", dev: "OpenAI" },
-
 { num: 10, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Claude Opus 5", dev: "Anthropic" },
-
 { num: 11, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Claude Sonnet 5", dev: "Anthropic" },
-
 { num: 12, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Claude Fable 5.2", dev: "Anthropic" },
-
 { num: 13, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Claude Mythos 5.2", dev: "Anthropic" },
-
 { num: 14, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Claude Haiku 5.5", dev: "Anthropic" },
-
 { num: 15, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 4 Argon", dev: "Google" },
-
 { num: 16, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 4 Neon", dev: "Google" },
-
 { num: 17, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 4 Carbon", dev: "Google" },
-
 { num: 18, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 4 Hydrogen", dev: "Google" },
-
 { num: 19, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 3.8 Flash", dev: "Google" },
-
 { num: 20, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 3.7 Flash", dev: "Google" },
-
 { num: 21, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 3.5 Flash", dev: "Google" },
-
 { num: 22, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Gemini 3.1 Pro", dev: "Google" },
-
 { num: 23, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Qwen4 Max", dev: "Alibaba" },
-
 { num: 24, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Qwen4-35B-A3B", dev: "Alibaba" },
-
 { num: 25, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Qwen3.8 Max", dev: "Alibaba" },
-
 { num: 26, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Qwen3.8 27B", dev: "Alibaba" },
-
 { num: 27, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Qwen3.7 Max", dev: "Alibaba" },
-
 { num: 28, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Qwen3.6 Plus", dev: "Alibaba" },
-
 { num: 29, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Qwen3.5", dev: "Alibaba" },
-
 { num: 30, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "DeepSeek V4 Pro", dev: "DeepSeek" },
-
 { num: 31, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "DeepSeek V4 Flash", dev: "DeepSeek" },
-
 { num: 32, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "DeepSeek V4.1 Flash", dev: "DeepSeek" },
-
 { num: 33, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Grok 4.7", dev: "xAI" },
-
 { num: 34, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Grok 4.6", dev: "xAI" },
-
 { num: 35, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Grok 4.3", dev: "xAI" },
-
 { num: 36, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Grok 4.20", dev: "xAI" },
-
 { num: 37, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GLM-5.4", dev: "Z.ai" },
-
 { num: 38, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GLM-5.3", dev: "Z.ai" },
-
 { num: 39, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GLM-5.2", dev: "Z.ai" },
-
 { num: 40, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GLM-5.1", dev: "Z.ai" },
-
 { num: 41, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Mistral Large 4", dev: "Mistral AI" },
-
 { num: 42, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Mistral Small 4", dev: "Mistral AI" },
-
 { num: 43, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Mistral Medium 3.5", dev: "Mistral AI" },
-
 { num: 44, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "MiniMax M4", dev: "MiniMax" },
-
 { num: 45, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "MiniMax M3.1 Flash", dev: "MiniMax" },
-
 { num: 46, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Kimi K3.1 Pro", dev: "Moonshot AI" },
-
 { num: 47, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Step 5", dev: "StepFun" },
-
 { num: 48, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Amazon Ergo 1.0", dev: "Amazon" },
-
 { num: 49, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Inkling 2 Mini", dev: "Thinking Machines" },
-
 { num: 50, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "Inkling 2 Small", dev: "Thinking Machines" },
-
 { num: 51, cat: "image", catLabel: "Image Generation", model: "FLUX 3.1 Image", dev: "Black Forest Labs" },
-
 { num: 52, cat: "image", catLabel: "Image Generation", model: "FLUX 3.1 Image Fast", dev: "Black Forest Labs" },
-
 { num: 53, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.6 Flare", dev: "OpenAI" },
-
 { num: 54, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.6 Sunburst", dev: "OpenAI" },
-
 { num: 55, cat: "image", catLabel: "Image Generation", model: "Ideogram 4.5", dev: "Ideogram" },
-
 { num: 56, cat: "image", catLabel: "Image Generation", model: "Ideogram Vector", dev: "Ideogram" },
-
 { num: 57, cat: "image", catLabel: "Image Generation", model: "Qwen Image 2.1", dev: "Alibaba" },
-
 { num: 58, cat: "image", catLabel: "Image Generation", model: "Qwen Image 2.1 Turbo", dev: "Alibaba" },
-
 { num: 59, cat: "image", catLabel: "Image Generation", model: "Nano Banana 2.1", dev: "Google" },
-
 { num: 60, cat: "image", catLabel: "Image Generation", model: "MAI Image 2.7", dev: "Microsoft" },
-
 { num: 61, cat: "image", catLabel: "Image Generation", model: "Grok Imagine Image 2.0", dev: "xAI" },
-
 { num: 62, cat: "image", catLabel: "Image Generation", model: "FLUX 3 Image", dev: "Black Forest Labs" },
-
 { num: 63, cat: "image", catLabel: "Image Generation", model: "MAI Image 2.5 Pro", dev: "Microsoft" },
-
 { num: 64, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.5 Flare", dev: "OpenAI" },
-
 { num: 65, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.5 Sunburst", dev: "OpenAI" },
-
 { num: 66, cat: "video", catLabel: "Video Generation", model: "Kling Video 4.0", dev: "Kuaishou" },
-
 { num: 67, cat: "video", catLabel: "Video Generation", model: "Kling Video 4.0 Flash", dev: "Kuaishou" },
-
 { num: 68, cat: "video", catLabel: "Video Generation", model: "Seedance 2.5", dev: "ByteDance" },
-
 { num: 69, cat: "video", catLabel: "Video Generation", model: "MiniMax H3", dev: "MiniMax" },
-
 { num: 70, cat: "video", catLabel: "Video Generation", model: "LTX-2.5", dev: "Lightricks" },
-
 { num: 71, cat: "video", catLabel: "Video Generation", model: "MAGI-2", dev: "Sand AI" },
-
 { num: 72, cat: "video", catLabel: "Video Generation", model: "Gemini Omni 1.2 Flash", dev: "Google" },
-
 { num: 73, cat: "video", catLabel: "Video Generation", model: "Genie 4", dev: "Google" },
-
 { num: 74, cat: "video", catLabel: "Video Generation", model: "Wan 3.0", dev: "Alibaba" },
-
 { num: 75, cat: "video", catLabel: "Video Generation", model: "HappyHorse 1.1 Text-to-Video", dev: "Alibaba" },
-
 { num: 76, cat: "video", catLabel: "Video Generation", model: "HappyHorse 1.1 Image-to-Video", dev: "Alibaba" },
-
 { num: 77, cat: "video", catLabel: "Video Generation", model: "HappyHorse 1.1 Reference-to-Video", dev: "Alibaba" },
-
 { num: 78, cat: "video", catLabel: "Video Generation", model: "Kling 3.0 Turbo", dev: "Kuaishou" },
-
 { num: 79, cat: "video", catLabel: "Video Generation", model: "Kling 3.0 Omni 4K", dev: "Kuaishou" },
-
 { num: 80, cat: "video", catLabel: "Video Generation", model: "Grok Imagine Video 1.5", dev: "xAI" },
-
 { num: 81, cat: "audio", catLabel: "Audio / Music / Speech", model: "Gemini 4 Live", dev: "Google" },
-
 { num: 82, cat: "audio", catLabel: "Audio / Music / Speech", model: "Gemini 4 Live Translate", dev: "Google" },
-
 { num: 83, cat: "audio", catLabel: "Audio / Music / Speech", model: "Qwen-Audio-3.1-Live", dev: "Alibaba" },
-
 { num: 84, cat: "audio", catLabel: "Audio / Music / Speech", model: "Fish Audio S3 Pro", dev: "Fish Audio" },
-
 { num: 85, cat: "audio", catLabel: "Audio / Music / Speech", model: "Fish Audio Transcribe 2 Pro", dev: "Fish Audio" },
-
 { num: 86, cat: "audio", catLabel: "Audio / Music / Speech", model: "Fish Audio Transcribe Stream 2", dev: "Fish Audio" },
-
 { num: 87, cat: "audio", catLabel: "Audio / Music / Speech", model: "Eleven v4", dev: "ElevenLabs" },
-
 { num: 88, cat: "audio", catLabel: "Audio / Music / Speech", model: "Suno v6", dev: "Suno" },
-
 { num: 89, cat: "audio", catLabel: "Audio / Music / Speech", model: "Lyria 3 Pro", dev: "Google" },
-
 { num: 90, cat: "audio", catLabel: "Audio / Music / Speech", model: "Voxtral TTS 3", dev: "Mistral AI" },
-
 { num: 91, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Molmo 3", dev: "Allen Institute for AI" },
-
 { num: 92, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "MolmoWeb 2", dev: "Allen Institute for AI" },
-
 { num: 93, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "MedGemma 2", dev: "Google" },
-
 { num: 94, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "CellGemma", dev: "Google" },
-
 { num: 95, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Nemotron 4", dev: "NVIDIA" },
-
 { num: 96, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Nemotron 3.5 Super VL", dev: "NVIDIA" },
-
 { num: 97, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "MAI Transcribe 2.5", dev: "Microsoft" },
-
 { num: 98, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Granite Speech 5.0 2B", dev: "IBM" },
-
 { num: 99, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "Chronos-3", dev: "Amazon" },
-
 { num: 100, cat: "specialized", catLabel: "Specialized / Vision / Scientific / Coding", model: "TabPFN-4", dev: "Prior Labs" }
-
 ];
-
 const latestAIModels2026 = [
-
 { num: 1, cat: "chat", catLabel: "Chat & Reasoning", model: "GPT-6.2 Astra", dev: "OpenAI", tag: "latest" },
-
 { num: 2, cat: "chat", catLabel: "Chat & Reasoning", model: "GPT-6.2 Sol", dev: "OpenAI", tag: "fast" },
-
 { num: 3, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Fable 5.2", dev: "Anthropic", tag: "latest" },
-
 { num: 4, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Opus 5.5", dev: "Anthropic", tag: "flagship" },
-
 { num: 5, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Sonnet 5.5", dev: "Anthropic", tag: "latest" },
-
 { num: 6, cat: "chat", catLabel: "Chat & Reasoning", model: "Claude Haiku 5.5", dev: "Anthropic", tag: "fast" },
-
 { num: 7, cat: "chat", catLabel: "Chat & Reasoning", model: "Gemini 4 Carbon", dev: "Google", tag: "latest" },
-
 { num: 8, cat: "chat", catLabel: "Chat & Reasoning", model: "Gemini 4 Argon", dev: "Google", tag: "latest" },
-
 { num: 9, cat: "chat", catLabel: "Chat & Reasoning", model: "Grok 4.7", dev: "xAI", tag: "latest" },
-
 { num: 10, cat: "chat", catLabel: "Chat & Reasoning", model: "DeepSeek V4.1 Flash", dev: "DeepSeek", tag: "open-weight" },
-
 { num: 11, cat: "chat", catLabel: "Chat & Reasoning", model: "DeepSeek V4 Pro", dev: "DeepSeek", tag: "latest" },
-
 { num: 12, cat: "chat", catLabel: "Chat & Reasoning", model: "Qwen 4 Max", dev: "Alibaba", tag: "latest" },
-
 { num: 13, cat: "chat", catLabel: "Chat & Reasoning", model: "Qwen 3.8 (2.4T)", dev: "Alibaba", tag: "open-weight" },
-
 { num: 14, cat: "chat", catLabel: "Chat & Reasoning", model: "Kimi K3.1 Pro", dev: "Moonshot AI", tag: "open-weight" },
-
 { num: 15, cat: "chat", catLabel: "Chat & Reasoning", model: "Mistral Large 4", dev: "Mistral AI", tag: "open-weight" },
-
 { num: 16, cat: "code", catLabel: "Code & Agents", model: "Claude Mythos 5.2", dev: "Anthropic", tag: "latest" },
-
 { num: 17, cat: "code", catLabel: "Code & Agents", model: "GPT-6.1 Terra", dev: "OpenAI", tag: "latest" },
-
 { num: 18, cat: "code", catLabel: "Code & Agents", model: "Gemini 4 Neon", dev: "Google", tag: "latest" },
-
 { num: 19, cat: "code", catLabel: "Code & Agents", model: "Antigravity Agent", dev: "Google", tag: "latest" },
-
 { num: 20, cat: "code", catLabel: "Code & Agents", model: "Amazon Ergo 1.0", dev: "Amazon", tag: "open-weight" },
-
 { num: 21, cat: "code", catLabel: "Code & Agents", model: "MiniMax M4", dev: "MiniMax", tag: "latest" },
-
 { num: 22, cat: "code", catLabel: "Code & Agents", model: "GLM-5.4", dev: "Z.AI", tag: "latest" },
-
 { num: 23, cat: "code", catLabel: "Code & Agents", model: "Grok 4.7 Code", dev: "xAI", tag: "latest" },
-
 { num: 24, cat: "code", catLabel: "Code & Agents", model: "Qwen 4 Coder Max", dev: "Alibaba", tag: "latest" },
-
 { num: 25, cat: "code", catLabel: "Code & Agents", model: "DeepSeek V4.1 Coder", dev: "DeepSeek", tag: "open-weight" },
-
 { num: 26, cat: "code", catLabel: "Code & Agents", model: "Muse Wonder", dev: "Meta", tag: "latest" },
-
 { num: 27, cat: "code", catLabel: "Code & Agents", model: "Gemma 4 (26B MoE)", dev: "Google", tag: "open-weight" },
-
 { num: 28, cat: "image", catLabel: "Image Generation", model: "Nano Banana 3", dev: "Google", tag: "latest" },
-
 { num: 29, cat: "image", catLabel: "Image Generation", model: "FLUX 3.1 Image", dev: "Black Forest Labs", tag: "latest" },
-
 { num: 30, cat: "image", catLabel: "Image Generation", model: "FLUX 3.1 Image Fast", dev: "Black Forest Labs", tag: "fast" },
-
 { num: 31, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.6 Sunburst", dev: "OpenAI", tag: "latest" },
-
 { num: 32, cat: "image", catLabel: "Image Generation", model: "GPT Image 2.6 Flare", dev: "OpenAI", tag: "latest" },
-
 { num: 33, cat: "image", catLabel: "Image Generation", model: "MAI Image 2.7", dev: "Microsoft", tag: "latest" },
-
 { num: 34, cat: "image", catLabel: "Image Generation", model: "MAI Image 2.7 Flash", dev: "Microsoft", tag: "fast" },
-
 { num: 35, cat: "image", catLabel: "Image Generation", model: "Ideogram 4.6", dev: "Ideogram", tag: "latest" },
-
 { num: 36, cat: "image", catLabel: "Image Generation", model: "Ideogram Vector", dev: "Ideogram", tag: "latest" },
-
 { num: 37, cat: "image", catLabel: "Image Generation", model: "Qwen Image 3.0 Pro", dev: "Alibaba", tag: "latest" },
-
 { num: 38, cat: "image", catLabel: "Image Generation", model: "Grok Imagine Image 2.0", dev: "xAI", tag: "latest" },
-
 { num: 39, cat: "image", catLabel: "Image Generation", model: "FLUX 3 Image Klein", dev: "Black Forest Labs", tag: "open-weight" },
-
 { num: 40, cat: "image", catLabel: "Image Generation", model: "Molmo 3 (8B Vision)", dev: "Ai2", tag: "open-weight" },
-
 { num: 41, cat: "video", catLabel: "Video Generation", model: "Veo 3.1", dev: "Google", tag: "latest" },
-
 { num: 42, cat: "video", catLabel: "Video Generation", model: "Kling 4.0", dev: "Kuaishou", tag: "latest" },
-
 { num: 43, cat: "video", catLabel: "Video Generation", model: "Kling 3.0", dev: "Kuaishou", tag: "flagship" },
-
 { num: 44, cat: "video", catLabel: "Video Generation", model: "Runway Gen-4.5", dev: "Runway", tag: "latest" },
-
 { num: 45, cat: "video", catLabel: "Video Generation", model: "Seedance 2.5", dev: "ByteDance", tag: "latest" },
-
 { num: 46, cat: "video", catLabel: "Video Generation", model: "SANA-Video 2.5", dev: "NVIDIA", tag: "fast" },
-
 { num: 47, cat: "video", catLabel: "Video Generation", model: "Luma Ray3", dev: "Luma AI", tag: "latest" },
-
 { num: 48, cat: "video", catLabel: "Video Generation", model: "Hailuo Video 2", dev: "MiniMax", tag: "latest" },
-
 { num: 49, cat: "video", catLabel: "Video Generation", model: "Grok Imagine Video 2.0", dev: "xAI", tag: "latest" },
-
 { num: 50, cat: "video", catLabel: "Video Generation", model: "Genie 4 (Interactive World)", dev: "Google", tag: "latest" },
-
 { num: 51, cat: "audio", catLabel: "Audio & Voice", model: "Gemini 4 Live", dev: "Google", tag: "latest" },
-
 { num: 52, cat: "audio", catLabel: "Audio & Voice", model: "Gemini 4 Live Translate", dev: "Google", tag: "latest" },
-
 { num: 53, cat: "audio", catLabel: "Audio & Voice", model: "ElevenLabs v4", dev: "ElevenLabs", tag: "latest" },
-
 { num: 54, cat: "audio", catLabel: "Audio & Voice", model: "ElevenLabs v4 Turbo", dev: "ElevenLabs", tag: "fast" },
-
 { num: 55, cat: "audio", catLabel: "Audio & Voice", model: "ElevenLabs Music v2", dev: "ElevenLabs", tag: "latest" },
-
 { num: 56, cat: "audio", catLabel: "Audio & Voice", model: "Lyria 3 Pro", dev: "Google", tag: "latest" },
-
 { num: 57, cat: "audio", catLabel: "Audio & Voice", model: "MAI Transcribe 2.5", dev: "Microsoft", tag: "latest" },
-
 { num: 58, cat: "audio", catLabel: "Audio & Voice", model: "Seed Audio 1.5", dev: "ByteDance", tag: "latest" },
-
 { num: 59, cat: "audio", catLabel: "Audio & Voice", model: "NVIDIA PersonaPlex (7B)", dev: "NVIDIA", tag: "open-weight" },
-
 { num: 60, cat: "audio", catLabel: "Audio & Voice", model: "ACE-Step 1.5", dev: "StepFun", tag: "open-weight" }
-
 ];
-
 function renderModels2026(filterCat = 'all') {
-
 const tbody = document.getElementById('models2026TableBody');
-
 if (!tbody) return;
-
 const isLatestDirectory = filterCat === 'latest2026';
-
 const title = document.getElementById('modelDirectoryTitle');
-
 const kicker = document.getElementById('modelDirectoryKicker');
-
 const description = document.getElementById('modelDirectoryDescription');
-
 let rows;
-
 if (isLatestDirectory) {
-
 rows = latestAIModels2026;
-
 if (title) title.textContent = 'LATEST AI MODELS 2026';
-
 if (kicker) kicker.textContent = 'Latest Model Index';
-
 if (description) description.textContent = 'A separate, independently editable collection of the latest AI models.';
-
 } else {
-
 rows = filterCat === 'all'
-
 ? models2026Registry
-
 : models2026Registry.filter(r => r.cat === filterCat);
-
 if (title) title.textContent = '100 AI Models Directory';
-
 if (kicker) kicker.textContent = '2026 Model Index';
-
 if (description) description.textContent = 'Filter across LLMs, image, video, audio, and specialized models.';
-
 }
-
 tbody.innerHTML = rows.map(r => `
-
 <tr class="model-2026-row hover:bg-brand-dark/70 transition-colors">
-
 <td class="py-2.5 px-4 text-brand-gold font-bold">${r.num}</td>
-
 <td class="py-2.5 px-4 text-[11px] text-cyan-400">${r.catLabel}</td>
-
 <td class="py-2.5 px-4 text-white font-semibold">
-
 ${r.model}
-
 ${r.tag ? `<span class="ml-2 inline-block rounded-full border border-brand-border px-2 py-0.5 text-[9px] font-medium text-gray-400 align-middle">${r.tag}</span>` : ''}
-
 </td>
-
 <td class="py-2.5 px-4 text-gray-400">${r.dev}</td>
-
 </tr>
-
 `).join('');
-
 }
-
 function filterModelIndex(cat, btnEl) {
-
 document.querySelectorAll('.model-filter-btn').forEach(btn => {
-
 btn.classList.remove('bg-brand-accent', 'text-black', 'border-brand-accent');
-
 btn.classList.add('bg-brand-card', 'text-gray-300', 'border-brand-border');
-
 });
-
 if (btnEl) {
-
 btnEl.classList.add('bg-brand-accent', 'text-black', 'border-brand-accent');
-
 btnEl.classList.remove('bg-brand-card', 'text-gray-300', 'border-brand-border');
-
 }
-
 renderModels2026(cat);
-
 }
-
 // --- PRODUCTION ASSETS DATABASE ---
-
 const productionAssets = [
-
 {
-
 title: "ANIMATED PRODUCTION STYLE SHEET",
-
 category: "STYLE SHEET",
-
 badge: "STYLE SHEET • 16:9",
-
 ratio: "16 / 9",
-
 dropboxUrl: "https://www.dropbox.com/scl/fi/o1i58bctbu7u7iu7v7jwj/ANIMATED-PRODUCTION-STYLE-SHEET.png?rlkey=7pvjwq00d8ne4ne7901s5iny7&st=k2024p72&dl=0",
-
 desc: "high-contrast stylized 3D/2D hybrid animation look.",
-
 meta: "ANIMATED GEN"
-
 },
-
 {
-
 title: "TRAVELER — HERO CHARACTER",
-
 category: "char",
-
 badge: "CHARACTER • 9:16",
-
 ratio: "9 / 16",
-
 dropboxUrl: "https://www.dropbox.com/scl/fi/3qcz6rbjb69howeu05oyg/char.png?rlkey=y3f66bifc0me4fv022nopa5dc&st=ftdd9yp5&dl=0",
-
 desc: "Primary protagonist reference plate on neutral studio gray background.",
-
 meta: "35mm Kodak Vision3 • Neutral Gray Studio"
-
 },
-
 {
-
 title: "REALISTIC MAN CHARACTER — TURNAROUND SHEET",
-
 category: "char-sheet",
-
 badge: "CHAR SHEET • 16:9",
-
 ratio: "16 / 9",
-
 dropboxUrl: "https://www.dropbox.com/scl/fi/y3pld5fi37236bwz4rgrv/char_sheet_man_v01.png?rlkey=c6nb9srnmn1hxure261cxghl1&st=wb7ohan9&dl=0",
-
 desc: "Front, 3/4, side profile, and back turnaround etc. sheet for multi-shot consistency.",
-
 meta: "Full-Body Turnaround • 4-Angle Lock"
-
 },
-
 {
-
 title: "Widescreen Empty Plate — ENVIRONMENT",
-
 category: "environment",
-
 badge: "ENVIRONMENT • 16:9",
-
 ratio: "16 / 9",
-
 dropboxUrl: "https://www.dropbox.com/scl/fi/5kh87g9iwjq0apl9pt4kq/env_jungle_v01.png?rlkey=ikebktsmf8ryjttp2cj2ckusw&st=ocqsmeri&dl=0",
-
 desc: "Empty background environment plate with zero characters for scene compositing.",
-
 meta: "Anamorphic 35mm • Empty Set Plate"
-
 },
-
 {
-
 title: "SWORD — OBJECT PROP",
-
 category: "prop",
-
 badge: "HERO PROP • 1:1",
-
 ratio: "1 / 1",
-
 dropboxUrl: "https://www.dropbox.com/scl/fi/i03fzmho4jsp1oyprehru/PROP_SWORD.png?rlkey=f1qz2sjwp3k1pu5432h3ub1i0&st=dhcmh8ik&dl=0",
-
 desc: "Weathered metallic and glass hero prop isolated on neutral studio gray.",
-
 meta: "Macro Detail • Neutral Gray Studio"
-
 },
-
 {
-
 title: "SWORD — PROP SHEET",
-
 category: "prop-sheet",
-
 badge: "PROP SHEET • 1:1",
-
 ratio: "1 / 1",
-
 dropboxUrl: "https://www.dropbox.com/scl/fi/hcmv1llhd1blz0ss3j52r/PROP_SWORD_V01.png?rlkey=9u2z53y1nv5flnugn6xcr82v8&st=t2m3guwh&dl=0",
-
 desc: "Multi-panel prop breakdown sheet with scale and material texture references.",
-
 meta: "Multi-Panel Sheet • Continuity Locked"
-
 }
-
 ];
-
 let activeAssetCategory = 'all';
-
 function normalizeDropboxUrl(url) {
-
 if (!url) return '';
-
 if (url.includes('dropbox.com')) {
-
 return url
-
 .replace(/([?&])dl=[01]/g, '$1raw=1')
-
 .replace(/^(?!.*[?&]raw=1)(.*)$/, (match) => match + (match.includes('?') ? '&raw=1' : '?raw=1'));
-
 }
-
 return url;
-
 }
-
 function setAssetCategory(cat, btnEl) {
-
 activeAssetCategory = cat;
-
 document.querySelectorAll('.asset-filter-btn').forEach(btn => {
-
 btn.classList.remove('active', 'bg-brand-accent', 'text-black', 'border-brand-accent');
-
 btn.classList.add('bg-brand-card', 'text-gray-300', 'border-brand-border');
-
 });
-
 if (btnEl) {
-
 btnEl.classList.add('active', 'bg-brand-accent', 'text-black', 'border-brand-accent');
-
 btnEl.classList.remove('bg-brand-card', 'text-gray-300', 'border-brand-border');
-
 }
-
 filterAssets();
-
 }
-
 function filterAssets() {
-
 const query = (document.getElementById('assetSearchInput')?.value || '').toLowerCase().trim();
-
 renderAssets(activeAssetCategory, query);
-
 }
-
 function renderAssets(category = 'all', searchQuery = '') {
-
 const grid = document.getElementById('assetsGrid');
-
 if (!grid) return;
-
 const filtered = productionAssets.filter(item => {
-
 const matchesCat = category === 'all' || item.category === category;
-
 const haystack = `${item.title} ${item.badge} ${item.desc} ${item.meta}`.toLowerCase();
-
 const matchesSearch = searchQuery === '' || haystack.includes(searchQuery);
-
 return matchesCat && matchesSearch;
-
 });
-
 if (filtered.length === 0) {
-
 grid.innerHTML = `<div class="col-span-full text-center py-10 text-xs font-mono text-gray-500">No assets matched your filter.</div>`;
-
 return;
-
 }
-
 grid.innerHTML = filtered.map((item) => {
-
 const directSrc = normalizeDropboxUrl(item.dropboxUrl);
-
 return `
-
 <div class="card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer flex flex-col" onclick="openAssetLightbox(${productionAssets.indexOf(item)})">
-
 <div class="relative bg-neutral-900 overflow-hidden flex items-center justify-center" style="aspect-ratio: ${item.ratio || '16 / 9'}; max-height: 360px;">
-
 <img src="${directSrc}" alt="${item.title}" loading="lazy" class="w-full h-full object-contain">
-
 <div class="absolute top-3 left-3 bg-black/75 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-brand-accent border border-cyan-500/30">${item.badge}</div>
-
 <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-gray-300 border border-brand-border"><i class="fa-solid fa-expand mr-1"></i>INSPECT</div>
-
 </div>
-
 <div class="p-5 space-y-2 flex-1 flex flex-col justify-between">
-
 <div>
-
 <h3 class="text-base font-bold text-white">${item.title}</h3>
-
 <p class="text-xs text-gray-400 mt-1 line-clamp-2">${item.desc}</p>
-
 </div>
-
 <div class="pt-2 border-t border-brand-border/60 text-[10px] font-mono text-brand-gold">${item.meta}</div>
-
 </div>
-
 </div>
-
 `;
-
 }).join('');
-
 }
-
 function openAssetLightbox(index) {
-
 const item = productionAssets[index];
-
 if (!item) return;
-
 document.getElementById('lightboxAssetBadge').textContent = item.badge;
-
 document.getElementById('lightboxAssetTitle').textContent = item.title;
-
 document.getElementById('lightboxAssetImg').src = normalizeDropboxUrl(item.dropboxUrl);
-
 document.getElementById('lightboxAssetDesc').textContent = item.desc;
-
 document.getElementById('lightboxAssetMeta').textContent = item.meta;
-
 document.getElementById('assetLightboxModal').classList.remove('hidden');
-
 }
-
 function closeAssetLightbox() {
-
 document.getElementById('assetLightboxModal').classList.add('hidden');
-
 document.getElementById('lightboxAssetImg').src = '';
-
 }
-
 // --- INTERVIEW AVAILABILITY ---
-
 const INTERVIEW_AVAILABILITY = {
-
 timezone: 'IST (UTC+5:30)',
-
 dailyWindow: '10:00 AM – 10:00 PM',
-
 startHour24: 10,
-
 endHour24: 22,
-
 slots12h: [
-
 '10:00 AM', '11:00 AM', '12:00 PM',
-
 '01:00 PM', '02:00 PM', '03:00 PM',
-
 '04:00 PM', '05:00 PM', '06:00 PM',
-
 '07:00 PM', '08:00 PM', '09:00 PM',
-
 '10:00 PM'
-
 ],
-
 getUpcomingDates(daysAhead = 7, fromDate = new Date()) {
-
 const list = [];
-
 for (let i = 0; i < daysAhead; i++) {
-
 const d = new Date(fromDate);
-
 d.setDate(fromDate.getDate() + i);
-
 list.push({
-
 iso: d.toISOString().split('T')[0],
-
 label: d.toLocaleDateString('en-IN', {
-
 weekday: 'short',
-
 day: '2-digit',
-
 month: 'short',
-
 year: 'numeric'
-
 }),
-
 window: this.dailyWindow
-
 });
-
 }
-
 return list;
-
 },
-
 formatForHR(daysAhead = 5) {
-
 const dates = this.getUpcomingDates(daysAhead)
-
 .map(d => `${d.label} (${this.dailyWindow} ${this.timezone})`)
-
 .join('\n• ');
-
 return `Available for interviews across upcoming dates:\n• ${dates}`;
-
 }
-
 };
-
 // --- INITIALIZATION ON LOAD ---
-
 window.addEventListener('DOMContentLoaded', async () => {
-
 initMouseLogic();
-
 initThemeSwatches();
-
 setTheme('system');
-
 renderPrinciples();
-
 renderShots();
-
 renderLenses();
-
 renderAngles();
-
 initSlider();
-
 renderModels2026();
-
 renderAssets();
-
 const availEl = document.getElementById('interviewAvailabilityText');
-
 if (availEl) {
-
 availEl.textContent = INTERVIEW_AVAILABILITY.formatForHR(5);
-
 }
-
 try {
-
 const ratio = await getShowreelAspectRatio(SHOWREEL_VIDEO_URL);
-
 applyShowreelAspectRatio(ratio);
-
 } catch (error) {
-
 applyShowreelAspectRatio(SHOWREEL_ASPECT_RATIO || (16 / 9));
-
 }
-
 });
-
 // Close modals when clicking outside or pressing Escape
-
 document.addEventListener('click', (e) => {
-
 const showreelModal = document.getElementById('showreelModal');
-
 const projectModal = document.getElementById('projectModal');
-
 if (showreelModal && e.target === showreelModal) {
-
 closeModal('showreelModal');
-
 }
-
 if (projectModal && e.target === projectModal) {
-
 closeModal('projectModal');
-
 }
-
 });
-
 document.addEventListener('keydown', (e) => {
-
 if (e.key === 'Escape') {
-
 closeModal('showreelModal');
-
 closeModal('projectModal');
-
 closeAssetLightbox();
-
 }
-
 });
-
 // Protection Shortcuts
-
 document.addEventListener('contextmenu', (e) => e.preventDefault());
-
 document.addEventListener('keydown', (e) => {
-
 const key = e.key.toLowerCase();
-
 if (e.key === 'F12' || e.keyCode === 123) e.preventDefault();
-
 if (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) e.preventDefault();
-
 if (e.metaKey && e.altKey && (key === 'i' || key === 'j' || key === 'c' || key === 'u')) e.preventDefault();
-
 if ((e.ctrlKey || e.metaKey) && key === 'u') e.preventDefault();
-
 });
-
 </script>
-
 <!-- AI CHATBOT -->
-
 <script src="chatbot.js" defer></script>
-
 </body>
-
 </html>
